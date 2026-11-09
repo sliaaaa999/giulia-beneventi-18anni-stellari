@@ -1,5 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowDown, ArrowUpRight, Heart, Sparkles, Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CosmicStarfield } from "@/components/cosmic-starfield";
+import celestialStickers from "@/assets/celestial-stickers.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,43 +28,6 @@ const EVENT = new Date(2027, 0, 3, 0, 0, 0).getTime();
 
 function getResponses(): Resp[] {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
-}
-
-function Starfield() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = ref.current!;
-    const ctx = canvas.getContext("2d")!;
-    let stars: { x: number; y: number; radius: number; alpha: number; speed: number; tint: boolean }[] = [];
-    let raf = 0;
-    const create = () => {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = innerWidth * ratio; canvas.height = innerHeight * ratio;
-      canvas.style.width = innerWidth + "px"; canvas.style.height = innerHeight + "px";
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const total = Math.min(600, Math.floor((innerWidth * innerHeight) / 1300));
-      stars = Array.from({ length: total }, () => ({
-        x: Math.random() * innerWidth, y: Math.random() * innerHeight,
-        radius: Math.random() * 1.5 + 0.3, alpha: Math.random(),
-        speed: Math.random() * 0.015 + 0.003, tint: Math.random() < 0.12,
-      }));
-    };
-    const animate = () => {
-      ctx.clearRect(0, 0, innerWidth, innerHeight);
-      for (const s of stars) {
-        s.alpha += s.speed;
-        if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = s.tint ? `rgba(200,180,235,${s.alpha})` : `rgba(255,255,255,${s.alpha})`;
-        ctx.fill();
-      }
-      raf = requestAnimationFrame(animate);
-    };
-    create(); animate();
-    addEventListener("resize", create);
-    return () => { cancelAnimationFrame(raf); removeEventListener("resize", create); };
-  }, []);
-  return <canvas id="starfield" ref={ref} />;
 }
 
 function Countdown() {
@@ -115,41 +82,49 @@ function Index() {
 
   return (
     <div className="space-root">
-      <Starfield />
+      <CosmicStarfield />
       <main className="invite-container">
-        <header>
-          <p className="kicker">YOU ARE THE STAR</p>
-          <h1>my 18th<br />birthday</h1>
-          <p className="subtitle">03 · 01 · 2027</p>
-          <div className="star">✦</div>
+        <nav className="invite-nav" aria-label="Navigazione invito">
+          <a className="mini-brand" href="#top"><Sparkles size={17} /> my eighteen</a>
+          <a href="#rsvp">Ci sarai? <ArrowUpRight size={15} /></a>
+        </nav>
+        <header className="birthday-hero" id="top">
+          <img className="celestial-art" src={celestialStickers} alt="" width={1536} height={1024} />
+          <div className="hero-copy">
+            <p className="kicker"><span>✦</span> YOU ARE THE STAR <span>✦</span></p>
+            <h1><span className="title-top">MY <span className="eighteen">18<sup>TH</sup></span></span><span className="title-bottom">BIRTHDAY</span></h1>
+            <p className="hero-tagline">A night among the stars</p>
+            <p className="subtitle"><span>✧</span> 03.01.2027 <span>✧</span></p>
+            <Button asChild className="cosmic-button hero-cta"><a href="#rsvp">Ci sarò <Star size={16} /></a></Button>
+          </div>
         </header>
 
-        <section className="card">
-          <h2>Countdown</h2>
+        <section className="countdown-section" aria-labelledby="countdown-title">
+          <p className="section-eyebrow" id="countdown-title">COUNTDOWN <span>✦</span> THE PARTY IS GETTING CLOSER</p>
           <Countdown />
+          <a href="#details" className="scroll-cue" aria-label="Vai ai dettagli della serata"><ArrowDown size={17} /></a>
         </section>
 
-        <section className="card event-info">
-          <h2>La serata</h2>
-          <p><span>Data</span><strong>Domenica 3 gennaio 2027</strong></p>
-          <p><span>Dress code</span><strong>TOTAL BLACK</strong></p>
-        </section>
-
-        <section className="card">
+        <section className="event-section" id="details">
+          <div className="section-heading"><span>✧</span><h2>La serata</h2><span>✧</span></div>
+          <p className="event-date">Domenica 3 gennaio 2027</p>
+          <div className="dress-code"><span className="dress-label">DRESS CODE</span><strong>TOTAL BLACK</strong><span className="dress-star" aria-hidden="true">✦</span></div>
           <p className="quote">“Stanotte brilliamo insieme,<br />perché ogni stella merita il suo cielo.”</p>
         </section>
 
-        <section className="card">
-          <h2>RSVP</h2>
+        <section className="rsvp-section" id="rsvp">
+          <p className="section-eyebrow">A LITTLE NOTE FROM YOU <span>✦</span></p>
+          <div className="section-heading"><span>✦</span><h2>Ci sarai?</h2><span>✦</span></div>
           <p className="description">Fammi sapere se ci sarai ✧</p>
-          <form onSubmit={submit}>
+          <form onSubmit={submit} className="rsvp-form" aria-label="RSVP">
             <label htmlFor="name">Nome e cognome</label>
-            <input id="name" type="text" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} required />
-            <label>Presenza</label>
+            <input id="name" type="text" placeholder="Il tuo nome tra le stelle" autoComplete="name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} required />
+            <fieldset><legend>Presenza</legend>
             <div className="radio-group">
-              <label><input type="radio" name="attending" checked={attending === "yes"} onChange={() => setAttending("yes")} /> Ci sarò</label>
-              <label><input type="radio" name="attending" checked={attending === "no"} onChange={() => setAttending("no")} /> Non potrò esserci</label>
+              <label className={attending === "yes" ? "selected" : ""}><input type="radio" name="attending" checked={attending === "yes"} onChange={() => setAttending("yes")} /> Ci sarò <Sparkles size={15} /></label>
+              <label className={attending === "no" ? "selected" : ""}><input type="radio" name="attending" checked={attending === "no"} onChange={() => setAttending("no")} /> Non potrò esserci</label>
             </div>
+            </fieldset>
             {attending === "yes" && (
               <>
                 <label htmlFor="count">Numero di persone</label>
@@ -157,16 +132,16 @@ function Index() {
               </>
             )}
             <label htmlFor="note">Un pensierino per me</label>
-            <textarea id="note" value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />
-            <button type="submit">INVIA RISPOSTA</button>
-            <p id="message">{message}</p>
+            <textarea id="note" placeholder="Un desiderio, un ricordo, un po’ di magia…" value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />
+            <Button type="submit" className="cosmic-button submit-button">Invia risposta <Heart size={17} /></Button>
+            <p id="message" role="status">{message}</p>
           </form>
         </section>
 
-        <section className="card">
-          <h2>Bacheca delle risposte</h2>
+        <section className="responses-section">
+          <div className="section-heading"><span>✧</span><h2>Bacheca delle risposte</h2><span>✧</span></div>
           {responses.length === 0 ? (
-            <p className="description" style={{ margin: 0 }}>Nessuna risposta ancora.</p>
+            <div className="empty-responses"><Heart size={24} /><p>Nessuna risposta ancora.</p></div>
           ) : (
             [...responses].reverse().map((r, i) => (
               <div className="guest" key={i}>
@@ -178,7 +153,7 @@ function Index() {
           )}
         </section>
 
-        <footer>YOU ARE THE STAR<br />✦ 03 · 01 · 2027 ✦</footer>
+        <footer><span className="footer-sparkle">✦</span><p>YOU ARE THE STAR</p><small>MY 18TH BIRTHDAY · 03.01.2027</small><span className="footer-signoff">with love, under the stars ♡</span></footer>
       </main>
     </div>
   );
