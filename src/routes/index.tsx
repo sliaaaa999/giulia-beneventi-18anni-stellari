@@ -113,9 +113,9 @@ function Index() {
   return (
     <div className="space-root">
       <Starfield />
-      <main className="container">
+      <main className="invite-container">
         <header>
-          <p className="overline">YOU ARE THE STAR</p>
+          <p className="kicker">YOU ARE THE STAR</p>
           <h1>my 18th<br />birthday</h1>
           <p className="subtitle">03 · 01 · 2027</p>
           <div className="star">✦</div>
