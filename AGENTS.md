@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep decorative canvas animation in a separate browser-effect component; read its palette from global semantic tokens and respect reduced motion.
