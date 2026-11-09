@@ -4,13 +4,16 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "My 18th Birthday – You Are The Star" },
-      { name: "description", content: "Countdown, dress code total black e RSVP per la festa dei miei 18 anni, 3 gennaio 2027." },
-      { property: "og:title", content: "My 18th Birthday – You Are The Star" },
-      { property: "og:description", content: "Sei invitato! 3 gennaio 2027 · Dress code TOTAL BLACK." },
+      { title: "my 18th birthday | A Night Among the Stars" },
+      { name: "description", content: "Una notte speciale sotto le stelle. 3 gennaio 2027." },
+      { name: "theme-color", content: "#090910" },
+      { property: "og:title", content: "my 18th birthday" },
+      { property: "og:description", content: "A Night Among the Stars · 3 gennaio 2027" },
+      { property: "og:url", content: "/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "/" }],
   }),
   component: Index,
 });
