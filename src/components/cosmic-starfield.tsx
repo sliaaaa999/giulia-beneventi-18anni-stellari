@@ -24,7 +24,7 @@ export function CosmicStarfield() {
       stars = Array.from({ length: Math.min(850, Math.max(210, Math.floor(width * height / 1500))) }, () => ({
         x: Math.random() * width, y: Math.random() * height,
         r: Math.random() * 1.2 + .35, phase: Math.random() * Math.PI * 2,
-        color: colors[Math.floor(Math.random() * colors.length)], sparkle: Math.random() < .045,
+        color: colors[Math.floor(Math.random() * colors.length)] ?? theme.getPropertyValue("--lilac").trim(), sparkle: Math.random() < .045,
       }));
     };
     const draw = (time: number) => {
