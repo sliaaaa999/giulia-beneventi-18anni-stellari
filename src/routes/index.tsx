@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowDown, ArrowUpRight, Heart, Sparkles, Star } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Camera, Facebook, Heart, Instagram, MessageCircle, Music2, Phone, Sparkles, Star, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
 import celestialStickers from "@/assets/celestial-stickers.png";
@@ -25,6 +25,17 @@ export const Route = createFileRoute("/")({
 type Resp = { name: string; attending: "yes" | "no"; count: number; note: string; date: string };
 const STORAGE_KEY = "my18BirthdayResponses";
 const EVENT = new Date(2027, 0, 2, 0, 0, 0).getTime();
+
+const LINKS = [
+  { label: "La pagina della festa", hint: "Euforia Show Club", href: "https://euforiashowclub.com/giulia-benvenuti/", icon: <Sparkles size={18} /> },
+  { label: "Album foto e video", hint: "Tutto il materiale", href: "https://jottacloud.com/share/b4fd2kiursd2", icon: <Camera size={18} /> },
+  { label: "Quanti siamo", hint: "La bacheca degli invitati", href: "#bacheca", icon: <Users size={18} /> },
+  { label: "Facebook", hint: "Euforia Show Club", href: "https://www.facebook.com/EUFORIAShowClub", icon: <Facebook size={18} /> },
+  { label: "Instagram", hint: "@euforiashowclub", href: "https://www.instagram.com/euforiashowclub/", icon: <Instagram size={18} /> },
+  { label: "TikTok", hint: "@euforiashowclub", href: "https://www.tiktok.com/@euforiashowclub?_r=1&_t=ZN-95LdhtUFbiJ", icon: <Music2 size={18} /> },
+  { label: "WhatsApp", hint: "Scrivici per info", href: "https://wa.me/393342388823?text=Ciao%2C%20ho%20visto%20l%27invito%20di%20Giulia%2C%20posso%20avere%20informazioni%3F", icon: <MessageCircle size={18} /> },
+  { label: "Chiama", hint: "+39 334 238 8823", href: "tel:+393342388823", icon: <Phone size={18} /> },
+];
 
 function getResponses(): Resp[] {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
@@ -80,13 +91,18 @@ function Index() {
     } catch { setMessage("Impossibile salvare la risposta."); }
   };
 
+  const attendingCount = responses.reduce((s, r) => s + (r.attending === "yes" ? r.count : 0), 0);
+
   return (
     <div className="space-root">
       <CosmicStarfield />
       <main className="invite-container">
         <nav className="invite-nav" aria-label="Navigazione invito">
           <a className="mini-brand" href="#top"><Sparkles size={17} /> my eighteen</a>
-          <a href="#rsvp">Ci sarai? <ArrowUpRight size={15} /></a>
+          <div className="nav-links">
+            <a href="#bacheca">Quanti siamo</a>
+            <a href="#rsvp">Ci sarai? <ArrowUpRight size={15} /></a>
+          </div>
         </nav>
         <header className="birthday-hero" id="top">
           <img className="celestial-art" src={celestialStickers} alt="" width={1536} height={1024} />
@@ -111,6 +127,22 @@ function Index() {
           <p className="description"><a href="https://maps.app.goo.gl/fzriNJHHFHa51cQz8" target="_blank" rel="noreferrer"><strong>EUFORIA Show Club</strong><br />Via Degli Agrostemmi 210 – Roma (zona Santa Palomba)</a></p>
           <div className="dress-code"><span className="dress-label">DRESS CODE</span><strong>NERO TOTALE</strong><span className="dress-label">+ un sorriso per tutta la serata ☺</span><span className="dress-star" aria-hidden="true">✦</span></div>
           <p className="quote">“Stanotte brilliamo insieme,<br />perché ogni stella merita il suo cielo.”</p>
+        </section>
+
+        <section className="links-section" id="links" aria-labelledby="links-title">
+          <div className="section-heading" id="links-title"><span>✦</span><h2>I link della serata</h2><span>✦</span></div>
+          <p className="description">Tutti i posti utili dove guardare, scrivere e scoprire di più ✧</p>
+          <div className="links-grid">
+            {LINKS.map((l) => (
+              <a key={l.label} className="link-card" href={l.href}
+                target={l.href.startsWith("#") || l.href.startsWith("tel:") ? undefined : "_blank"}
+                rel={l.href.startsWith("#") || l.href.startsWith("tel:") ? undefined : "noreferrer"}>
+                {l.icon}
+                <span>{l.label}</span>
+                <small>{l.hint}</small>
+              </a>
+            ))}
+          </div>
         </section>
 
         <section className="rsvp-section" id="rsvp">
@@ -139,8 +171,11 @@ function Index() {
           </form>
         </section>
 
-        <section className="responses-section">
+        <section className="responses-section" id="bacheca">
           <div className="section-heading"><span>✧</span><h2>Bacheca delle risposte</h2><span>✧</span></div>
+          {responses.length > 0 && (
+            <p className="headcount">✦ {attendingCount === 1 ? "Siamo in 1" : `Siamo in ${attendingCount}`} ✦</p>
+          )}
           {responses.length === 0 ? (
             <div className="empty-responses"><Heart size={24} /><p>Nessuna risposta ancora.</p></div>
           ) : (

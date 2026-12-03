@@ -255,6 +255,15 @@ body { margin: 0; font-family: var(--font-sans); font-weight: 400; -webkit-font-
 #message { text-align: center; min-height: 22px; margin-top: 15px; color: var(--accent); font-size: 13px; }
 .responses-section { max-width: 650px; margin: auto; padding: 20px 0 55px; }
 .responses-section h2 { font-size: 26px; }
+.headcount { text-align: center; font-family: var(--font-display); color: var(--accent); font-size: 20px; font-weight: 500; letter-spacing: .12em; margin: 12px 0 0; }
+.nav-links { display: flex; align-items: center; gap: 22px; }
+.links-section { border-top: 1px solid var(--border); padding: 48px 0 52px; }
+.links-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 26px; }
+.link-card { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; padding: 18px 10px 16px; border: 1px solid var(--border); border-radius: 12px; background: color-mix(in oklch, var(--card) 85%, transparent); box-shadow: inset 0 1px 0 color-mix(in oklch, var(--lilac) 14%, transparent); text-decoration: none; color: var(--lilac); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.link-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--cosmic-shadow); color: var(--accent); }
+.link-card svg { color: var(--accent); }
+.link-card span { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+.link-card small { font-size: 10px; color: var(--muted-foreground); letter-spacing: .04em; }
 .empty-responses { padding: 27px 0 0; text-align: center; color: var(--muted-foreground); font-size: 13px; }
 .empty-responses svg { margin: 0 auto 12px; color: var(--primary); }
 .guest { border-bottom: 1px solid var(--border); padding: 20px 5px; overflow-wrap: anywhere; }
@@ -289,6 +298,9 @@ body { margin: 0; font-family: var(--font-sans); font-weight: 400; -webkit-font-
   .quote { font-size: 18px; }
   .responses-section h2 { font-size: 26px; }
   .responses-section .section-heading { gap: 10px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 12px; }
+  .links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 370px) {
   .birthday-hero h1 { font-size: 54px; }
