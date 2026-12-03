@@ -186,11 +186,11 @@
 @theme inline {
   --color-lilac: var(--lilac);
   --color-silver: var(--silver);
-  --font-sans: "Nunito", sans-serif;
-  --font-display: "Fredoka", sans-serif;
+  --font-sans: "Jost", sans-serif;
+  --font-display: "Cormorant Garamond", serif;
 }
 html { scroll-behavior: smooth; scroll-padding-top: 32px; }
-body { margin: 0; font-family: var(--font-sans); }
+body { margin: 0; font-family: var(--font-sans); font-weight: 400; -webkit-font-smoothing: antialiased; }
 .space-root { min-height: 100vh; background: var(--background); color: var(--foreground); overflow: clip; }
 .cosmic-sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
 .cosmic-sky canvas { width: 100%; height: 100%; }
@@ -199,56 +199,56 @@ body { margin: 0; font-family: var(--font-sans); }
 .invite-container { position: relative; z-index: 1; width: min(1060px, calc(100% - 64px)); margin: auto; }
 .invite-nav { height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); font-size: 13px; }
 .invite-nav a { display: inline-flex; align-items: center; gap: 8px; color: var(--lilac); text-decoration: none; }
-.invite-nav .mini-brand { font-family: var(--font-display); font-size: 19px; color: var(--foreground); }
+.invite-nav .mini-brand { font-family: var(--font-display); font-size: 23px; font-weight: 500; letter-spacing: .07em; color: var(--foreground); }
 .mini-brand svg { color: var(--accent); }
 .birthday-hero { position: relative; min-height: 505px; display: grid; place-items: center; text-align: center; }
 .celestial-art { position: absolute; width: 100%; height: auto; top: 4px; left: 0; pointer-events: none; animation: celestial-float 7s ease-in-out infinite; }
 .hero-copy { position: relative; padding: 56px 0 35px; }
-.kicker { display: flex; align-items: center; justify-content: center; gap: 15px; font-size: 11px; font-weight: 800; color: var(--lilac); }
+.kicker { display: flex; align-items: center; justify-content: center; gap: 15px; font-size: 11px; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--lilac); }
 .kicker span { color: var(--accent); font-size: 18px; }
-.birthday-hero h1 { font-family: var(--font-display); font-weight: 600; line-height: .94; margin: 23px 0 17px; font-size: 82px; }
+.birthday-hero h1 { font-family: var(--font-display); font-weight: 500; line-height: .9; margin: 23px 0 17px; font-size: 92px; letter-spacing: .01em; }
 .title-top, .title-bottom { display: block; }
-.title-top { color: var(--silver); font-size: 78px; }
-.eighteen { color: var(--accent); font-size: 98px; }
-.eighteen sup { font-size: 31px; vertical-align: super; padding-left: 4px; }
-.title-bottom { background: var(--chrome-gradient); background-clip: text; -webkit-background-clip: text; color: transparent; filter: drop-shadow(var(--title-shadow)); }
-.hero-tagline { font-size: 19px; font-style: italic; color: var(--lilac); }
-.subtitle { display: flex; align-items: center; justify-content: center; gap: 20px; color: var(--accent); font-size: 21px; font-weight: 700; margin: 18px 0 22px; }
-.subtitle span { color: var(--lilac); }
-.cosmic-button { background: var(--gloss-gradient); color: var(--primary-foreground); border: 1px solid var(--lilac); border-radius: 999px; box-shadow: inset 0 1px 0 var(--gloss), var(--cosmic-shadow); font-weight: 800; font-size: 14px; transition: transform .2s, box-shadow .2s; }
+.title-top { color: var(--silver); font-size: 86px; }
+.eighteen { color: var(--accent); font-size: 112px; }
+.eighteen sup { font-size: 34px; vertical-align: super; padding-left: 6px; }
+.title-bottom { background: var(--chrome-gradient); background-clip: text; -webkit-background-clip: text; color: transparent; filter: drop-shadow(var(--title-shadow)); letter-spacing: .1em; }
+.hero-tagline { font-family: var(--font-display); font-size: 25px; font-style: italic; font-weight: 400; color: var(--lilac); }
+.subtitle { display: flex; align-items: center; justify-content: center; gap: 20px; color: var(--accent); font-family: var(--font-display); font-size: 27px; font-weight: 500; letter-spacing: .16em; margin: 18px 0 22px; }
+.subtitle span { color: var(--lilac); letter-spacing: 0; }
+.cosmic-button { background: var(--gloss-gradient); color: var(--primary-foreground); border: 1px solid var(--lilac); border-radius: 999px; box-shadow: inset 0 1px 0 var(--gloss), var(--cosmic-shadow); font-weight: 500; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; transition: transform .2s, box-shadow .2s; }
 .cosmic-button:hover { background: var(--cosmic-gradient); transform: translateY(-2px); }
 .hero-cta { height: 42px; min-width: 150px; }
 .countdown-section { width: min(520px, 100%); margin: 0 auto; text-align: center; padding: 8px 0 34px; }
-.section-eyebrow { font-size: 10px; font-weight: 800; color: var(--muted-foreground); text-align: center; }
+.section-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--muted-foreground); text-align: center; }
 .section-eyebrow span { color: var(--accent); padding: 0 7px; }
 .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin: 19px 0 23px; }
 .countdown > div { border: 1px solid var(--border); border-radius: 8px; background: color-mix(in oklch, var(--card) 85%, transparent); padding: 12px 0 11px; box-shadow: inset 0 1px 0 color-mix(in oklch, var(--lilac) 14%, transparent); }
-.countdown span { display: block; font-family: var(--font-display); color: var(--lilac); font-size: 40px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.countdown span { display: block; font-family: var(--font-display); color: var(--lilac); font-size: 46px; font-weight: 500; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .countdown > div:nth-child(even) span { color: var(--accent); }
-.countdown small { font-size: 9px; color: var(--muted-foreground); font-weight: 700; }
+.countdown small { font-size: 9px; color: var(--muted-foreground); font-weight: 500; letter-spacing: .22em; }
 .scroll-cue { display: inline-flex; color: var(--muted-foreground); padding: 7px; }
 .event-section { border-top: 1px solid var(--border); padding: 48px 0 52px; text-align: center; }
 .section-heading { display: flex; justify-content: center; align-items: center; gap: 18px; }
 .section-heading > span { color: var(--accent); font-size: 25px; }
-.section-heading h2 { font-family: var(--font-display); font-size: 34px; font-weight: 500; line-height: 1.15; }
+.section-heading h2 { font-family: var(--font-display); font-size: 42px; font-weight: 500; line-height: 1.15; letter-spacing: .03em; }
 .event-date { color: var(--muted-foreground); font-size: 14px; margin: 13px 0 24px; }
 .dress-code { position: relative; max-width: 520px; margin: 0 auto; padding: 25px 18px; border-top: 1px solid var(--primary); border-bottom: 1px solid var(--primary); background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--primary) 10%, transparent), transparent); }
-.dress-label { display: block; font-size: 10px; color: var(--lilac); font-weight: 800; margin-bottom: 6px; }
-.dress-code strong { display: block; font-family: var(--font-display); font-size: 43px; font-weight: 500; color: var(--accent); }
+.dress-label { display: block; font-size: 10px; color: var(--lilac); font-weight: 500; letter-spacing: .32em; text-transform: uppercase; margin-bottom: 6px; }
+.dress-code strong { display: block; font-family: var(--font-display); font-size: 52px; font-weight: 500; letter-spacing: .12em; color: var(--accent); }
 .dress-star { position: absolute; top: 10px; right: 13px; color: var(--lilac); font-size: 28px; }
-.quote { margin: 28px 0 0; font-size: 17px; line-height: 1.8; font-style: italic; color: var(--lilac); }
+.quote { margin: 28px 0 0; font-family: var(--font-display); font-size: 22px; font-weight: 400; line-height: 1.7; font-style: italic; color: var(--lilac); }
 .rsvp-section { border-top: 1px solid var(--border); padding: 50px 0 35px; }
 .rsvp-section .section-heading { margin-top: 13px; }
 .description { text-align: center; color: var(--muted-foreground); font-size: 14px; margin: 12px 0 26px; }
 .rsvp-form { max-width: 520px; margin: auto; }
-.rsvp-form label, .rsvp-form legend { display: block; color: var(--lilac); font-size: 12px; font-weight: 700; margin: 19px 0 8px; }
+.rsvp-form label, .rsvp-form legend { display: block; color: var(--lilac); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; margin: 19px 0 8px; }
 .rsvp-form input[type="text"], .rsvp-form input[type="number"], .rsvp-form textarea { width: 100%; border: 1px solid var(--input); border-radius: 8px; background: color-mix(in oklch, var(--card) 90%, transparent); padding: 13px 15px; color: var(--foreground); font: inherit; font-size: 14px; outline: none; }
 .rsvp-form input:focus, .rsvp-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in oklch, var(--accent) 15%, transparent); }
 .rsvp-form input::placeholder, .rsvp-form textarea::placeholder { color: var(--muted-foreground); opacity: .7; }
 .rsvp-form fieldset { min-width: 0; }
 .rsvp-form textarea { min-height: 110px; resize: vertical; }
 .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.radio-group label { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--input); padding: 12px 8px; border-radius: 8px; cursor: pointer; color: var(--muted-foreground); min-height: 46px; }
+.radio-group label { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--input); padding: 12px 8px; border-radius: 8px; cursor: pointer; color: var(--muted-foreground); min-height: 46px; letter-spacing: .06em; }
 .radio-group label.selected { border-color: var(--primary); color: var(--lilac); background: color-mix(in oklch, var(--primary) 13%, var(--background)); }
 .radio-group input { accent-color: var(--primary); }
 .submit-button { width: 100%; height: 48px; margin-top: 25px; background: linear-gradient(180deg, var(--accent), color-mix(in oklch, var(--accent) 82%, var(--primary))); border-color: var(--accent); }
@@ -258,41 +258,42 @@ body { margin: 0; font-family: var(--font-sans); }
 .empty-responses { padding: 27px 0 0; text-align: center; color: var(--muted-foreground); font-size: 13px; }
 .empty-responses svg { margin: 0 auto 12px; color: var(--primary); }
 .guest { border-bottom: 1px solid var(--border); padding: 20px 5px; overflow-wrap: anywhere; }
-.guest strong { color: var(--lilac); font-size: 16px; }
+.guest strong { font-family: var(--font-display); color: var(--lilac); font-size: 21px; font-weight: 500; letter-spacing: .04em; }
 .guest p { color: var(--muted-foreground); font-size: 13px; margin-top: 6px; }
 .invite-container footer { border-top: 1px solid var(--border); padding: 32px 0 40px; text-align: center; }
 .footer-sparkle { font-size: 30px; color: var(--accent); }
-.invite-container footer p { font-family: var(--font-display); color: var(--lilac); font-size: 18px; margin: 9px 0; }
+.invite-container footer p { font-family: var(--font-display); color: var(--lilac); font-size: 16px; font-weight: 500; letter-spacing: .3em; margin: 9px 0; }
 .invite-container footer small { color: var(--muted-foreground); font-size: 9px; }
-.footer-signoff { display: block; color: var(--primary); font-size: 12px; font-style: italic; margin-top: 14px; }
+.footer-signoff { display: block; font-family: var(--font-display); color: var(--primary); font-size: 16px; font-style: italic; margin-top: 14px; }
 @keyframes celestial-float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
 @keyframes shooting { 0%,90%,100% { opacity: 0; transform: translate(0,0) rotate(-35deg); } 92% { opacity: .85; } 97% { opacity: 0; transform: translate(-400px,280px) rotate(-35deg); } }
 @media (max-width: 700px) {
   .invite-container { width: calc(100% - 36px); }
   .invite-nav { height: 66px; }
-  .invite-nav .mini-brand { font-size: 17px; }
+  .invite-nav .mini-brand { font-size: 20px; }
   .birthday-hero { min-height: 480px; }
   .celestial-art { width: 140%; max-width: none; left: -20%; top: 12px; opacity: .85; }
   .hero-copy { padding: 92px 0 25px; }
-  .birthday-hero h1 { font-size: 56px; }
-  .title-top { font-size: 57px; }
-  .eighteen { font-size: 76px; }
-  .eighteen sup { font-size: 23px; }
-  .hero-tagline { font-size: 17px; }
-  .subtitle { font-size: 19px; }
+  .birthday-hero h1 { font-size: 62px; }
+  .title-top { font-size: 64px; }
+  .eighteen { font-size: 88px; }
+  .eighteen sup { font-size: 26px; }
+  .hero-tagline { font-size: 19px; }
+  .subtitle { font-size: 21px; letter-spacing: .12em; }
   .countdown { gap: 8px; }
-  .countdown span { font-size: 34px; }
-  .section-eyebrow { font-size: 8px; }
+  .countdown span { font-size: 38px; }
+  .section-eyebrow { font-size: 8px; letter-spacing: .22em; }
   .event-section { padding: 38px 0; }
-  .section-heading h2 { font-size: 30px; }
-  .dress-code strong { font-size: 36px; }
-  .quote { font-size: 15px; }
-  .responses-section h2 { font-size: 23px; }
+  .section-heading h2 { font-size: 34px; }
+  .dress-code strong { font-size: 40px; letter-spacing: .08em; }
+  .quote { font-size: 18px; }
+  .responses-section h2 { font-size: 26px; }
   .responses-section .section-heading { gap: 10px; }
 }
 @media (max-width: 370px) {
-  .birthday-hero h1 { font-size: 49px; }
-  .title-top { font-size: 51px; }
+  .birthday-hero h1 { font-size: 54px; }
+  .title-top { font-size: 56px; }
+  .eighteen { font-size: 74px; }
   .radio-group { gap: 8px; }
   .radio-group label { font-size: 11px; gap: 5px; }
 }
