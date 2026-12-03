@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "my 18th birthday | A Night Among the Stars" },
-      { name: "description", content: "Una notte speciale sotto le stelle. 3 gennaio 2027." },
+      { name: "description", content: "Una notte speciale sotto le stelle. 2 gennaio 2027." },
       { name: "theme-color", content: "#090910" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

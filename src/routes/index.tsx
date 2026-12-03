@@ -9,10 +9,10 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "my 18th birthday | A Night Among the Stars" },
-      { name: "description", content: "Una notte speciale sotto le stelle. 3 gennaio 2027." },
+      { name: "description", content: "Una notte speciale sotto le stelle. 2 gennaio 2027." },
       { name: "theme-color", content: "#090910" },
       { property: "og:title", content: "my 18th birthday" },
-      { property: "og:description", content: "A Night Among the Stars · 3 gennaio 2027" },
+      { property: "og:description", content: "A Night Among the Stars · 2 gennaio 2027" },
       { property: "og:url", content: "/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 
 type Resp = { name: string; attending: "yes" | "no"; count: number; note: string; date: string };
 const STORAGE_KEY = "my18BirthdayResponses";
-const EVENT = new Date(2027, 0, 3, 0, 0, 0).getTime();
+const EVENT = new Date(2027, 0, 2, 0, 0, 0).getTime();
 
 function getResponses(): Resp[] {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
@@ -94,7 +94,7 @@ function Index() {
             <p className="kicker"><span>✦</span> YOU ARE THE STAR <span>✦</span></p>
             <h1><span className="title-top">MY <span className="eighteen">18<sup>TH</sup></span></span><span className="title-bottom">BIRTHDAY</span></h1>
             <p className="hero-tagline">A night among the stars</p>
-            <p className="subtitle"><span>✧</span> 03.01.2027 <span>✧</span></p>
+            <p className="subtitle"><span>✧</span> 02.01.2027 <span>✧</span></p>
             <Button asChild className="cosmic-button hero-cta"><a href="#rsvp">Ci sarò <Star size={16} /></a></Button>
           </div>
         </header>
@@ -107,8 +107,8 @@ function Index() {
 
         <section className="event-section" id="details">
           <div className="section-heading"><span>✧</span><h2>La serata</h2><span>✧</span></div>
-          <p className="event-date">Domenica 3 gennaio 2027</p>
-          <div className="dress-code"><span className="dress-label">DRESS CODE</span><strong>TOTAL BLACK</strong><span className="dress-star" aria-hidden="true">✦</span></div>
+          <p className="event-date">Sabato 2 gennaio 2027</p>
+          <div className="dress-code"><span className="dress-label">DRESS CODE</span><strong>NERO TOTALE</strong><span className="dress-star" aria-hidden="true">✦</span></div>
           <p className="quote">“Stanotte brilliamo insieme,<br />perché ogni stella merita il suo cielo.”</p>
         </section>
 
@@ -153,7 +153,7 @@ function Index() {
           )}
         </section>
 
-        <footer><span className="footer-sparkle">✦</span><p>YOU ARE THE STAR</p><small>MY 18TH BIRTHDAY · 03.01.2027</small><span className="footer-signoff">with love, under the stars ♡</span></footer>
+        <footer><span className="footer-sparkle">✦</span><p>YOU ARE THE STAR</p><small>MY 18TH BIRTHDAY · 02.01.2027</small><span className="footer-signoff">with love, under the stars ♡</span></footer>
       </main>
     </div>
   );
