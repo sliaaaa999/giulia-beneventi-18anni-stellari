@@ -107,8 +107,9 @@ function Index() {
 
         <section className="event-section" id="details">
           <div className="section-heading"><span>✧</span><h2>La serata</h2><span>✧</span></div>
-          <p className="event-date">Sabato 2 gennaio 2027</p>
-          <div className="dress-code"><span className="dress-label">DRESS CODE</span><strong>NERO TOTALE</strong><span className="dress-star" aria-hidden="true">✦</span></div>
+          <p className="event-date">Sabato 2 gennaio 2027 · dalle 20:00</p>
+          <p className="description"><a href="https://maps.app.goo.gl/fzriNJHHFHa51cQz8" target="_blank" rel="noreferrer"><strong>EUFORIA Show Club</strong><br />Via Degli Agrostemmi 210 – Roma (zona Santa Palomba)</a></p>
+          <div className="dress-code"><span className="dress-label">DRESS CODE</span><strong>NERO TOTALE</strong><span className="dress-label">+ un sorriso per tutta la serata ☺</span><span className="dress-star" aria-hidden="true">✦</span></div>
           <p className="quote">“Stanotte brilliamo insieme,<br />perché ogni stella merita il suo cielo.”</p>
         </section>
 
