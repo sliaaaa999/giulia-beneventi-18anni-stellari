@@ -1,0 +1,50 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+const GATEWAY_URL = "https://connector-gateway.lovable.dev/google_sheets/v4";
+const SHEET_ID = "1Y3mjHXj3HiI3IaaDxpxz8In-5xX7rV_IkZlf6e5wII0";
+
+function headers() {
+  const lovable = process.env["LOVABLE_API_KEY"];
+  const sheets = process.env["GOOGLE_SHEETS_API_KEY"];
+  if (!lovable || !sheets) throw new Error("Collegamento a Google Fogli mancante");
+  return { Authorization: `Bearer ${lovable}`, "X-Connection-Api-Key": sheets, "Content-Type": "application/json" };
+}
+
+const rsvpSchema = z.object({
+  nome: z.string().trim().min(1).max(60),
+  cognome: z.string().trim().min(1).max(60),
+  telefono: z.string().trim().min(5).max(25),
+  email: z.string().trim().max(120).email().or(z.literal("")),
+  celiaco: z.boolean(),
+  intolleranze: z.string().trim().max(300),
+  presenza: z.enum(["si", "no"]),
+  pensierino: z.string().trim().max(500),
+});
+
+export const sendRsvp = createServerFn({ method: "POST" })
+  .inputValidator((d) => rsvpSchema.parse(d))
+  .handler(async ({ data }) => {
+    const row = [data.nome, data.cognome, data.telefono, data.email, data.celiaco ? "SÌ" : "NO", data.intolleranze,
+      data.presenza === "si" ? "CI SARÒ" : "NON CI SARÒ", data.pensierino, new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" })];
+    const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/Foglio1!A:I:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
+      method: "POST", headers: headers(), body: JSON.stringify({ values: [row] }),
+    });
+    if (!res.ok) {
+      console.error(`Sheets append failed [${res.status}]: ${await res.text()}`);
+      return { ok: false as const };
+    }
+    return { ok: true as const };
+  });
+
+// Public board: only first name, attendance and note — never phone, email or health data.
+export const listRsvp = createServerFn({ method: "GET" }).handler(async () => {
+  const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/Foglio1!A2:I500`, { headers: headers() });
+  if (!res.ok) {
+    console.error(`Sheets read failed [${res.status}]: ${await res.text()}`);
+    return { items: [] as { nome: string; presenza: string; pensierino: string }[] };
+  }
+  const json = (await res.json()) as { values?: string[][] };
+  const items = (json.values ?? []).filter((r) => r[0]).map((r) => ({ nome: r[0] ?? "", presenza: r[6] ?? "", pensierino: r[7] ?? "" }));
+  return { items: items.reverse() };
+});

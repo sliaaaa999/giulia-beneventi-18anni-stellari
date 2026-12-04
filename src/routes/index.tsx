@@ -3,16 +3,19 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowDown, ArrowUpRight, Heart, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
+import { PhotoStars } from "@/components/photo-stars";
+import { useServerFn } from "@tanstack/react-start";
+import { sendRsvp, listRsvp } from "@/lib/rsvp.functions";
 import celestialStickers from "@/assets/celestial-stickers.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "my 18th birthday | A Night Among the Stars" },
+      { title: "I miei 18 anni | Una notte tra le stelle" },
       { name: "description", content: "Una notte speciale sotto le stelle. 2 gennaio 2027." },
       { name: "theme-color", content: "#090910" },
-      { property: "og:title", content: "my 18th birthday" },
-      { property: "og:description", content: "A Night Among the Stars · 2 gennaio 2027" },
+      { property: "og:title", content: "I miei 18 anni" },
+      { property: "og:description", content: "Una notte tra le stelle · 2 gennaio 2027" },
       { property: "og:url", content: "/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -22,13 +25,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Resp = { name: string; attending: "yes" | "no"; count: number; note: string; date: string };
-const STORAGE_KEY = "my18BirthdayResponses";
-const EVENT = new Date(2027, 0, 2, 0, 0, 0).getTime();
-
-function getResponses(): Resp[] {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
-}
+const EVENT = new Date(2027, 0, 3, 0, 0, 0).getTime();
 
 function Countdown() {
   const [t, setT] = useState<string[] | null>(null);
@@ -56,85 +53,92 @@ function Countdown() {
 }
 
 function Index() {
-  const [responses, setResponses] = useState<Resp[]>([]);
-  const [attending, setAttending] = useState<"yes" | "no">("yes");
-  const [name, setName] = useState("");
-  const [count, setCount] = useState("1");
-  const [note, setNote] = useState("");
+  const [responses, setResponses] = useState<{ nome: string; presenza: string; pensierino: string }[]>([]);
+  const [attending, setAttending] = useState<"si" | "no">("si");
+  const [form, setForm] = useState({ nome: "", cognome: "", telefono: "", email: "", intolleranze: "", pensierino: "" });
+  const [celiaco, setCeliaco] = useState(false);
+  const [sending, setSending] = useState(false);
   const [message, setMessage] = useState("");
+  const send = useServerFn(sendRsvp);
+  const list = useServerFn(listRsvp);
+  const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  useEffect(() => { setResponses(getResponses()); }, []);
+  useEffect(() => { list().then((r) => setResponses(r.items)).catch(() => {}); }, [list]);
 
-  const submit = (e: FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault();
-    const n = name.trim().slice(0, 80);
-    if (!n) return setMessage("Inserisci il tuo nome.");
-    const c = attending === "yes" ? Number(count) : 0;
-    if (attending === "yes" && (!Number.isInteger(c) || c < 1 || c > 10))
-      return setMessage("Inserisci un numero valido di persone (1–10).");
-    const next = [...getResponses(), { name: n, attending, count: c, note: note.trim().slice(0, 500), date: new Date().toLocaleString("it-IT") }];
+    if (!form.nome.trim() || !form.cognome.trim()) return setMessage("Inserisci nome e cognome.");
+    if (form.telefono.replace(/\D/g, "").length < 6) return setMessage("Inserisci un numero di telefono valido.");
+    setSending(true); setMessage("");
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      setResponses(next); setName(""); setCount("1"); setNote(""); setAttending("yes");
-      setMessage("Risposta salvata. Grazie di cuore! ✧");
-    } catch { setMessage("Impossibile salvare la risposta."); }
+      const r = await send({ data: { ...form, celiaco, presenza: attending } });
+      if (!r.ok) { setMessage("Non sono riuscita a salvare la risposta, riprova tra poco."); return; }
+      setForm({ nome: "", cognome: "", telefono: "", email: "", intolleranze: "", pensierino: "" }); setCeliaco(false); setAttending("si");
+      setMessage("Risposta inviata. Grazie di cuore! ✧");
+      list().then((x) => setResponses(x.items)).catch(() => {});
+    } catch { setMessage("Controlla i dati inseriti e riprova."); }
+    finally { setSending(false); }
   };
 
   return (
     <div className="space-root">
       <CosmicStarfield />
+      <PhotoStars />
       <main className="invite-container">
         <nav className="invite-nav" aria-label="Navigazione invito">
-          <a className="mini-brand" href="#top"><Sparkles size={17} /> my eighteen</a>
+          <a className="mini-brand" href="#top"><Sparkles size={17} /> i miei diciotto</a>
           <a href="#rsvp">Ci sarai? <ArrowUpRight size={15} /></a>
         </nav>
         <header className="birthday-hero" id="top">
           <img className="celestial-art" src={celestialStickers} alt="" width={1536} height={1024} />
           <div className="hero-copy">
-            <p className="kicker"><span>✦</span> YOU ARE THE STAR <span>✦</span></p>
-            <h1><span className="title-top">MY <span className="eighteen">18<sup>TH</sup></span></span><span className="title-bottom">BIRTHDAY</span></h1>
-            <p className="hero-tagline">A night among the stars</p>
+            <p className="kicker"><span>✦</span> SEI TU LA STELLA <span>✦</span></p>
+            <h1><span className="title-top">I MIEI <span className="eighteen">18</span></span><span className="title-bottom">ANNI</span></h1>
+            <p className="hero-tagline">Una notte tra le stelle</p>
             <p className="subtitle"><span>✧</span> 02.01.2027 <span>✧</span></p>
             <Button asChild className="cosmic-button hero-cta"><a href="#rsvp">Ci sarò <Star size={16} /></a></Button>
           </div>
         </header>
 
         <section className="countdown-section" aria-labelledby="countdown-title">
-          <p className="section-eyebrow" id="countdown-title">COUNTDOWN <span>✦</span> THE PARTY IS GETTING CLOSER</p>
+          <p className="section-eyebrow" id="countdown-title">CONTO ALLA ROVESCIA <span>✦</span> AL 3 GENNAIO</p>
           <Countdown />
           <a href="#details" className="scroll-cue" aria-label="Vai ai dettagli della serata"><ArrowDown size={17} /></a>
         </section>
 
         <section className="event-section" id="details">
           <div className="section-heading"><span>✧</span><h2>La serata</h2><span>✧</span></div>
-          <p className="event-date">Sabato 2 gennaio 2027 · dalle 20:00</p>
+          <p className="event-date">Sabato 2 gennaio 2027 · dalle 20:00<br />si festeggia fino al 3 gennaio, senza orario di fine</p>
           <p className="description"><a href="https://maps.app.goo.gl/fzriNJHHFHa51cQz8" target="_blank" rel="noreferrer"><strong>EUFORIA Show Club</strong><br />Via Degli Agrostemmi 210 – Roma (zona Santa Palomba)</a></p>
           <div className="dress-code"><span className="dress-label">DRESS CODE</span><strong>NERO TOTALE</strong><span className="dress-label">+ un sorriso per tutta la serata ☺</span><span className="dress-star" aria-hidden="true">✦</span></div>
           <p className="quote">“Stanotte brilliamo insieme,<br />perché ogni stella merita il suo cielo.”</p>
         </section>
 
         <section className="rsvp-section" id="rsvp">
-          <p className="section-eyebrow">A LITTLE NOTE FROM YOU <span>✦</span></p>
+          <p className="section-eyebrow">UN PENSIERO DA TE <span>✦</span></p>
           <div className="section-heading"><span>✦</span><h2>Ci sarai?</h2><span>✦</span></div>
-          <p className="description">Fammi sapere se ci sarai ✧</p>
-          <form onSubmit={submit} className="rsvp-form" aria-label="RSVP">
-            <label htmlFor="name">Nome e cognome</label>
-            <input id="name" type="text" placeholder="Il tuo nome tra le stelle" autoComplete="name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} required />
+          <p className="description">Ogni invitato compila il modulo con i propri dati ✧</p>
+          <form onSubmit={submit} className="rsvp-form" aria-label="Conferma presenza">
+            <div className="two-cols">
+              <div><label htmlFor="nome">Nome *</label><input id="nome" type="text" autoComplete="given-name" value={form.nome} maxLength={60} onChange={set("nome")} required /></div>
+              <div><label htmlFor="cognome">Cognome *</label><input id="cognome" type="text" autoComplete="family-name" value={form.cognome} maxLength={60} onChange={set("cognome")} required /></div>
+            </div>
+            <label htmlFor="telefono">Telefono *</label>
+            <input id="telefono" type="tel" autoComplete="tel" value={form.telefono} maxLength={25} onChange={set("telefono")} required />
+            <label htmlFor="email">Email</label>
+            <input id="email" type="email" autoComplete="email" value={form.email} maxLength={120} onChange={set("email")} />
             <fieldset><legend>Presenza</legend>
             <div className="radio-group">
-              <label className={attending === "yes" ? "selected" : ""}><input type="radio" name="attending" checked={attending === "yes"} onChange={() => setAttending("yes")} /> Ci sarò <Sparkles size={15} /></label>
+              <label className={attending === "si" ? "selected" : ""}><input type="radio" name="attending" checked={attending === "si"} onChange={() => setAttending("si")} /> Ci sarò <Sparkles size={15} /></label>
               <label className={attending === "no" ? "selected" : ""}><input type="radio" name="attending" checked={attending === "no"} onChange={() => setAttending("no")} /> Non potrò esserci</label>
             </div>
             </fieldset>
-            {attending === "yes" && (
-              <>
-                <label htmlFor="count">Numero di persone</label>
-                <input id="count" type="number" min={1} max={10} value={count} onChange={(e) => setCount(e.target.value)} />
-              </>
-            )}
-            <label htmlFor="note">Un pensierino per me</label>
-            <textarea id="note" placeholder="Un desiderio, un ricordo, un po’ di magia…" value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />
-            <Button type="submit" className="cosmic-button submit-button">Invia risposta <Heart size={17} /></Button>
+            <label className="check-row"><input type="checkbox" checked={celiaco} onChange={(e) => setCeliaco(e.target.checked)} /> Sono celiaco/a</label>
+            <label htmlFor="intolleranze">Altre intolleranze</label>
+            <input id="intolleranze" type="text" value={form.intolleranze} maxLength={300} onChange={set("intolleranze")} />
+            <label htmlFor="pensierino">Un pensierino per me</label>
+            <textarea id="pensierino" placeholder="Un desiderio, un ricordo, un po’ di magia…" value={form.pensierino} maxLength={500} onChange={set("pensierino")} />
+            <Button type="submit" disabled={sending} className="cosmic-button submit-button">{sending ? "Invio…" : "Invia risposta"} <Heart size={17} /></Button>
             <p id="message" role="status">{message}</p>
           </form>
         </section>
@@ -144,17 +148,25 @@ function Index() {
           {responses.length === 0 ? (
             <div className="empty-responses"><Heart size={24} /><p>Nessuna risposta ancora.</p></div>
           ) : (
-            [...responses].reverse().map((r, i) => (
+            responses.map((r, i) => (
               <div className="guest" key={i}>
-                <strong>{r.name}</strong>
-                <p>{r.attending === "yes" ? `Presente · ${r.count} ${r.count === 1 ? "persona" : "persone"}` : "Non potrà esserci"}</p>
-                {r.note && <p>“{r.note}”</p>}
+                <strong>{r.nome}</strong>
+                <p>{r.presenza === "NON CI SARÒ" ? "Non potrà esserci" : "Ci sarà ✦"}</p>
+                {r.pensierino && <p>“{r.pensierino}”</p>}
               </div>
             ))
           )}
         </section>
 
-        <footer><span className="footer-sparkle">✦</span><p>YOU ARE THE STAR</p><small>MY 18TH BIRTHDAY · 02.01.2027</small><span className="footer-signoff">with love, under the stars ♡</span></footer>
+        <footer><span className="footer-sparkle">✦</span><p>SEI TU LA STELLA</p><small>I MIEI 18 ANNI · 02.01.2027</small><span className="footer-signoff">con amore, sotto le stelle ♡</span>
+          <nav className="venue-links" aria-label="Siti del locale">
+            <a href="https://euforiashowclub.com/giulia-benvenuti/" target="_blank" rel="noreferrer">Pagina del locale</a>
+            <a href="https://www.instagram.com/euforiashowclub/" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/EUFORIAShowClub" target="_blank" rel="noreferrer">Facebook</a>
+            <a href="https://www.tiktok.com/@euforiashowclub" target="_blank" rel="noreferrer">TikTok</a>
+            <a href="https://jottacloud.com/share/b4fd2kiursd2" target="_blank" rel="noreferrer">Album foto</a>
+          </nav>
+        </footer>
       </main>
     </div>
   );
