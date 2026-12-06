@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep decorative canvas animation in a separate browser-effect component; read its palette from global semantic tokens and respect reduced motion.
+
+- Keep face-centered portrait derivatives in asset pointers and confine decorative photo movement to separate orbit cells; this prevents screenshots, faces and invitation text from overlapping.
