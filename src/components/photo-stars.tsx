@@ -18,42 +18,108 @@ import p16 from "@/assets/ritratto-16.jpg.asset.json";
 
 const photos = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16].map((photo) => photo.url);
 
-/** Each portrait drifts inside its own orbit so faces never cross text or each other. */
+type Motion = { ax: number; ay: number; phase: number; speed: number; depth: number };
+
+/**
+ * Ogni ritratto fluttua dentro la propria cella con traiettorie ampie:
+ * la cella resta ferma (il volto non finisce mai sul testo) mentre la foto
+ * attraversa lo spazio, cambia profondità e incrocia le vicine.
+ */
 export function PhotoStars() {
+  const containerRef = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
+
   useEffect(() => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const state = photos.map(() => ({ x: 0, y: 0, angle: Math.random() * Math.PI * 2, target: 0, next: 0 }));
+    const root = containerRef.current;
+    if (!root) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motions: Motion[] = photos.map((_, index) => ({
+      ax: 42,
+      ay: 30,
+      phase: (index / photos.length) * Math.PI * 2 + Math.random() * 0.7,
+      speed: 0.34 + (index % 5) * 0.045 + Math.random() * 0.08,
+      depth: 0.94 + (index % 4) * 0.05,
+    }));
+
+    const measure = () => {
+      const cells = root.querySelectorAll<HTMLElement>(".photo-orbit");
+      cells.forEach((cell, index) => {
+        const motion = motions[index];
+        if (!motion) return;
+        const rect = cell.getBoundingClientRect();
+        motion.ax = Math.max(16, rect.width * 0.66);
+        motion.ay = Math.max(12, rect.height * 0.48);
+      });
+    };
+    measure();
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+
     let raf = 0;
-    let last = performance.now();
     const step = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      state.forEach((s, i) => {
-        if (now > s.next) { s.target = Math.random() * Math.PI * 2; s.next = now + 2500 + Math.random() * 3500; }
-        s.angle += (s.target - s.angle) * dt;
-        s.x += Math.cos(s.angle) * dt * 2;
-        s.y += Math.sin(s.angle) * dt * 2;
-        if (Math.abs(s.x) > 6) { s.angle = Math.PI - s.angle; s.target = s.angle; s.x = Math.max(-6, Math.min(6, s.x)); }
-        if (Math.abs(s.y) > 6) { s.angle = -s.angle; s.target = s.angle; s.y = Math.max(-6, Math.min(6, s.y)); }
-        const el = refs.current[i];
-        if (el) el.style.transform = `translate(${s.x}px, ${s.y}px)`;
+      const t = now / 1000;
+      motions.forEach((motion, index) => {
+        const element = refs.current[index];
+        if (!element) return;
+        const x =
+          Math.sin(t * motion.speed + motion.phase) * motion.ax +
+          Math.sin(t * 0.19 + motion.phase * 1.7) * motion.ax * 0.42;
+        const y =
+          Math.cos(t * motion.speed * 0.84 + motion.phase * 2.1) * motion.ay +
+          Math.cos(t * 0.16 + motion.phase) * motion.ay * 0.36;
+        const scale = motion.depth + Math.sin(t * 0.27 + motion.phase) * 0.07;
+        const rotate = Math.sin(t * 0.21 + motion.phase) * 2.4;
+        element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rotate.toFixed(2)}deg)`;
+        element.style.zIndex = String(20 + Math.round(scale * 20));
       });
       raf = requestAnimationFrame(step);
     };
+
     const start = () => {
       cancelAnimationFrame(raf);
-      if (!reduced.matches) { last = performance.now(); raf = requestAnimationFrame(step); }
+      if (reduced.matches) {
+        refs.current.forEach((element) => {
+          if (element) {
+            element.style.transform = "";
+            element.style.zIndex = "";
+          }
+        });
+        return;
+      }
+      raf = requestAnimationFrame(step);
     };
+
+    const onVisibility = () => {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else start();
+    };
+
     start();
     reduced.addEventListener("change", start);
-    return () => { cancelAnimationFrame(raf); reduced.removeEventListener("change", start); };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+      reduced.removeEventListener("change", start);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, []);
+
   return (
-    <div className="photo-stars" aria-hidden="true">
-      {photos.map((src, i) => (
+    <div className="photo-stars" ref={containerRef} aria-hidden="true">
+      {photos.map((src, index) => (
         <div className="photo-orbit" key={src}>
-          <div ref={(el) => { refs.current[i] = el; }} className={`photo-star ${i % 2 === 1 || i === 12 ? "photo-circle" : ""}`}>
+          <div
+            ref={(element) => {
+              refs.current[index] = element;
+            }}
+            className={`photo-star ${index % 2 === 1 || index === 12 ? "photo-circle" : ""}`}
+          >
+            <span className="photo-halo" />
+            <span className="photo-trail" />
             <img src={src} alt="" loading="lazy" width={640} height={640} />
           </div>
         </div>

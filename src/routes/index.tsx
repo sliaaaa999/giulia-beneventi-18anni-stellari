@@ -3,7 +3,13 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowDown, ArrowUpRight, Heart, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
+import { CosmicEffects } from "@/components/cosmic-effects";
 import { PhotoStars } from "@/components/photo-stars";
+import { TotalBlack } from "@/components/total-black";
+import { MemoryWall } from "@/components/memory-wall";
+import { Constellations } from "@/components/constellations";
+import { AdminPanel } from "@/components/admin-panel";
+import GalaxyGame from "@/components/GalaxyGame";
 import { useServerFn } from "@tanstack/react-start";
 import { sendRsvp, listRsvp } from "@/lib/rsvp.functions";
 import celestialStickers from "@/assets/celestial-stickers.png";
@@ -83,10 +89,15 @@ function Index() {
   return (
     <div className="space-root">
       <CosmicStarfield />
+      <CosmicEffects />
       <main className="invite-container">
         <nav className="invite-nav" aria-label="Navigazione invito">
           <a className="mini-brand" href="#top"><Sparkles size={17} /> i miei diciotto</a>
-          <a href="#rsvp">Ci sarai? <ArrowUpRight size={15} /></a>
+          <div className="nav-links">
+            <a href="#gioco">Gioco</a>
+            <a href="#costellazioni">Galassia</a>
+            <a href="#rsvp">Ci sarai? <ArrowUpRight size={15} /></a>
+          </div>
         </nav>
         <header className="birthday-hero" id="top">
           <img className="celestial-art" src={celestialStickers} alt="" width={1536} height={1024} />
@@ -125,6 +136,8 @@ function Index() {
           <div className="dress-code"><span className="dress-label">COME VESTIRSI</span><strong>NERO TOTALE</strong><span className="dress-label">+ un sorriso per tutta la serata ☺</span><span className="dress-star" aria-hidden="true">✦</span></div>
           <p className="quote">“Ogni pianeta ha la sua orbita,<br />e la tua rende speciale il mio universo.”</p>
         </section>
+
+        <TotalBlack />
 
         <section className="rsvp-section" id="rsvp">
           <p className="section-eyebrow">UN SEGNALE DAL TUO PIANETA <span>✦</span></p>
@@ -170,6 +183,14 @@ function Index() {
           )}
         </section>
 
+        <GalaxyGame />
+
+        <MemoryWall />
+
+        <Constellations />
+
+        <AdminPanel />
+
         <footer><span className="footer-sparkle">✦</span><p>SEI UN PIANETA SPECIALE</p><small>I MIEI 18 ANNI · 02.01.2027</small><span className="footer-signoff">con amore, dal mio universo al tuo ♡</span>
           <nav className="venue-links" aria-label="Siti del locale">
             <a href="https://euforiashowclub.com/giulia-benvenuti/" target="_blank" rel="noreferrer">Pagina del locale</a>
@@ -178,7 +199,7 @@ function Index() {
             <a href="https://www.tiktok.com/@euforiashowclub" target="_blank" rel="noreferrer">TikTok</a>
             <a href="https://jottacloud.com/share/b4fd2kiursd2" target="_blank" rel="noreferrer">Album foto</a>
           </nav>
-          <span className="creator-signature">BY 9sliaxkiy</span>
+          <span className="creator-signature">BY Yng_9sliax.kiy</span>
         </footer>
       </main>
     </div>
