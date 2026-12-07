@@ -17,12 +17,18 @@ export function TotalBlack() {
 
         <div className="tb-copy">
           <p className="tb-lead">
-            Il dress code della serata è uno solo: nero assoluto, dalla testa ai piedi.
+            Per la serata ho scelto un dress code TOTAL BLACK: tutti vestiti completamente di nero.
           </p>
-          <p>Tutti gli invitati dovranno vestirsi completamente di nero.</p>
           <p>
-            Non esiste un obbligo di abbigliamento elegante: ognuno è libero di scegliere il proprio stile, purché
-            sia nero.
+            Ognuno è libero di scegliere il proprio stile, elegante oppure casual, l'importante è che l'outfit sia
+            interamente nero.
+          </p>
+          <p>
+            C'è però un accessorio che non può assolutamente mancare: un bel sorriso! ✨
+          </p>
+          <p>
+            Porta con te la voglia di divertirti, ridere e festeggiare insieme a me, perché la cosa più bella della
+            serata sarà avervi tutti nella mia galassia. 🖤🌌
           </p>
         </div>
       </div>

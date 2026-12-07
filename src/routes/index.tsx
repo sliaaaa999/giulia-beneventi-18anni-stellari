@@ -94,7 +94,7 @@ function Index() {
             <h1 className="hero-invite">
               <span className="hero-invite-line">Sei stato invitato</span>
               <span className="hero-invite-middle">a festeggiare i miei</span>
-              <span className="hero-invite-years">18 anni</span>
+              <span className="hero-invite-years">18 ANNI</span>
             </h1>
             <div className="invitation-prose">
               <p>Tra miliardi di stelle, galassie e pianeti, ho scelto anche te per far parte del mio universo.</p>
