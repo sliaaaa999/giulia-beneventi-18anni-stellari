@@ -368,8 +368,11 @@ function Index() {
         </nav>
         <header className="birthday-hero" id="top">
           <div className="hero-copy">
-            <p className="arcade-tag">✦ ARCADE ✦</p>
-            <p className="interactive-note">✦ Super interattivo: tocca tutto, clicca e scorri — ogni gesto accende una stella ✦</p>
+            <p className="hero-note">
+              Fin da piccola il mio sogno è diventare una Star: essere unica, diversa dagli altri… e questo sito è stato
+              interamente realizzato da me!! Ogni cosa che toccate potete farla interagire… tipo le stelle! E in alto
+              trovate la musica!? Vi piace?
+            </p>
             <h1 className="hero-invite">
               <span className="hero-invite-line">Sei stato invitato</span>
               <span className="hero-invite-middle">a festeggiare i miei</span>
