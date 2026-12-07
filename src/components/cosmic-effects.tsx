@@ -25,7 +25,7 @@ const COLORS = [
 
 const MAX_SPARKS = 360;
 
-export function CosmicEffects() {
+export function CosmicEffects({ className }: { className?: string | undefined } = {}) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -160,5 +160,5 @@ export function CosmicEffects() {
     };
   }, []);
 
-  return <canvas ref={ref} className="fx-layer" aria-hidden="true" />;
+  return <canvas ref={ref} className={className ? `fx-layer ${className}` : "fx-layer"} aria-hidden="true" />;
 }

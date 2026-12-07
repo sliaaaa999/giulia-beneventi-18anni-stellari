@@ -85,7 +85,17 @@ const CATEGORIES = {
     "PGikxKbDP8U",
     "5QqS8SllR1g",
   ],
-  vecchie: ["r13F93W1w0Q", "ThGCZN1HPbE", "gvhycbsyX8k", "tdh1KUasYsU", "dWxQr-t2DhU"],
+  vecchie: [
+    "r13F93W1w0Q",
+    "ThGCZN1HPbE",
+    "gvhycbsyX8k",
+    "tdh1KUasYsU",
+    "dWxQr-t2DhU",
+    "_XAJNSyUWkE",
+    "86oCF-40DYM",
+    "YlncQ5wSSfg",
+    "R3Wf53M_YRM",
+  ],
 } as const;
 type MusicCategory = keyof typeof CATEGORIES;
 const CATEGORY_KEY = "canzone18:categoria";
@@ -339,66 +349,73 @@ function Index() {
 
   return (
     <>
+      <CosmicEffects className={entered ? undefined : "fx-front"} />
       {!entered && <EntryGate tracks={CATEGORIES} onEnter={enterSite} />}
       <div className="space-root">
       <div className="birth-sky" aria-hidden="true"><img src={cieloStellato} alt="" width={1392} height={752} /></div>
       <CosmicStarfield />
       <PhotoStars />
-      <CosmicEffects />
       <div ref={musicHostRef} className="music-audio" aria-hidden="true" />
+      <div className="music-dock" role="group" aria-label="Canzoni della festa">
+        <span className="music-dock-meta">
+          <span className="music-dock-label">♫ Musica</span>
+          <span className="music-now" aria-live="polite">
+            {trackTitle || `${category === "oggi" ? "Canzone di oggi" : "Canzone vecchia"} ${trackIndex + 1} di ${tracksOf(category).length}`}
+          </span>
+        </span>
+        <div className="music-player">
+          <button
+            type="button"
+            className="music-skip"
+            onClick={() => changeTrack(-1)}
+            disabled={!musicReady}
+            aria-label="Canzone precedente"
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            className={`music-toggle${musicState === "muted" ? " is-muted" : ""}`}
+            onClick={toggleMusic}
+            disabled={!musicReady}
+            aria-pressed={musicState === "muted"}
+            aria-label={
+              musicState === "muted"
+                ? "Riattiva l’audio della canzone"
+                : musicState === "playing"
+                  ? "Muta la canzone"
+                  : "Ascolta la canzone"
+            }
+          >
+            {musicState === "muted" ? <VolumeX size={15} /> : <Volume2 size={15} />}
+            <span>{musicState === "muted" ? "Muto" : "Musica"}</span>
+          </button>
+          <button
+            type="button"
+            className="music-skip"
+            onClick={() => changeTrack(1)}
+            disabled={!musicReady}
+            aria-label="Canzone successiva"
+          >
+            <ChevronRight size={16} />
+          </button>
+          <button
+            type="button"
+            className="music-cat"
+            onClick={switchCategory}
+            disabled={!musicReady}
+            aria-label={`Cambia categoria: ora ${category === "oggi" ? "Canzoni di oggi" : "Canzoni vecchie"}`}
+            title="Passa da canzoni vecchie a canzoni di oggi"
+          >
+            <ArrowLeftRight size={12} />
+            <span>{category === "oggi" ? "OGGI" : "VECCHIE"}</span>
+          </button>
+        </div>
+      </div>
       <main className="invite-container">
         <nav className="invite-nav" aria-label="Navigazione invito">
           <a className="mini-brand" href="#top"><Sparkles size={17} /> 03/01/2009</a>
           <div className="nav-links">
-            <div className="music-player" role="group" aria-label="Canzoni della festa">
-              <button
-                type="button"
-                className="music-skip"
-                onClick={() => changeTrack(-1)}
-                disabled={!musicReady}
-                aria-label="Canzone precedente"
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <button
-                type="button"
-                className={`music-toggle${musicState === "muted" ? " is-muted" : ""}`}
-                onClick={toggleMusic}
-                disabled={!musicReady}
-                aria-pressed={musicState === "muted"}
-                aria-label={
-                  musicState === "muted"
-                    ? "Riattiva l’audio della canzone"
-                    : musicState === "playing"
-                      ? "Muta la canzone"
-                      : "Ascolta la canzone"
-                }
-              >
-                {musicState === "muted" ? <VolumeX size={15} /> : <Volume2 size={15} />}
-                <span>{musicState === "muted" ? "Muto" : "Musica"}</span>
-              </button>
-              <button
-                type="button"
-                className="music-skip"
-                onClick={() => changeTrack(1)}
-                disabled={!musicReady}
-                aria-label="Canzone successiva"
-              >
-                <ChevronRight size={16} />
-              </button>
-              <button
-                type="button"
-                className="music-cat"
-                onClick={switchCategory}
-                disabled={!musicReady}
-                aria-label={`Cambia categoria: ora ${category === "oggi" ? "canzoni di oggi" : "canzoni vecchie"}`}
-                title="Passa da canzoni vecchie a canzoni di oggi"
-              >
-                <ArrowLeftRight size={12} />
-                <span>{category === "oggi" ? "OGGI" : "VECCHIE"}</span>
-              </button>
-            </div>
-            <span className="music-now" aria-live="polite">{trackTitle || `${category === "oggi" ? "Canzone di oggi" : "Canzone vecchia"} ${trackIndex + 1} di ${tracksOf(category).length}`}</span>
             <a href="#gioco">Gioco</a>
             <a href="#costellazioni">Galassia</a>
             <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer" className="nav-cta"><span className="nav-rsvp-label">Ci sarai?</span> <ArrowUpRight size={15} /></a>
