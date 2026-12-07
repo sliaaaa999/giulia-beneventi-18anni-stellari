@@ -116,7 +116,6 @@ function Index() {
               <span className="fact-label">DOVE</span>
               <strong>EUFORIA Show Club</strong>
               <small>Via Degli Agrostemmi 210 · Roma (Santa Palomba)</small>
-              <a className="fact-link" href="https://euforiashowclub.com/giulia-benvenuti/" target="_blank" rel="noreferrer">Pagina ufficiale della serata <ArrowUpRight size={13} /></a>
               <div className="fact-map">
                 <iframe
                   title="Mappa: EUFORIA Show Club, Via degli Agrostemmi 210, Roma"
