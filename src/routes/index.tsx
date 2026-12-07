@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowUpRight, Camera, ChevronLeft, ChevronRight, Gamepad2, MapPin, PenLine, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Camera, Gamepad2, MapPin, PenLine, Sparkles } from "lucide-react";
+import { MusicControls, MUSIC_TRACKS, useMusic, type MusicCategory } from "@/components/music-provider";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
 import { CosmicEffects } from "@/components/cosmic-effects";
@@ -71,329 +72,29 @@ function Countdown() {
   );
 }
 
-const CATEGORIES = {
-  oggi: [
-    "TCe_5FuG9sA",
-    "6Qt0IM02deM",
-    "ttoqi-MDuoo",
-    "ExCS0MKxKNA",
-    "QpmmbEtvhaQ",
-    "OV0WF9LNZfs",
-    "eUHWqWuaCmk",
-    "PGikxKbDP8U",
-    "5QqS8SllR1g",
-  ],
-  vecchie: [
-    "r13F93W1w0Q",
-    "ThGCZN1HPbE",
-    "gvhycbsyX8k",
-    "tdh1KUasYsU",
-    "dWxQr-t2DhU",
-    "_XAJNSyUWkE",
-    "86oCF-40DYM",
-    "YlncQ5wSSfg",
-    "R3Wf53M_YRM",
-  ],
-} as const;
-type MusicCategory = keyof typeof CATEGORIES;
-const CATEGORY_KEY = "canzone18:categoria";
-const MUSIC_KEY = "canzone18:indice";
-const tracksOf = (category: MusicCategory): readonly string[] => CATEGORIES[category];
-const trackAt = (category: MusicCategory, index: number): string => tracksOf(category)[index] ?? tracksOf(category)[0]!;
-
-type YouTubePlayer = {
-  playVideo: () => void;
-  mute: () => void;
-  unMute: () => void;
-  loadVideoById: (videoId: string) => void;
-  cueVideoById: (videoId: string) => void;
-  destroy: () => void;
-};
-
-declare global {
-  interface Window {
-    YT?: {
-      Player: new (
-        element: string | HTMLElement,
-        options: {
-          height?: string;
-          width?: string;
-          videoId?: string;
-          host?: string;
-          playerVars?: Record<string, string | number>;
-          events?: { onStateChange?: (event: { data: number }) => void };
-        },
-      ) => YouTubePlayer;
-    };
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
-
-let youtubeApi: Promise<void> | null = null;
-function loadYouTubeApi(): Promise<void> {
-  if (typeof window === "undefined") return Promise.resolve();
-  if (window.YT?.Player) return Promise.resolve();
-  if (!youtubeApi) {
-    youtubeApi = new Promise((resolve) => {
-      const previous = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => {
-        previous?.();
-        resolve();
-      };
-      const poll = window.setInterval(() => {
-        if (window.YT?.Player) {
-          window.clearInterval(poll);
-          resolve();
-        }
-      }, 200);
-      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-        const script = document.createElement("script");
-        script.src = "https://www.youtube.com/iframe_api";
-        script.async = true;
-        document.head.appendChild(script);
-      }
-    });
-  }
-  return youtubeApi;
-}
-
-/** Sceglie un indice diverso dall'ultima visita (o il successivo quando finisce un brano). */
-function pickTrack(category: MusicCategory, current = -1, advance = false): number {
-  const tracks = tracksOf(category);
-  let last = current;
-  if (last < 0) {
-    try {
-      last = Number(localStorage.getItem(`${MUSIC_KEY}:${category}`) ?? "-1");
-    } catch {
-      last = -1;
-    }
-  }
-  const pool = tracks.map((_, index) => index).filter((index) => index !== last);
-  const index = advance && current >= 0 ? (current + 1) % tracks.length : (pool[Math.floor(Math.random() * pool.length)] ?? 0);
-  try {
-    localStorage.setItem(`${MUSIC_KEY}:${category}`, String(index));
-  } catch {
-    /* storage non disponibile */
-  }
-  return index;
-}
-
-/** Ultima categoria scelta, così ognuno ritrova il proprio gusto. */
-function readCategory(): MusicCategory {
-  try {
-    return localStorage.getItem(CATEGORY_KEY) === "vecchie" ? "vecchie" : "oggi";
-  } catch {
-    return "oggi";
-  }
-}
-
 function Index() {
-  const musicHostRef = useRef<HTMLDivElement>(null);
-  const playerRef = useRef<YouTubePlayer | null>(null);
-  const trackRef = useRef(0);
-  const [musicReady, setMusicReady] = useState(false);
-  const [musicState, setMusicState] = useState<"idle" | "playing" | "muted">("idle");
-  const [trackIndex, setTrackIndex] = useState(0);
+  const { enterWith } = useMusic();
   const [entered, setEntered] = useState(false);
-  const enteredRef = useRef(false);
-  const [trackTitle, setTrackTitle] = useState("");
-  const [category, setCategory] = useState<MusicCategory>("oggi");
-  const categoryRef = useRef<MusicCategory>("oggi");
 
-  useEffect(() => {
-    let alive = true;
-    const initialCategory = readCategory();
-    categoryRef.current = initialCategory;
-    setCategory(initialCategory);
-    const start = pickTrack(initialCategory);
-    trackRef.current = start;
-    setTrackIndex(start);
-    loadYouTubeApi().then(() => {
-      const host = musicHostRef.current;
-      if (!alive || !host || !window.YT?.Player) return;
-      const mount = document.createElement("div");
-      host.appendChild(mount);
-      playerRef.current = new window.YT.Player(mount, {
-        height: "1",
-        width: "1",
-        videoId: trackAt(initialCategory, start),
-        host: "https://www.youtube-nocookie.com",
-        playerVars: { autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
-        events: {
-          onStateChange: (event) => {
-            if (event.data !== 0) return;
-            const next = pickTrack(categoryRef.current, trackRef.current, true);
-            trackRef.current = next;
-            setTrackIndex(next);
-            playerRef.current?.loadVideoById(trackAt(categoryRef.current, next));
-          },
-        },
-      });
-      const chosen = trackAt(categoryRef.current, trackRef.current);
-      const player = playerRef.current;
-      if (player && chosen !== trackAt(initialCategory, start)) player.loadVideoById(chosen);
-      if (player && enteredRef.current) {
-        player.unMute();
-        player.playVideo();
-        setMusicState("playing");
-      }
-      setMusicReady(true);
-    });
-    return () => {
-      alive = false;
-      playerRef.current?.destroy();
-      playerRef.current = null;
-    };
-  }, []);
-
-  const toggleMusic = () => {
-    const player = playerRef.current;
-    if (!player) return;
-    if (musicState === "muted") {
-      player.unMute();
-      setMusicState("playing");
-      return;
-    }
-    if (musicState === "idle") {
-      player.unMute();
-      player.playVideo();
-      setMusicState("playing");
-      return;
-    }
-    player.mute();
-    setMusicState("muted");
-  };
-
-  useEffect(() => {
-    let alive = true;
-    const id = trackAt(category, trackIndex);
-    fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://youtu.be/${id}`)}&format=json`)
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { title?: string } | null) => {
-        if (alive) setTrackTitle(data?.title ?? "");
-      })
-      .catch(() => {
-        if (alive) setTrackTitle("");
-      });
-    return () => {
-      alive = false;
-    };
-  }, [category, trackIndex]);
-
-  const changeTrack = (direction: number) => {
-    const total = tracksOf(category).length;
-    const next = (trackIndex + direction + total) % total;
-    trackRef.current = next;
-    setTrackIndex(next);
-    const player = playerRef.current;
-    if (!player) return;
-    if (musicState === "idle") player.cueVideoById(trackAt(category, next));
-    else player.loadVideoById(trackAt(category, next));
-  };
-
-  const switchCategory = () => {
-    const next: MusicCategory = category === "oggi" ? "vecchie" : "oggi";
-    categoryRef.current = next;
-    setCategory(next);
-    try {
-      localStorage.setItem(CATEGORY_KEY, next);
-    } catch {
-      /* storage non disponibile */
-    }
-    const index = pickTrack(next);
-    trackRef.current = index;
-    setTrackIndex(index);
-    const player = playerRef.current;
-    if (!player) return;
-    if (musicState === "idle") player.cueVideoById(trackAt(next, index));
-    else player.loadVideoById(trackAt(next, index));
-  };
-
-
-  const enterSite = ({ category: nextCategory, index: nextIndex }: { category: MusicCategory; index: number }) => {
-    enteredRef.current = true;
+  const enterSite = (choice: { category: MusicCategory; index: number }) => {
+    enterWith(choice);
     setEntered(true);
-    categoryRef.current = nextCategory;
-    setCategory(nextCategory);
-    trackRef.current = nextIndex;
-    setTrackIndex(nextIndex);
-    try {
-      localStorage.setItem(CATEGORY_KEY, nextCategory);
-      localStorage.setItem(`${MUSIC_KEY}:${nextCategory}`, String(nextIndex));
-    } catch {
-      /* storage non disponibile */
-    }
-    const player = playerRef.current;
-    if (player) {
-      player.loadVideoById(trackAt(nextCategory, nextIndex));
-      player.unMute();
-      player.playVideo();
-      setMusicState("playing");
-    }
     window.scrollTo(0, 0);
   };
 
   return (
     <>
       <CosmicEffects className={entered ? undefined : "fx-front"} />
-      {!entered && <EntryGate tracks={CATEGORIES} onEnter={enterSite} />}
+      {!entered && <EntryGate tracks={MUSIC_TRACKS} onEnter={enterSite} />}
       <div className="space-root">
       <div className="birth-sky" aria-hidden="true"><img src={cieloStellato} alt="" width={1392} height={752} /></div>
       <CosmicStarfield />
       <PhotoStars />
-      <div ref={musicHostRef} className="music-audio" aria-hidden="true" />
       <main className="invite-container">
         <nav className="invite-nav" aria-label="Navigazione invito">
           <a className="mini-brand" href="#top"><Sparkles size={17} /> 03/01/2009</a>
           <div className="nav-links">
-            <div className="music-player" role="group" aria-label="Canzoni della festa">
-              <button
-                type="button"
-                className="music-skip"
-                onClick={() => changeTrack(-1)}
-                disabled={!musicReady}
-                aria-label="Canzone precedente"
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <button
-                type="button"
-                className={`music-toggle${musicState === "muted" ? " is-muted" : ""}`}
-                onClick={toggleMusic}
-                disabled={!musicReady}
-                aria-pressed={musicState === "muted"}
-                aria-label={
-                  musicState === "muted"
-                    ? "Riattiva l’audio della canzone"
-                    : musicState === "playing"
-                      ? "Muta la canzone"
-                      : "Ascolta la canzone"
-                }
-              >
-                {musicState === "muted" ? <VolumeX size={15} /> : <Volume2 size={15} />}
-                <span>{musicState === "muted" ? "Muto" : "Musica"}</span>
-              </button>
-              <button
-                type="button"
-                className="music-skip"
-                onClick={() => changeTrack(1)}
-                disabled={!musicReady}
-                aria-label="Canzone successiva"
-              >
-                <ChevronRight size={16} />
-              </button>
-              <button
-                type="button"
-                className="music-cat"
-                onClick={switchCategory}
-                disabled={!musicReady}
-                aria-label={`Cambia categoria: ora ${category === "oggi" ? "Canzoni di oggi" : "Canzoni vecchie"}`}
-                title="Passa da canzoni vecchie a canzoni di oggi"
-              >
-                <ArrowLeftRight size={12} />
-                <span>{category === "oggi" ? "OGGI" : "VECCHIE"}</span>
-              </button>
-            </div>
+            <MusicControls />
             <Link to="/gioco">Gioco</Link>
             <a href="#costellazioni">Galassia</a>
             <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer" className="nav-cta"><span className="nav-rsvp-label">Ci sarai?</span> <ArrowUpRight size={15} /></a>

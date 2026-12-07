@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MusicProvider } from "@/components/music-provider";
 import {
   Outlet,
   Link,
@@ -125,7 +126,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {/* La musica vive qui: cambiando pagina il lettore non si smonta e il brano continua. */}
+      <MusicProvider>
+        <Outlet />
+      </MusicProvider>
     </QueryClientProvider>
   );
 }

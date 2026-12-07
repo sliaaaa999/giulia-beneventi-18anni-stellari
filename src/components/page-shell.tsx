@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
 import { CosmicEffects } from "@/components/cosmic-effects";
+import { MusicControls } from "@/components/music-provider";
 import cieloStellato from "@/assets/cielo-stellato.jpg";
 
 type Props = {
@@ -18,9 +19,12 @@ export function PageShell({ eyebrow, title, children }: Props) {
       <div className="birth-sky" aria-hidden="true"><img src={cieloStellato} alt="" width={1392} height={752} /></div>
       <CosmicStarfield />
       <CosmicEffects />
-      <Link to="/" className="page-close" aria-label="Chiudi e torna all'invito">
-        <X size={20} aria-hidden="true" />
-      </Link>
+      <div className="page-topbar">
+        <MusicControls />
+        <Link to="/" className="page-close" aria-label="Chiudi e torna all'invito">
+          <X size={20} aria-hidden="true" />
+        </Link>
+      </div>
       <main className="invite-container subpage-container">
         <p className="section-eyebrow">{eyebrow}</p>
         <h1 className="subpage-title">{title}</h1>

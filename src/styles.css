@@ -811,8 +811,13 @@ body { margin: 0; font-family: var(--font-sans); font-weight: 400; -webkit-font-
   font-family: var(--font-playfair); font-size: clamp(30px, 5vw, 46px); font-weight: 500;
   line-height: 1.16; color: var(--lilac); text-wrap: balance; text-shadow: 0 2px 26px rgba(168, 85, 247, .4);
 }
+.page-topbar {
+  position: fixed; top: 14px; left: 14px; right: 14px; z-index: 95;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; pointer-events: none;
+}
+.page-topbar > * { pointer-events: auto; }
+.music-group { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .page-close {
-  position: fixed; top: 16px; right: 16px; z-index: 95;
   display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
   border: 1px solid var(--border); border-radius: 50%; background: rgba(9, 5, 19, .82);
   color: var(--lilac); backdrop-filter: blur(8px);
