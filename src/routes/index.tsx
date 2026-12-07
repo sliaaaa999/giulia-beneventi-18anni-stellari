@@ -139,6 +139,7 @@ function Index() {
           <div className="section-jump">
             <Link className="jump-button" to="/gioco"><Gamepad2 size={15} aria-hidden="true" /> Vai al gioco</Link>
             <Link className="jump-button" to="/ricordi"><PenLine size={15} aria-hidden="true" /> Pensieri e ricordi</Link>
+            <Link className="jump-button" to="/foto"><Camera size={15} aria-hidden="true" /> Foto della serata</Link>
           </div>
           <div className="rsvp-cta-card">
             <p className="rsvp-cta-lead">La conferma della presenza si fa sulla pagina ufficiale di EUFORIA Show Club: lì scrivi il tuo nome, dici se ci sarai e il locale organizza posti e cena.</p>
@@ -148,23 +149,20 @@ function Index() {
             </Button>
             <p className="rsvp-cta-privacy">La conferma è raccolta direttamente dal locale.</p>
           </div>
-          <nav className="star-boards" aria-label="Scorciatoie della festa">
-            <Link className="star-board" to="/gioco">
-              <Gamepad2 size={20} aria-hidden="true" />
-              <span>Gioco</span>
-              <small>La sfida delle stelle</small>
+          <section className="my-galaxy" aria-labelledby="my-galaxy-play">
+            <Link className="my-galaxy-star" to="/gioco" aria-label="Gioca">
+              <Gamepad2 size={30} aria-hidden="true" />
             </Link>
-            <Link className="star-board" to="/ricordi">
-              <PenLine size={20} aria-hidden="true" />
-              <span>Dediche</span>
-              <small>Pensieri e ricordi</small>
-            </Link>
-            <Link className="star-board" to="/foto">
-              <Camera size={20} aria-hidden="true" />
-              <span>Foto</span>
-              <small>Della serata, dal fotografo</small>
-            </Link>
-          </nav>
+            <p className="my-galaxy-play" id="my-galaxy-play">Gioca</p>
+            <div className="my-galaxy-bio">
+              <p>Fin da piccola, il mio sogno è sempre stato quello di diventare una <strong>Star</strong>: essere unica, distinguermi dagli altri e lasciare qualcosa di speciale in chi mi circonda.</p>
+              <p>Questo sito l’ho realizzato interamente da me, pezzo dopo pezzo, mettendo un po’ di me in ogni dettaglio. Ogni cosa che tocchi prende vita: dalle stelle che si accendono a ogni tuo gesto, alle fotografie che fluttuano nell’universo, fino alla musica che troverai in fondo alla pagina.</p>
+              <p>Tra miliardi di stelle, galassie e pianeti, ho scelto anche te per far parte del mio universo. Perché ogni persona speciale è un pianeta unico e tu sei uno di quelli che rendono la mia galassia ancora più bella.</p>
+              <p>Guarda, tocca, ascolta e lasciati trasportare: questo piccolo universo racconta un po’ di me, dei miei sogni e delle persone che porto nel cuore. E adesso è aperto anche a te, perché <strong>in questa galassia fai parte della mia storia.</strong></p>
+              <p>Preparati a partire per un viaggio tra le stelle: il mio diciottesimo compleanno sta per trasformarsi in un’avventura indimenticabile e non sarebbe lo stesso senza di te!</p>
+              <p className="my-galaxy-signoff"><em>Benvenuto nella mia galassia. 🌙💫</em></p>
+            </div>
+          </section>
         </section>
 
         <Constellations />

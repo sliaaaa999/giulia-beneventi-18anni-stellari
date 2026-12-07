@@ -803,6 +803,68 @@ body { margin: 0; font-family: var(--font-sans); font-weight: 400; -webkit-font-
   .entry-enter { height: 50px; font-size: 13px; }
 }
 
+/* --- La mia galassia: stella, Gioca, bio ---------------------------------- */
+
+.my-galaxy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 720px;
+  margin: 28px auto 8px;
+  padding: 8px 0 12px;
+  text-align: center;
+}
+.my-galaxy-star {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(118px, 16vw, 156px);
+  aspect-ratio: 1;
+  text-decoration: none;
+  color: var(--silver);
+  transition: transform .25s ease;
+}
+.my-galaxy-star::before, .my-galaxy-star::after {
+  content: ""; position: absolute;
+  clip-path: polygon(50% 0%, 61% 34%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.my-galaxy-star::before { inset: 0; background: linear-gradient(160deg, color-mix(in oklch, var(--accent) 85%, transparent), color-mix(in oklch, var(--lilac) 65%, transparent)); }
+.my-galaxy-star::after { inset: 6%; background: radial-gradient(circle at 50% 32%, rgba(168, 85, 247, .45), rgba(9, 5, 19, .95) 72%); }
+.my-galaxy-star > * { position: relative; z-index: 1; color: var(--accent); }
+.my-galaxy-star:hover { transform: translateY(-3px) scale(1.03); }
+.my-galaxy-play {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.2vw, 44px);
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--accent);
+  text-shadow: 0 0 24px rgba(240, 192, 96, .45);
+}
+.my-galaxy-bio {
+  max-width: 640px;
+  margin: 6px auto 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--foreground);
+  text-align: center;
+}
+.my-galaxy-bio p { margin: 0 0 12px; }
+.my-galaxy-bio p:last-child { margin-bottom: 0; }
+.my-galaxy-bio strong { color: var(--accent); font-weight: 600; }
+.my-galaxy-signoff {
+  margin-top: 6px !important;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--lilac);
+}
+@media (max-width: 700px) {
+  .my-galaxy-star { width: 112px; }
+  .my-galaxy-bio { font-size: 15px; line-height: 1.7; }
+}
+
 /* --- Pagine a sé (gioco, ricordi, foto) --------------------------------- */
 
 .subpage-container { padding: 66px 0 56px; }
