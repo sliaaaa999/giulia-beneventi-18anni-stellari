@@ -803,6 +803,25 @@ body { margin: 0; font-family: var(--font-sans); font-weight: 400; -webkit-font-
   .entry-enter { height: 50px; font-size: 13px; }
 }
 
+/* --- Pagine a sé (gioco, ricordi, foto) --------------------------------- */
+
+.subpage-container { padding: 66px 0 56px; }
+.subpage-title {
+  max-width: 760px; margin: 14px auto 4px; text-align: center;
+  font-family: var(--font-playfair); font-size: clamp(30px, 5vw, 46px); font-weight: 500;
+  line-height: 1.16; color: var(--lilac); text-wrap: balance; text-shadow: 0 2px 26px rgba(168, 85, 247, .4);
+}
+.page-close {
+  position: fixed; top: 16px; right: 16px; z-index: 95;
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 1px solid var(--border); border-radius: 50%; background: rgba(9, 5, 19, .82);
+  color: var(--lilac); backdrop-filter: blur(8px);
+  transition: color .2s, border-color .2s, transform .25s;
+}
+.page-close:hover { color: var(--accent); border-color: var(--accent); transform: rotate(90deg); }
+.subpage .album-section, .subpage .dedications-section { padding: 24px 0 0; }
+.subpage .album-card { margin-top: 22px; }
+
 @media (prefers-reduced-motion: reduce) {
   .photo-halo, .photo-star-aura, .deco-rock, .deco-ship, .deco-spark, .tb-orbit-two, .tb-spark { animation: none !important; }
 }

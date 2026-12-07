@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FotoRouteImport } from './routes/foto'
+import { Route as GiocoRouteImport } from './routes/gioco'
+import { Route as RicordiRouteImport } from './routes/ricordi'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FotoRoute = FotoRouteImport.update({
+  id: '/foto',
+  path: '/foto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiocoRoute = GiocoRouteImport.update({
+  id: '/gioco',
+  path: '/gioco',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RicordiRoute = RicordiRouteImport.update({
+  id: '/ricordi',
+  path: '/ricordi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/foto': typeof FotoRoute
+  '/gioco': typeof GiocoRoute
+  '/ricordi': typeof RicordiRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/foto': typeof FotoRoute
+  '/gioco': typeof GiocoRoute
+  '/ricordi': typeof RicordiRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/foto': typeof FotoRoute
+  '/gioco': typeof GiocoRoute
+  '/ricordi': typeof RicordiRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/foto' | '/gioco' | '/ricordi'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/foto' | '/gioco' | '/ricordi'
+  id: '__root__' | '/' | '/foto' | '/gioco' | '/ricordi'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FotoRoute: typeof FotoRoute
+  GiocoRoute: typeof GiocoRoute
+  RicordiRoute: typeof RicordiRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/foto': {
+      id: '/foto'
+      path: '/foto'
+      fullPath: '/foto'
+      preLoaderRoute: typeof FotoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gioco': {
+      id: '/gioco'
+      path: '/gioco'
+      fullPath: '/gioco'
+      preLoaderRoute: typeof GiocoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ricordi': {
+      id: '/ricordi'
+      path: '/ricordi'
+      fullPath: '/ricordi'
+      preLoaderRoute: typeof RicordiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FotoRoute: FotoRoute,
+  GiocoRoute: GiocoRoute,
+  RicordiRoute: RicordiRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

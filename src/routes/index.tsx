@@ -1,21 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowUpRight, Camera, ChevronLeft, ChevronRight, Gamepad2, Images, MapPin, PenLine, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeftRight, ArrowUpRight, Camera, ChevronLeft, ChevronRight, Gamepad2, MapPin, PenLine, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
 import { CosmicEffects } from "@/components/cosmic-effects";
 import { PhotoStars } from "@/components/photo-stars";
 import { TotalBlack } from "@/components/total-black";
 import { Constellations } from "@/components/constellations";
-import GalaxyGame from "@/components/GalaxyGame";
 import { EntryGate } from "@/components/entry-gate";
-import { useServerFn } from "@tanstack/react-start";
-import { listPensieri } from "@/lib/pensieri.functions";
-import { PensieriForm } from "@/components/pensieri-form";
 import cieloStellato from "@/assets/cielo-stellato.jpg";
 
 const OFFICIAL_RSVP_URL = "https://euforiashowclub.com/giulia-benvenuti/";
-const ALBUM_URL = "https://jottacloud.com/share/b4fd2kiursd2";
 const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=EUFORIA+Show+Club+Via+degli+Agrostemmi+210+Roma";
 
 export const Route = createFileRoute("/")({
@@ -193,18 +188,6 @@ function readCategory(): MusicCategory {
 }
 
 function Index() {
-  const [dediche, setDediche] = useState<{ nome: string; pensierino: string }[]>([]);
-  const list = useServerFn(listPensieri);
-
-  const loadDediche = () => {
-    list()
-      .then((result) => setDediche(result.items.filter((item) => item.pensierino.trim())))
-      .catch(() => {});
-  };
-  useEffect(() => {
-    loadDediche();
-  }, [list]);
-
   const musicHostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YouTubePlayer | null>(null);
   const trackRef = useRef(0);
@@ -411,7 +394,7 @@ function Index() {
                 <span>{category === "oggi" ? "OGGI" : "VECCHIE"}</span>
               </button>
             </div>
-            <a href="#gioco">Gioco</a>
+            <Link to="/gioco">Gioco</Link>
             <a href="#costellazioni">Galassia</a>
             <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer" className="nav-cta"><span className="nav-rsvp-label">Ci sarai?</span> <ArrowUpRight size={15} /></a>
           </div>
@@ -456,21 +439,21 @@ function Index() {
             </div>
           </div>
           <nav className="star-boards" aria-label="Scorciatoie della festa">
-            <a className="star-board" href="#gioco">
+            <Link className="star-board" to="/gioco">
               <Gamepad2 size={20} aria-hidden="true" />
               <span>Gioco</span>
               <small>La sfida delle stelle</small>
-            </a>
-            <a className="star-board" href="#pensieri">
+            </Link>
+            <Link className="star-board" to="/ricordi">
               <PenLine size={20} aria-hidden="true" />
               <span>Dediche</span>
               <small>Pensieri e ricordi</small>
-            </a>
-            <a className="star-board" href={ALBUM_URL} target="_blank" rel="noreferrer">
+            </Link>
+            <Link className="star-board" to="/foto">
               <Camera size={20} aria-hidden="true" />
               <span>Foto</span>
               <small>Della serata, dal fotografo</small>
-            </a>
+            </Link>
           </nav>
           <Countdown />
         </section>
@@ -481,8 +464,8 @@ function Index() {
           <p className="section-eyebrow">LA CONFERMA <span>✦</span> SUL SITO UFFICIALE</p>
           <div className="section-heading"><span>✦</span><h2>E tu ci sarai?</h2><span>✦</span></div>
           <div className="section-jump">
-            <a className="jump-button" href="#gioco"><Gamepad2 size={15} aria-hidden="true" /> Vai al gioco</a>
-            <a className="jump-button" href="#pensieri"><PenLine size={15} aria-hidden="true" /> Pensieri e ricordi</a>
+            <Link className="jump-button" to="/gioco"><Gamepad2 size={15} aria-hidden="true" /> Vai al gioco</Link>
+            <Link className="jump-button" to="/ricordi"><PenLine size={15} aria-hidden="true" /> Pensieri e ricordi</Link>
           </div>
           <div className="rsvp-cta-card">
             <p className="rsvp-cta-lead">La conferma della presenza si fa sulla pagina ufficiale di EUFORIA Show Club: lì scrivi il tuo nome, dici se ci sarai e il locale organizza posti e cena.</p>
@@ -491,46 +474,6 @@ function Index() {
               <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer">Conferma sul sito ufficiale <ArrowUpRight size={16} /></a>
             </Button>
             <p className="rsvp-cta-privacy">La conferma è raccolta direttamente dal locale.</p>
-          </div>
-        </section>
-
-        <section className="pensieri-section" id="pensieri" aria-labelledby="pensieri-title">
-          <p className="section-eyebrow">UN PENSIERO PER ME <span>✦</span></p>
-          <h2 className="pensieri-title" id="pensieri-title">Hai da scrivermi qualche pensiero o ricordo?</h2>
-          <div className="pensieri-card">
-            <PensieriForm onSent={loadDediche} />
-          </div>
-        </section>
-
-        <GalaxyGame />
-
-        <section className="dedications-section" aria-labelledby="dedications-title">
-          <p className="section-eyebrow">PAROLE DALLA GALASSIA <span>✦</span></p>
-          <div className="section-heading"><span>✦</span><h2 id="dedications-title">Dediche per Giulia</h2><span>✦</span></div>
-          <p className="dedications-intro">I pensieri che mi avete lasciato, raccolti qui in fondo.</p>
-          {dediche.length === 0 ? (
-            <p className="dedications-empty">Ancora nessuna dedica ✧</p>
-          ) : (
-            <ul className="dedications-list">
-              {dediche.map((item, index) => (
-                <li key={`${item.nome}-${index}`}>
-                  <p>“{item.pensierino}”</p>
-                  <span>— {item.nome}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-
-        <section className="album-section" aria-labelledby="album-title">
-          <p className="section-eyebrow">I RICORDI DELLA SERATA <span>✦</span></p>
-          <div className="album-card">
-            <span className="album-icon" aria-hidden="true"><Images size={28} /></span>
-            <h2 id="album-title">Album foto</h2>
-            <p>Saranno qui tutte le foto che vi servono della serata.</p>
-            <Button asChild className="cosmic-button album-cta">
-              <a href={ALBUM_URL} target="_blank" rel="noreferrer">Apri l&apos;album <ArrowUpRight size={16} /></a>
-            </Button>
           </div>
         </section>
 
