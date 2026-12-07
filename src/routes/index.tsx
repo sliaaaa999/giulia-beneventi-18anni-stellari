@@ -217,20 +217,37 @@ function Index() {
               <span>✦</span>
             </div>
             <div className="star-boards">
-              <Link className="star-board" to="/gioco">
-                <Gamepad2 size={24} aria-hidden="true" />
-                <span>Gioca</span>
-                <small>Completa la missione e accendi la tua stella</small>
+              <Link className="star-board star-board--violet" to="/gioco">
+                <span className="star-board-shape">
+                  <Gamepad2 size={26} aria-hidden="true" />
+                  <span className="star-board-name">Gioca</span>
+                </span>
+                <span className="star-board-info">
+                  <strong>Il gioco della galassia</strong>
+                  <small>
+                    Entra nella sfida delle stelle, completa la missione e batti il record.
+                  </small>
+                </span>
               </Link>
-              <Link className="star-board" to="/ricordi">
-                <PenLine size={24} aria-hidden="true" />
-                <span>Pensieri e ricordi</span>
-                <small>Lascia un pensiero nella galassia</small>
+              <Link className="star-board star-board--aqua" to="/ricordi">
+                <span className="star-board-shape">
+                  <PenLine size={26} aria-hidden="true" />
+                  <span className="star-board-name">Ricordi</span>
+                </span>
+                <span className="star-board-info">
+                  <strong>Pensieri e ricordi</strong>
+                  <small>Lascia un pensiero per Giulia e leggi quelli degli altri invitati.</small>
+                </span>
               </Link>
-              <Link className="star-board" to="/foto">
-                <Camera size={24} aria-hidden="true" />
-                <span>Foto della serata</span>
-                <small>L'album della festa</small>
+              <Link className="star-board star-board--gold" to="/foto">
+                <span className="star-board-shape">
+                  <Camera size={26} aria-hidden="true" />
+                  <span className="star-board-name">Foto</span>
+                </span>
+                <span className="star-board-info">
+                  <strong>Le foto della serata</strong>
+                  <small>Apri l'album della festa, guarda le foto e scarica le tue.</small>
+                </span>
               </Link>
             </div>
           </section>
