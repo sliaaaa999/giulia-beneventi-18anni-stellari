@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
 
 const EVENT = new Date(2027, 0, 3, 0, 0, 0).getTime();
 
-function Countdown() {
+function Countdown({ compact = false }: { compact?: boolean }) {
   const [t, setT] = useState<string[] | null>(null);
   const [done, setDone] = useState(false);
   useEffect(() => {
@@ -61,14 +61,19 @@ function Countdown() {
     return () => clearInterval(id);
   }, []);
   const labels = ["GIORNI", "ORE", "MINUTI", "SECONDI"];
+  const aria = compact
+    ? { "aria-label": "Tempo che manca alla festa" }
+    : { "aria-labelledby": "countdown-title" };
+  const cls = ["countdown-block", compact ? "is-compact" : "", done ? "is-done" : ""]
+    .filter(Boolean)
+    .join(" ");
   return (
-    <div
-      className={done ? "countdown-block is-done" : "countdown-block"}
-      aria-labelledby="countdown-title"
-    >
-      <p className="countdown-title" id="countdown-title">
-        Tempus fugit
-      </p>
+    <div className={cls} {...aria}>
+      {!compact && (
+        <p className="countdown-title" id="countdown-title">
+          Tempus fugit
+        </p>
+      )}
       <div className="countdown">
         {labels.map((l, i) => (
           <div key={l}>
@@ -77,11 +82,14 @@ function Countdown() {
           </div>
         ))}
       </div>
-      <p className="countdown-caption">
-        Il 3 gennaio è il giorno in cui sono nata: questo tempo che scorre è solo l'attesa. Quando
-        arriverà a zero non finirà nulla, comincerà la festa — tutti insieme, in quell'istante.
-      </p>
-      {done && (
+      {!compact && (
+        <p className="countdown-caption">
+          Il 3 gennaio è il giorno in cui sono nata: questo tempo che scorre è solo l'attesa.
+          Quando arriverà a zero non finirà nulla, comincerà la festa — tutti insieme, in
+          quell'istante.
+        </p>
+      )}
+      {!compact && done && (
         <div className="countdown-finale" role="status">
           <p className="countdown-finale-title">✨ IL COUNTDOWN È TERMINATO! ✨</p>
           <p className="countdown-finale-text">
@@ -111,7 +119,6 @@ function Index() {
             </a>
             <div className="nav-links">
               <MusicControls />
-              <Link to="/gioco">Gioco</Link>
               <a href="#costellazioni">Galassia</a>
               <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer" className="nav-cta">
                 <span className="nav-rsvp-label">Ci sarai?</span> <ArrowUpRight size={15} />
@@ -125,20 +132,17 @@ function Index() {
                 <span className="hero-invite-middle">a festeggiare i miei</span>
                 <span className="hero-invite-years">18 ANNI</span>
               </h1>
-              <div className="invitation-prose">
-                <p>
-                  Tra miliardi di stelle, galassie e pianeti, ho scelto anche te per far parte del
-                  mio universo.
+              <div className="hero-key">
+                <p className="hero-key-when">
+                  <strong>Sabato 2 gennaio 2027</strong>
+                  <span>si parte alle 20:00 e si festeggia fino al 3 gennaio</span>
                 </p>
-                <p>
-                  Perché ogni persona speciale è un pianeta unico e tu sei uno di quelli che rendono
-                  la mia galassia ancora più bella.
+                <p className="hero-key-where">
+                  <strong>EUFORIA Show Club</strong>
+                  <span>Via Degli Agrostemmi 210 · Roma</span>
                 </p>
-                <p>
-                  Preparati a partire per un viaggio tra le stelle: il mio diciottesimo compleanno
-                  sta per diventare un'avventura indimenticabile e non sarebbe lo stesso senza di
-                  te! 🌙💫
-                </p>
+                <p className="hero-key-dress">Dress code · Nero totale ☺</p>
+                <Countdown compact />
               </div>
             </div>
           </header>
@@ -154,22 +158,12 @@ function Index() {
                 Questo sito l’ho realizzato interamente da me, pezzo dopo pezzo, mettendo un po’ di
                 me in ogni dettaglio. Ogni cosa che tocchi prende vita: dalle stelle che si
                 accendono a ogni tuo gesto, alle fotografie che fluttuano nell’universo, fino alla
-                musica che troverai in fondo alla pagina.
-              </p>
-              <p>
-                Tra miliardi di stelle, galassie e pianeti, ho scelto anche te per far parte del mio
-                universo. Perché ogni persona speciale è un pianeta unico e tu sei uno di quelli che
-                rendono la mia galassia ancora più bella.
+                musica che troverai in alto alla pagina.
               </p>
               <p>
                 Guarda, tocca, ascolta e lasciati trasportare: questo piccolo universo racconta un
                 po’ di me, dei miei sogni e delle persone che porto nel cuore. E adesso è aperto
                 anche a te, perché <strong>in questa galassia fai parte della mia storia.</strong>
-              </p>
-              <p>
-                Preparati a partire per un viaggio tra le stelle: il mio diciottesimo compleanno sta
-                per trasformarsi in un’avventura indimenticabile e non sarebbe lo stesso senza di
-                te!
               </p>
               <p className="my-galaxy-signoff">
                 <em>Benvenuto nella mia galassia. 🌙💫</em>
@@ -207,6 +201,8 @@ function Index() {
             <Countdown />
           </section>
 
+          <TotalBlack />
+
           <section className="rsvp-section rsvp-cta-section" id="rsvp">
             <p className="section-eyebrow">
               LA CONFERMA <span>✦</span> SUL SITO UFFICIALE
@@ -215,17 +211,6 @@ function Index() {
               <span>✦</span>
               <h2>E tu ci sarai?</h2>
               <span>✦</span>
-            </div>
-            <div className="section-jump">
-              <Link className="jump-button" to="/gioco">
-                <Gamepad2 size={15} aria-hidden="true" /> Vai al gioco
-              </Link>
-              <Link className="jump-button" to="/ricordi">
-                <PenLine size={15} aria-hidden="true" /> Pensieri e ricordi
-              </Link>
-              <Link className="jump-button" to="/foto">
-                <Camera size={15} aria-hidden="true" /> Foto della serata
-              </Link>
             </div>
             <div className="rsvp-cta-card">
               <p className="rsvp-cta-lead">
@@ -252,25 +237,37 @@ function Index() {
               <span>✦</span>
             </div>
             <div className="star-boards">
-              <Link className="star-board" to="/gioco">
-                <Gamepad2 size={24} aria-hidden="true" />
-                <span>Gioca</span>
-                <small>Completa la missione e accendi la tua stella</small>
+              <Link className="star-board star-board--violet" to="/gioco">
+                <span className="star-board-shape">
+                  <Gamepad2 size={26} aria-hidden="true" />
+                </span>
+                <span className="star-board-info">
+                  <strong>Il gioco della galassia</strong>
+                  <small>
+                    Entra nella sfida delle stelle, completa la missione e batti il record.
+                  </small>
+                </span>
               </Link>
-              <Link className="star-board" to="/ricordi">
-                <PenLine size={24} aria-hidden="true" />
-                <span>Pensieri e ricordi</span>
-                <small>Lascia un pensiero nella galassia</small>
+              <Link className="star-board star-board--aqua" to="/ricordi">
+                <span className="star-board-shape">
+                  <PenLine size={26} aria-hidden="true" />
+                </span>
+                <span className="star-board-info">
+                  <strong>Pensieri e ricordi</strong>
+                  <small>Lascia un pensiero per Giulia e leggi quelli degli altri invitati.</small>
+                </span>
               </Link>
-              <Link className="star-board" to="/foto">
-                <Camera size={24} aria-hidden="true" />
-                <span>Foto della serata</span>
-                <small>L'album della festa</small>
+              <Link className="star-board star-board--gold" to="/foto">
+                <span className="star-board-shape">
+                  <Camera size={26} aria-hidden="true" />
+                </span>
+                <span className="star-board-info">
+                  <strong>Le foto della serata</strong>
+                  <small>Apri l'album della festa, guarda le foto e scarica le tue.</small>
+                </span>
               </Link>
             </div>
           </section>
-
-          <TotalBlack />
 
           <Constellations />
 
@@ -297,7 +294,14 @@ function Index() {
                 TikTok
               </a>
             </nav>
-            <span className="creator-signature">BY IG yng_9sliax.kiy</span>
+            <a
+              className="creator-signature"
+              href="https://www.instagram.com/yng_9sliax.kiy/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              BY IG yng_9sliax.kiy
+            </a>
           </footer>
         </main>
       </div>
