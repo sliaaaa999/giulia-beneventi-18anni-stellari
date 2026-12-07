@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Camera, Gamepad2, MapPin, PenLine, Sparkles } from "lucide-react";
+import { ArrowUpRight, Camera, Gamepad2, PenLine, Sparkles } from "lucide-react";
 import { MusicControls } from "@/components/music-provider";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
@@ -11,8 +11,6 @@ import { Constellations } from "@/components/constellations";
 import cieloStellato from "@/assets/cielo-stellato.jpg";
 
 const OFFICIAL_RSVP_URL = "https://euforiashowclub.com/giulia-benvenuti/";
-const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=EUFORIA+Show+Club+Via+degli+Agrostemmi+210+Roma";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -191,9 +189,6 @@ function Index() {
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   />
-                  <a className="fact-map-link" href={MAPS_URL} target="_blank" rel="noreferrer">
-                    <MapPin size={13} /> Apri la mappa e le indicazioni
-                  </a>
                 </div>
               </div>
             </div>
