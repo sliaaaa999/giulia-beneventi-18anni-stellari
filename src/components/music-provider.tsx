@@ -64,7 +64,10 @@ declare global {
           videoId?: string;
           host?: string;
           playerVars?: Record<string, string | number>;
-          events?: { onStateChange?: (event: { data: number }) => void };
+          events?: {
+            onReady?: () => void;
+            onStateChange?: (event: { data: number }) => void;
+          };
         },
       ) => YouTubePlayer;
     };
@@ -193,6 +196,16 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         host: "https://www.youtube-nocookie.com",
         playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
         events: {
+          onReady: () => {
+            const p = playerRef.current;
+            if (!p) return;
+            try {
+              p.unMute();
+              p.playVideo();
+            } catch {
+              /* bloccato dal browser */
+            }
+          },
           onStateChange: (event) => {
             if (event.data === 1) {
               startedRef.current = true;
