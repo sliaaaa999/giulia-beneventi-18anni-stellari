@@ -105,8 +105,7 @@ function Index() {
         </header>
 
         <section className="bio-section" aria-labelledby="bio-title">
-          <div className="my-galaxy-bio" aria-labelledby="bio-title">
-            <h2 id="bio-title" className="bio-title">La mia galassia</h2>
+          <div className="my-galaxy-bio">
             <p>Fin da piccola, il mio sogno è sempre stato quello di diventare una <strong>Star</strong>: essere unica, distinguermi dagli altri e lasciare qualcosa di speciale in chi mi circonda.</p>
             <p>Questo sito l’ho realizzato interamente da me, pezzo dopo pezzo, mettendo un po’ di me in ogni dettaglio. Ogni cosa che tocchi prende vita: dalle stelle che si accendono a ogni tuo gesto, alle fotografie che fluttuano nell’universo, fino alla musica che troverai in fondo alla pagina.</p>
             <p>Tra miliardi di stelle, galassie e pianeti, ho scelto anche te per far parte del mio universo. Perché ogni persona speciale è un pianeta unico e tu sei uno di quelli che rendono la mia galassia ancora più bella.</p>
