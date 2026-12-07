@@ -5,18 +5,18 @@ import {
   DEFAULT_DURATION,
   addStar,
   checkNickname,
-  loadLeaderboard,
   loadSettings,
   nicknameError,
   normalizeNickname,
   submitGame,
   type DataSource,
   type GameSettings,
-  type LeaderRow,
   type NicknameCheck,
   type SubmitResult,
 } from "@/lib/galaxy";
 import { COSMIC, clamp, drawGlowStar, drawSpaceBackground, seeded } from "@/lib/cosmic-canvas";
+import { useServerFn } from "@tanstack/react-start";
+import { logGameToSheet, logStarToSheet } from "@/lib/sheet-log.functions";
 
 type Phase = "menu" | "playing" | "result";
 type ItemKind = "star" | "superstar" | "asteroid";
@@ -55,13 +55,6 @@ function newToken(): string {
   return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2, 10)}`;
 }
 
-function formatDate(value: string | null): string {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString("it-IT", { day: "2-digit", month: "short" });
-}
-
 export default function GalaxyGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const inputRef = useRef<Input>({ ...EMPTY_INPUT });
@@ -79,19 +72,13 @@ export default function GalaxyGame() {
   const [timeLeft, setTimeLeft] = useState(DEFAULT_DURATION);
   const [result, setResult] = useState<SubmitResult | null>(null);
   const [saving, setSaving] = useState(false);
-  const [leaderboard, setLeaderboard] = useState<LeaderRow[]>([]);
   const [source, setSource] = useState<DataSource>("cloud");
   const [message, setMessage] = useState("");
   const [starAdded, setStarAdded] = useState(false);
+  const logGameSheet = useServerFn(logGameToSheet);
+  const logStarSheet = useServerFn(logStarToSheet);
 
   /* --------------------------------------------------------- dati iniziali -- */
-
-  const refreshLeaderboard = useCallback(() => {
-    loadLeaderboard().then(({ rows, source: from }) => {
-      setLeaderboard(rows);
-      if (from === "local") setSource("local");
-    });
-  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -101,14 +88,10 @@ export default function GalaxyGame() {
       setTimeLeft(loaded.duration);
       if (from === "local") setSource("local");
     });
-    refreshLeaderboard();
-    const refresh = () => refreshLeaderboard();
-    window.addEventListener("galassia:cambiata", refresh);
     return () => {
       alive = false;
-      window.removeEventListener("galassia:cambiata", refresh);
     };
-  }, [refreshLeaderboard]);
+  }, []);
 
   /* ------------------------------------------------------- verifica nickname */
 
@@ -182,7 +165,7 @@ export default function GalaxyGame() {
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const density = settings.effects === "soft" ? 0.55 : settings.effects === "max" ? 1.7 : 1;
-    const duration = clamp(settings.duration, 10, 300);
+    const duration = clamp(settings.duration, 10, 180);
 
     let width = 0;
     let height = 0;
@@ -671,7 +654,8 @@ export default function GalaxyGame() {
         setResult(value);
         setSaving(false);
         if (value.source === "local") setSource("local");
-        refreshLeaderboard();
+        window.dispatchEvent(new CustomEvent("galassia:cambiata"));
+        logGameSheet({ data: { nickname: normalizeNickname(nickname), score, stars: collected, duration: settings.duration } }).catch(() => {});
       })
       .catch(() => {
         if (!alive) return;
@@ -680,7 +664,7 @@ export default function GalaxyGame() {
     return () => {
       alive = false;
     };
-  }, [phase, nickname, score, collected, settings.duration, refreshLeaderboard]);
+  }, [phase, nickname, score, collected, settings.duration]);
 
   /* ------------------------------------------------------------- azioni ----- */
 
@@ -695,8 +679,8 @@ export default function GalaxyGame() {
     setStarAdded(true);
     const added = await addStar(clean);
     if (added.source === "local") setSource("local");
+    logStarSheet({ data: { nickname: clean } }).catch(() => {});
     window.dispatchEvent(new CustomEvent("galassia:cambiata"));
-    refreshLeaderboard();
     document.getElementById("costellazioni")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -750,6 +734,9 @@ export default function GalaxyGame() {
               <span className="deco-rock deco-rock-two" />
               <span className="deco-rock deco-rock-three" />
               <span className="deco-ship">🚀</span>
+              <span className="deco-spark deco-spark-one">✦</span>
+              <span className="deco-spark deco-spark-two">✦</span>
+              <span className="deco-spark deco-spark-three">✦</span>
             </div>
             <div className="game-menu-copy">
               <p className="game-badge">ARCADE · {settings.duration} SECONDI · 3 VITE</p>
@@ -909,42 +896,6 @@ export default function GalaxyGame() {
         )}
       </div>
 
-      <div className="leaderboard" id="classifica">
-        <div className="leaderboard-head">
-          <h3>CLASSIFICA DELLA GALASSIA</h3>
-          <p>Puramente informativa e divertente: nessun vincitore unico, ogni partecipante resta nella galassia.</p>
-        </div>
-
-        {leaderboard.length === 0 ? (
-          <div className="lb-empty">
-            <Star size={22} />
-            <p>La classifica aspetta la prima stella: gioca la tua missione.</p>
-          </div>
-        ) : (
-          <ol className="lb-list">
-            {leaderboard.map((row, index) => (
-              <li className="lb-row" key={row.id}>
-                <span className="lb-pos">{index + 1}</span>
-                <span className="lb-name">
-                  {row.nickname}
-                  {index === 0 && <Star size={13} className="lb-crown" />}
-                </span>
-                <span className="lb-score">{row.best_score}</span>
-                <span className="lb-meta">
-                  {row.missions_completed} missioni · {formatDate(row.last_played_at)}
-                </span>
-              </li>
-            ))}
-          </ol>
-        )}
-
-        {source === "local" && (
-          <p className="data-note">
-            Questa classifica è salvata su questo dispositivo. Appena Lovable Cloud applica le tabelle del gioco,
-            gli stessi dati si sincronizzano tra tutti i telefoni.
-          </p>
-        )}
-      </div>
     </section>
   );
 }

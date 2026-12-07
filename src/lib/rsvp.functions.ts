@@ -27,19 +27,24 @@ export const sendRsvp = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const row = [data.nome, data.cognome, data.telefono, data.email, data.celiaco ? "SÌ" : "NO", data.intolleranze,
       data.presenza === "si" ? "CI SARÒ" : "NON CI SARÒ", data.pensierino, new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" })];
-    const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/Foglio1!A:I:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
-      method: "POST", headers: headers(), body: JSON.stringify({ values: [row] }),
-    });
-    if (!res.ok) {
-      console.error(`Sheets append failed [${res.status}]: ${await res.text()}`);
-      return { ok: false as const };
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/A:I:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
+          method: "POST", headers: headers(), body: JSON.stringify({ values: [row] }),
+        });
+        if (res.ok) return { ok: true as const };
+        console.error(`Sheets append failed [${res.status}] tentativo ${attempt + 1}: ${await res.text()}`);
+      } catch (error) {
+        console.error(`Sheets append error tentativo ${attempt + 1}`, error);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 400));
     }
-    return { ok: true as const };
+    return { ok: false as const };
   });
 
 // Public board: only first name, attendance and note — never phone, email or health data.
 export const listRsvp = createServerFn({ method: "GET" }).handler(async () => {
-  const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/Foglio1!A2:I500`, { headers: headers() });
+  const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/A2:I500`, { headers: headers() });
   if (!res.ok) {
     console.error(`Sheets read failed [${res.status}]: ${await res.text()}`);
     return { items: [] as { nome: string; presenza: string; pensierino: string }[] };

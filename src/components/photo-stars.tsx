@@ -1,129 +1,144 @@
 import { useEffect, useRef } from "react";
-import p1 from "@/assets/ritratto-01.jpg.asset.json";
-import p2 from "@/assets/ritratto-02.jpg.asset.json";
-import p3 from "@/assets/ritratto-03.jpg.asset.json";
-import p4 from "@/assets/ritratto-04.jpg.asset.json";
-import p5 from "@/assets/ritratto-05.jpg.asset.json";
-import p6 from "@/assets/ritratto-06.jpg.asset.json";
-import p7 from "@/assets/ritratto-07.jpg.asset.json";
-import p8 from "@/assets/ritratto-08.jpg.asset.json";
-import p9 from "@/assets/ritratto-09.jpg.asset.json";
-import p10 from "@/assets/ritratto-10.jpg.asset.json";
-import p11 from "@/assets/ritratto-11.jpg.asset.json";
-import p12 from "@/assets/ritratto-12.jpg.asset.json";
-import p13 from "@/assets/ritratto-13.jpg.asset.json";
-import p14 from "@/assets/ritratto-14.jpg.asset.json";
-import p15 from "@/assets/ritratto-15.jpg.asset.json";
-import p16 from "@/assets/ritratto-16.jpg.asset.json";
 
-const photos = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16].map((photo) => photo.url);
+/** Tutti i ritratti in `src/assets`: le nuove foto vengono incluse da sole. */
+const modules = import.meta.glob<string>("@/assets/ritratto-*.jpg", { eager: true, query: "?url", import: "default" });
+const photos = [...new Set(
+  Object.keys(modules)
+    .sort()
+    .map((key) => modules[key])
+    .filter(Boolean),
+)];
 
-type Motion = { ax: number; ay: number; phase: number; speed: number; depth: number };
+type Orbit = {
+  /** Centro dell'orbita in percentuale rispetto al viewport. */
+  x: number;
+  y: number;
+  /** Profondità: più alta = più vicina, quindi più grande. */
+  depth: number;
+};
+
+/** I ritratti orbitano solo lungo i bordi, lontano dal centro del testo. */
+const ORBITS: Orbit[] = [
+  { x: 6, y: 9, depth: 0.92 },
+  { x: 13.5, y: 25, depth: 1.04 },
+  { x: 5.8, y: 41, depth: 0.96 },
+  { x: 14, y: 57, depth: 1.08 },
+  { x: 6, y: 73, depth: 0.9 },
+  { x: 13, y: 89, depth: 1.02 },
+  { x: 94, y: 7.5, depth: 1.02 },
+  { x: 86.5, y: 23, depth: 0.94 },
+  { x: 94.2, y: 39, depth: 1.07 },
+  { x: 86, y: 55, depth: 0.98 },
+  { x: 93.8, y: 71, depth: 0.9 },
+  { x: 87, y: 87, depth: 1.03 },
+  { x: 30, y: 6.5, depth: 0.85 },
+  { x: 70, y: 7, depth: 0.88 },
+  { x: 32, y: 93.5, depth: 0.86 },
+  { x: 68, y: 93, depth: 0.9 },
+];
+
+/** Oltre le 16 posizioni curate, distribuiamo le foto su un'ellisse. */
+function orbitFor(index: number): Orbit {
+  const known = ORBITS[index];
+  if (known) return known;
+  const angle = (index / Math.max(photos.length, 1)) * Math.PI * 2 - Math.PI / 2;
+  return {
+    x: 50 + Math.cos(angle) * 43,
+    y: 50 + Math.sin(angle) * 45,
+    depth: 0.9 + (index % 4) * 0.06,
+  };
+}
 
 /**
- * Ogni ritratto fluttua dentro la propria cella con traiettorie ampie:
- * la cella resta ferma (il volto non finisce mai sul testo) mentre la foto
- * attraversa lo spazio, cambia profondità e incrocia le vicine.
+ * Le fotografie vivono esclusivamente sullo sfondo, ognuna dentro una cornice
+ * a stella con la sua palette spaziale (i colori sono in `styles.css`). Ogni
+ * stella percorre un'ellissi lenta: si avvicina, si allontana e incrocia le
+ * vicine. La cella resta sotto ai contenuti e il volto è sempre integro al
+ * centro, mai tagliato.
  */
 export function PhotoStars() {
-  const containerRef = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    const root = containerRef.current;
-    if (!root) return;
-
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const motions: Motion[] = photos.map((_, index) => ({
-      ax: 42,
-      ay: 30,
-      phase: (index / photos.length) * Math.PI * 2 + Math.random() * 0.7,
-      speed: 0.34 + (index % 5) * 0.045 + Math.random() * 0.08,
-      depth: 0.94 + (index % 4) * 0.05,
+    const viewport = { width: window.innerWidth, height: window.innerHeight };
+    const motions = photos.map((_, index) => ({
+      phase: (index / photos.length) * Math.PI * 2 + index * 0.43,
+      speed: 0.15 + (index % 6) * 0.022 + index * 0.004,
     }));
 
-    const measure = () => {
-      const cells = root.querySelectorAll<HTMLElement>(".photo-orbit");
-      cells.forEach((cell, index) => {
-        const motion = motions[index];
-        if (!motion) return;
-        const rect = cell.getBoundingClientRect();
-        motion.ax = Math.max(16, rect.width * 0.66);
-        motion.ay = Math.max(12, rect.height * 0.48);
-      });
+    const resize = () => {
+      viewport.width = window.innerWidth;
+      viewport.height = window.innerHeight;
     };
-    measure();
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(root);
+    window.addEventListener("resize", resize);
 
     let raf = 0;
+
     const step = (now: number) => {
       const t = now / 1000;
-      motions.forEach((motion, index) => {
+      const ampX = Math.max(20, Math.min(82, viewport.width * 0.048));
+      const ampY = Math.max(24, Math.min(92, viewport.height * 0.072));
+      photos.forEach((_, index) => {
         const element = refs.current[index];
-        if (!element) return;
-        const x =
-          Math.sin(t * motion.speed + motion.phase) * motion.ax +
-          Math.sin(t * 0.19 + motion.phase * 1.7) * motion.ax * 0.42;
-        const y =
-          Math.cos(t * motion.speed * 0.84 + motion.phase * 2.1) * motion.ay +
-          Math.cos(t * 0.16 + motion.phase) * motion.ay * 0.36;
-        const scale = motion.depth + Math.sin(t * 0.27 + motion.phase) * 0.07;
-        const rotate = Math.sin(t * 0.21 + motion.phase) * 2.4;
+        const motion = motions[index];
+        if (!element || !motion) return;
+        const orbit = orbitFor(index);
+        const x = Math.sin(t * motion.speed + motion.phase) * ampX;
+        const y = Math.cos(t * motion.speed * 0.83 + motion.phase * 1.37) * ampY;
+        const scale = orbit.depth * (1 + (y / ampY) * 0.1);
+        const rotate = (x / ampX) * 4;
         element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${rotate.toFixed(2)}deg)`;
-        element.style.zIndex = String(20 + Math.round(scale * 20));
       });
       raf = requestAnimationFrame(step);
     };
 
     const start = () => {
       cancelAnimationFrame(raf);
-      if (reduced.matches) {
-        refs.current.forEach((element) => {
-          if (element) {
-            element.style.transform = "";
-            element.style.zIndex = "";
-          }
+      if (reduced.matches || document.hidden) {
+        refs.current.forEach((element, index) => {
+          if (element) element.style.transform = `scale(${orbitFor(index).depth})`;
         });
         return;
       }
       raf = requestAnimationFrame(step);
     };
 
-    const onVisibility = () => {
-      if (document.hidden) cancelAnimationFrame(raf);
-      else start();
-    };
-
     start();
     reduced.addEventListener("change", start);
-    document.addEventListener("visibilitychange", onVisibility);
+    document.addEventListener("visibilitychange", start);
 
     return () => {
       cancelAnimationFrame(raf);
-      observer.disconnect();
+      window.removeEventListener("resize", resize);
       reduced.removeEventListener("change", start);
-      document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("visibilitychange", start);
     };
   }, []);
 
   return (
-    <div className="photo-stars" ref={containerRef} aria-hidden="true">
-      {photos.map((src, index) => (
-        <div className="photo-orbit" key={src}>
+    <div className="photo-galaxy" aria-hidden="true">
+      {photos.map((src, index) => {
+        const orbit = orbitFor(index);
+        return (
           <div
-            ref={(element) => {
-              refs.current[index] = element;
-            }}
-            className={`photo-star ${index % 2 === 1 || index === 12 ? "photo-circle" : ""}`}
+            className="photo-cell"
+            key={src}
+            style={{ left: `${orbit.x}%`, top: `${orbit.y}%`, zIndex: 10 + Math.round(orbit.depth * 10) }}
           >
-            <span className="photo-halo" />
-            <span className="photo-trail" />
-            <img src={src} alt="" loading="lazy" width={640} height={640} />
+            <div
+              ref={(element) => {
+                refs.current[index] = element;
+              }}
+              className="photo-card"
+            >
+              <span className="photo-halo" />
+              <span className="photo-star-frame" />
+              <img className="photo-portrait" src={src} alt="" loading="lazy" decoding="async" width={640} height={640} />
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

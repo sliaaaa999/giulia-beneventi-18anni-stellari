@@ -1,11 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Download, Loader2, Sparkles, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { loadConstellation, type StarRow } from "@/lib/galaxy";
+import { useEffect, useRef, useState } from "react";
+import { Loader2, Sparkles, Star } from "lucide-react";
+import { loadConstellation, loadLeaderboard, type LeaderRow, type StarRow } from "@/lib/galaxy";
 import { COSMIC, clamp, drawGlowStar, drawSpaceBackground, hashString } from "@/lib/cosmic-canvas";
-import { downloadCanvas } from "@/lib/export-png";
 
 type Point = { x: number; y: number; color: string };
+
+function formatDate(value: string | null): string {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString("it-IT", { day: "2-digit", month: "short" });
+}
 
 function starPositions(stars: StarRow[]): Point[] {
   return stars.map((star, index) => {
@@ -22,7 +27,7 @@ function starPositions(stars: StarRow[]): Point[] {
   });
 }
 
-type PaintOptions = { time: number; motion: boolean; exporting: boolean };
+type PaintOptions = { time: number; motion: boolean };
 
 function paint(
   ctx: CanvasRenderingContext2D,
@@ -107,31 +112,15 @@ function paint(
     ctx.fillText(star.nickname, x, textY);
   });
 
-  if (options.exporting) {
-    ctx.textAlign = "center";
-    ctx.fillStyle = COSMIC.lilac;
-    ctx.font = `500 ${34 * unit}px "Cormorant Garamond", Georgia, serif`;
-    ctx.fillText("LA NOSTRA GALASSIA, LE NOSTRE COSTELLAZIONI", width / 2, 62 * unit);
-    ctx.fillStyle = "rgba(244,240,255,.7)";
-    ctx.font = `400 ${13 * unit}px Jost, system-ui, sans-serif`;
-    ctx.fillText(
-      `${stars.length} ${stars.length === 1 ? "stella" : "stelle"} · 02.01.2027 · ogni persona è una stella`,
-      width / 2,
-      height - 34 * unit,
-    );
-    ctx.fillStyle = COSMIC.gold;
-    ctx.font = `500 ${12 * unit}px Jost, system-ui, sans-serif`;
-    ctx.textAlign = "right";
-    ctx.fillText("BY Yng_9sliax.kiy", width - 26 * unit, height - 58 * unit);
-  }
 }
 
 export function Constellations() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const starsRef = useRef<StarRow[]>([]);
   const [stars, setStars] = useState<StarRow[]>([]);
+  const [leaderboard, setLeaderboard] = useState<LeaderRow[]>([]);
+  const [boardLocal, setBoardLocal] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
   const [localOnly, setLocalOnly] = useState(false);
 
   useEffect(() => {
@@ -142,6 +131,11 @@ export function Constellations() {
         setStars(rows);
         setLoading(false);
         if (source === "local") setLocalOnly(true);
+      });
+      loadLeaderboard().then(({ rows, source }) => {
+        if (!alive) return;
+        setLeaderboard(rows);
+        if (source === "local") setBoardLocal(true);
       });
     };
     load();
@@ -181,15 +175,15 @@ export function Constellations() {
 
     const observer = new ResizeObserver(() => {
       resize();
-      paint(ctx, width, height, starsRef.current, { time: performance.now(), motion: !reduced, exporting: false });
+      paint(ctx, width, height, starsRef.current, { time: performance.now(), motion: !reduced });
     });
     observer.observe(canvas);
 
     const frame = (now: number) => {
-      paint(ctx, width, height, starsRef.current, { time: now - start, motion: !reduced, exporting: false });
+      paint(ctx, width, height, starsRef.current, { time: now - start, motion: !reduced });
       if (!reduced) raf = requestAnimationFrame(frame);
     };
-    paint(ctx, width, height, starsRef.current, { time: 0, motion: !reduced, exporting: false });
+    paint(ctx, width, height, starsRef.current, { time: 0, motion: !reduced });
     if (!reduced) raf = requestAnimationFrame(frame);
 
     return () => {
@@ -208,28 +202,8 @@ export function Constellations() {
     const rect = canvas.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    paint(ctx, rect.width, rect.height, stars, { time: 2000, motion: !reduced, exporting: false });
+    paint(ctx, rect.width, rect.height, stars, { time: 2000, motion: !reduced });
   }, [stars]);
-
-  const saveGalaxy = useCallback(async () => {
-    const rows = starsRef.current;
-    if (rows.length === 0) return;
-    setSaving(true);
-    try {
-      if (document.fonts?.ready) await document.fonts.ready;
-      const exportWidth = 2048;
-      const exportHeight = 1152;
-      const canvas = document.createElement("canvas");
-      canvas.width = exportWidth;
-      canvas.height = exportHeight;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Canvas non disponibile");
-      paint(ctx, exportWidth, exportHeight, rows, { time: 4000, motion: false, exporting: true });
-      await downloadCanvas(canvas, "la-nostra-galassia");
-    } finally {
-      setSaving(false);
-    }
-  }, []);
 
   return (
     <section className="constellation-section" id="costellazioni" aria-labelledby="constellation-title">
@@ -246,7 +220,8 @@ export function Constellations() {
         crescere.
       </p>
 
-      <div className="constellation-card">
+      <div className="galaxy-combined">
+        <div className="constellation-card">
         <canvas
           ref={canvasRef}
           className="constellation-canvas"
@@ -271,16 +246,44 @@ export function Constellations() {
         <span className="constellation-count">
           <Star size={14} /> {stars.length} {stars.length === 1 ? "stella" : "stelle"}
         </span>
-      </div>
+        </div>
 
-      <div className="constellation-actions">
-        <Button onClick={saveGalaxy} disabled={saving || stars.length === 0} className="cosmic-button">
-          {saving ? "Creo l’immagine…" : "SALVA LA NOSTRA GALASSIA"} <Download size={16} />
-        </Button>
-        <p>
-          L’immagine PNG conserva sfondo spaziale, stelle, collegamenti, nickname e colori: puoi scaricarla e
-          condividerla anche da smartphone.
-        </p>
+        <div className="leaderboard" id="classifica">
+          <div className="leaderboard-head">
+            <h3>CLASSIFICA DELLA GALASSIA</h3>
+            <p>Puramente informativa e divertente: nessun vincitore unico, ogni partecipante resta nella galassia.</p>
+          </div>
+
+          {leaderboard.length === 0 ? (
+            <div className="lb-empty">
+              <Star size={22} />
+              <p>La classifica aspetta la prima stella: gioca la tua missione.</p>
+            </div>
+          ) : (
+            <ol className="lb-list">
+              {leaderboard.map((row, index) => (
+                <li className="lb-row" key={row.id}>
+                  <span className="lb-pos">{index + 1}</span>
+                  <span className="lb-name">
+                    {row.nickname}
+                    {index === 0 && <Star size={13} className="lb-crown" />}
+                  </span>
+                  <span className="lb-score">{row.best_score}</span>
+                  <span className="lb-meta">
+                    {row.missions_completed} missioni · {formatDate(row.last_played_at)}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {boardLocal && (
+            <p className="data-note">
+              Questa classifica è salvata su questo dispositivo. Appena Lovable Cloud applica le tabelle del gioco,
+              gli stessi dati si sincronizzano tra tutti i telefoni.
+            </p>
+          )}
+        </div>
       </div>
 
       {localOnly && (

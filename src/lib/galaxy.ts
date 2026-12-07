@@ -14,7 +14,7 @@ const db = supabase as unknown as SupabaseClient;
 
 export const NICKNAME_MIN = 2;
 export const NICKNAME_MAX = 24;
-export const DEFAULT_DURATION = 30;
+export const DEFAULT_DURATION = 180;
 export const ADMIN_PASSCODE_FALLBACK = "Stellare2027";
 const LOCAL_KEY = "galassia18:dati:v1";
 
@@ -109,7 +109,7 @@ function readLocal(): LocalState {
       games: Array.isArray(parsed.games) ? parsed.games : [],
       stars: Array.isArray(parsed.stars) ? parsed.stars : [],
       settings: {
-        duration: clamp(Number(parsed.settings?.duration ?? DEFAULT_DURATION), 10, 300),
+        duration: clamp(Number(parsed.settings?.duration ?? DEFAULT_DURATION), 10, 180),
         effects: effectLevel(parsed.settings?.effects),
       },
     };
@@ -191,7 +191,7 @@ export async function loadSettings(): Promise<{ settings: GameSettings; source: 
     const row = res.value;
     return {
       settings: {
-        duration: clamp(Number(row?.duration_seconds ?? DEFAULT_DURATION), 10, 300),
+        duration: clamp(Number(row?.duration_seconds ?? DEFAULT_DURATION), 10, 180),
         effects: effectLevel(row?.effect_level),
       },
       source: "cloud",
@@ -337,7 +337,7 @@ export async function submitGame(input: SubmitInput): Promise<SubmitResult> {
       p_nickname: clean,
       p_score: Math.max(0, Math.round(input.score)),
       p_stars: Math.max(0, Math.round(input.stars)),
-      p_duration: clamp(input.duration, 10, 300),
+      p_duration: clamp(input.duration, 10, 180),
       p_token: input.token,
     }),
   );
@@ -375,7 +375,7 @@ function localSubmit(clean: string, input: SubmitInput): SubmitResult {
   const state = readLocal();
   const stars = Math.max(0, Math.round(input.stars));
   const score = Math.max(0, Math.round(input.score));
-  const duration = clamp(input.duration, 10, 300);
+  const duration = clamp(input.duration, 10, 180);
   const maxStars = Math.ceil(duration / 0.3) + 6;
   if (stars > maxStars || score > stars * 25) {
     return { ok: false, error: "punteggio_non_valido", bestScore: 0, missions: 0, newRecord: false, source: "local" };
@@ -472,7 +472,7 @@ export async function saveSettings(
   const res = await cloud<{ ok?: boolean; error?: string }>(() =>
     db.rpc("galaxy_admin_update", {
       p_passcode: passcode,
-      p_duration: clamp(settings.duration, 10, 300),
+      p_duration: clamp(settings.duration, 10, 180),
       p_effect: settings.effects,
     }),
   );
@@ -483,7 +483,7 @@ export async function saveSettings(
     return { ok: false, error: "non_autorizzato", source: "local" };
   }
   const state = readLocal();
-  state.settings = { duration: clamp(settings.duration, 10, 300), effects: settings.effects };
+  state.settings = { duration: clamp(settings.duration, 10, 180), effects: settings.effects };
   writeLocal(state);
   return { ok: true, error: null, source: "local" };
 }

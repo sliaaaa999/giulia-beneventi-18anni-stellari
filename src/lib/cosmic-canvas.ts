@@ -7,6 +7,9 @@ export const COSMIC = {
   lilac: "#dcc4ff",
   gold: "#f0c060",
   yellow: "#ffe066",
+  aqua: "#5eead4",
+  turquoise: "#22d3ee",
+  ice: "#bfeefe",
   silver: "#f4f0ff",
 };
 
