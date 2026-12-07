@@ -125,21 +125,6 @@ function Index() {
                 <span className="hero-invite-middle">a festeggiare i miei</span>
                 <span className="hero-invite-years">18 ANNI</span>
               </h1>
-              <div className="invitation-prose">
-                <p>
-                  Tra miliardi di stelle, galassie e pianeti, ho scelto anche te per far parte del
-                  mio universo.
-                </p>
-                <p>
-                  Perché ogni persona speciale è un pianeta unico e tu sei uno di quelli che rendono
-                  la mia galassia ancora più bella.
-                </p>
-                <p>
-                  Preparati a partire per un viaggio tra le stelle: il mio diciottesimo compleanno
-                  sta per diventare un'avventura indimenticabile e non sarebbe lo stesso senza di
-                  te! 🌙💫
-                </p>
-              </div>
             </div>
           </header>
 
@@ -157,19 +142,9 @@ function Index() {
                 musica che troverai in fondo alla pagina.
               </p>
               <p>
-                Tra miliardi di stelle, galassie e pianeti, ho scelto anche te per far parte del mio
-                universo. Perché ogni persona speciale è un pianeta unico e tu sei uno di quelli che
-                rendono la mia galassia ancora più bella.
-              </p>
-              <p>
                 Guarda, tocca, ascolta e lasciati trasportare: questo piccolo universo racconta un
                 po’ di me, dei miei sogni e delle persone che porto nel cuore. E adesso è aperto
                 anche a te, perché <strong>in questa galassia fai parte della mia storia.</strong>
-              </p>
-              <p>
-                Preparati a partire per un viaggio tra le stelle: il mio diciottesimo compleanno sta
-                per trasformarsi in un’avventura indimenticabile e non sarebbe lo stesso senza di
-                te!
               </p>
               <p className="my-galaxy-signoff">
                 <em>Benvenuto nella mia galassia. 🌙💫</em>
