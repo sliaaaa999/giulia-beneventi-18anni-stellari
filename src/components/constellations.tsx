@@ -251,7 +251,7 @@ export function Constellations() {
         <div className="leaderboard" id="classifica">
           <div className="leaderboard-head">
             <h3>CLASSIFICA DELLA GALASSIA</h3>
-            <p>Puramente informativa e divertente: nessun vincitore unico, ogni partecipante resta nella galassia.</p>
+            <p>Classifica puramente informativa e divertente: nessun vincitore unico, ogni partecipante resta nella galassia.</p>
           </div>
 
           {leaderboard.length === 0 ? (
