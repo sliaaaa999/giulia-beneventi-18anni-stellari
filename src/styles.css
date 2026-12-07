@@ -1658,6 +1658,13 @@ body {
 .music-toggle.is-muted {
   color: var(--muted-foreground);
 }
+.music-change-hint {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
 .music-now {
   max-width: 190px;
   overflow: hidden;

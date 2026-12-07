@@ -453,6 +453,7 @@ export function MusicControls({ showTitle = false }: { showTitle?: boolean }) {
           <span>{category === "oggi" ? "OGGI" : "VECCHIE"}</span>
         </button>
       </div>
+      <span className="music-change-hint">cambia canzone</span>
       {showTitle && (
         <span className="music-now" aria-live="polite">
           {trackTitle || label}
