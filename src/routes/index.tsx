@@ -8,6 +8,7 @@ import { PhotoStars } from "@/components/photo-stars";
 import { TotalBlack } from "@/components/total-black";
 import { Constellations } from "@/components/constellations";
 import GalaxyGame from "@/components/GalaxyGame";
+import { EntryGate } from "@/components/entry-gate";
 import { useServerFn } from "@tanstack/react-start";
 import { listRsvp } from "@/lib/rsvp.functions";
 import cieloStellato from "@/assets/cielo-stellato.jpg";
@@ -197,6 +198,8 @@ function Index() {
   const [musicReady, setMusicReady] = useState(false);
   const [musicState, setMusicState] = useState<"idle" | "playing" | "muted">("idle");
   const [trackIndex, setTrackIndex] = useState(0);
+  const [entered, setEntered] = useState(false);
+  const enteredRef = useRef(false);
   const [trackTitle, setTrackTitle] = useState("");
   const [category, setCategory] = useState<MusicCategory>("oggi");
   const categoryRef = useRef<MusicCategory>("oggi");
@@ -230,6 +233,14 @@ function Index() {
           },
         },
       });
+      const chosen = trackAt(categoryRef.current, trackRef.current);
+      const player = playerRef.current;
+      if (player && chosen !== trackAt(initialCategory, start)) player.loadVideoById(chosen);
+      if (player && enteredRef.current) {
+        player.unMute();
+        player.playVideo();
+        setMusicState("playing");
+      }
       setMusicReady(true);
     });
     return () => {
@@ -303,8 +314,33 @@ function Index() {
   };
 
 
+  const enterSite = ({ category: nextCategory, index: nextIndex }: { category: MusicCategory; index: number }) => {
+    enteredRef.current = true;
+    setEntered(true);
+    categoryRef.current = nextCategory;
+    setCategory(nextCategory);
+    trackRef.current = nextIndex;
+    setTrackIndex(nextIndex);
+    try {
+      localStorage.setItem(CATEGORY_KEY, nextCategory);
+      localStorage.setItem(`${MUSIC_KEY}:${nextCategory}`, String(nextIndex));
+    } catch {
+      /* storage non disponibile */
+    }
+    const player = playerRef.current;
+    if (player) {
+      player.loadVideoById(trackAt(nextCategory, nextIndex));
+      player.unMute();
+      player.playVideo();
+      setMusicState("playing");
+    }
+    window.scrollTo(0, 0);
+  };
+
   return (
-    <div className="space-root">
+    <>
+      {!entered && <EntryGate tracks={CATEGORIES} onEnter={enterSite} />}
+      <div className="space-root">
       <div className="birth-sky" aria-hidden="true"><img src={cieloStellato} alt="" width={1392} height={752} /></div>
       <CosmicStarfield />
       <PhotoStars />
@@ -370,12 +406,6 @@ function Index() {
         </nav>
         <header className="birthday-hero" id="top">
           <div className="hero-copy">
-            <p className="hero-note">
-              Fin da piccola il mio sogno è diventare una Star: essere unica, diversa dagli altri. Questo sito l’ho
-              realizzato interamente da me, pezzo per pezzo: ogni cosa che tocchi prende vita, dalle stelle che si
-              accendono a ogni gesto alla musica che trovi in alto. Guarda, tocca, ascolta: questo universo è un po’
-              anche tuo.
-            </p>
             <h1 className="hero-invite">
               <span className="hero-invite-line">Sei stato invitato</span>
               <span className="hero-invite-middle">a festeggiare i miei</span>
@@ -467,6 +497,7 @@ function Index() {
           <span className="creator-signature">BY Yng_9sliax.kiy</span>
         </footer>
       </main>
-    </div>
+      </div>
+    </>
   );
 }
