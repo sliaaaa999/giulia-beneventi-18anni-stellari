@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { ArrowUpRight, Camera, Gamepad2, PenLine, Sparkles } from "lucide-react";
 import { MusicControls } from "@/components/music-provider";
 import { Button } from "@/components/ui/button";
@@ -32,72 +31,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const EVENT = new Date(2027, 0, 3, 0, 0, 0).getTime();
-
-function Countdown({ compact = false }: { compact?: boolean }) {
-  const [t, setT] = useState<string[] | null>(null);
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    const tick = () => {
-      const d = EVENT - Date.now();
-      if (d <= 0) {
-        setDone(true);
-        setT(["00", "00", "00", "00"]);
-        return;
-      }
-      setDone(false);
-      setT([
-        String(Math.floor(d / 86400000)).padStart(3, "0"),
-        String(Math.floor((d / 3600000) % 24)).padStart(2, "0"),
-        String(Math.floor((d / 60000) % 60)).padStart(2, "0"),
-        String(Math.floor((d / 1000) % 60)).padStart(2, "0"),
-      ]);
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-  const labels = ["GIORNI", "ORE", "MINUTI", "SECONDI"];
-  const aria = compact
-    ? { "aria-label": "Tempo che manca alla festa" }
-    : { "aria-labelledby": "countdown-title" };
-  const cls = ["countdown-block", compact ? "is-compact" : "", done ? "is-done" : ""]
-    .filter(Boolean)
-    .join(" ");
-  return (
-    <div className={cls} {...aria}>
-      {!compact && (
-        <p className="countdown-title" id="countdown-title">
-          Tempus fugit
-        </p>
-      )}
-      <div className="countdown">
-        {labels.map((l, i) => (
-          <div key={l}>
-            <span>{t ? t[i] : "--"}</span>
-            <small>{l}</small>
-          </div>
-        ))}
-      </div>
-      {!compact && (
-        <p className="countdown-caption">
-          Il 3 gennaio è il giorno in cui sono nata: questo tempo che scorre è solo l'attesa. Quando
-          arriverà a zero non finirà nulla, comincerà la festa — tutti insieme, in quell'istante.
-        </p>
-      )}
-      {!compact && done && (
-        <div className="countdown-finale" role="status">
-          <p className="countdown-finale-title">✨ IL COUNTDOWN È TERMINATO! ✨</p>
-          <p className="countdown-finale-text">
-            ORA SIAMO TUTTI INSIEME: LA FESTA CONTINUA, SI BRINDA E SI FESTEGGIA FINO ALL'ULTIMO
-            MOMENTO! 🌌🥂
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
 
 function Index() {
   return (
@@ -139,7 +72,6 @@ function Index() {
                   <span>Via Degli Agrostemmi 210 · Roma</span>
                 </p>
                 <p className="hero-key-dress">Dress code · Nero totale ☺</p>
-                <Countdown compact />
               </div>
             </div>
           </header>
@@ -192,7 +124,6 @@ function Index() {
                 </div>
               </div>
             </div>
-            <Countdown />
           </section>
 
           <TotalBlack />
