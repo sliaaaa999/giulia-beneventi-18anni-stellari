@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
 
 const EVENT = new Date(2027, 0, 3, 0, 0, 0).getTime();
 
-function Countdown() {
+function Countdown({ compact = false }: { compact?: boolean }) {
   const [t, setT] = useState<string[] | null>(null);
   const [done, setDone] = useState(false);
   useEffect(() => {
@@ -61,14 +61,19 @@ function Countdown() {
     return () => clearInterval(id);
   }, []);
   const labels = ["GIORNI", "ORE", "MINUTI", "SECONDI"];
+  const aria = compact
+    ? { "aria-label": "Tempo che manca alla festa" }
+    : { "aria-labelledby": "countdown-title" };
+  const cls = ["countdown-block", compact ? "is-compact" : "", done ? "is-done" : ""]
+    .filter(Boolean)
+    .join(" ");
   return (
-    <div
-      className={done ? "countdown-block is-done" : "countdown-block"}
-      aria-labelledby="countdown-title"
-    >
-      <p className="countdown-title" id="countdown-title">
-        Tempus fugit
-      </p>
+    <div className={cls} {...aria}>
+      {!compact && (
+        <p className="countdown-title" id="countdown-title">
+          Tempus fugit
+        </p>
+      )}
       <div className="countdown">
         {labels.map((l, i) => (
           <div key={l}>
@@ -77,11 +82,14 @@ function Countdown() {
           </div>
         ))}
       </div>
-      <p className="countdown-caption">
-        Il 3 gennaio è il giorno in cui sono nata: questo tempo che scorre è solo l'attesa. Quando
-        arriverà a zero non finirà nulla, comincerà la festa — tutti insieme, in quell'istante.
-      </p>
-      {done && (
+      {!compact && (
+        <p className="countdown-caption">
+          Il 3 gennaio è il giorno in cui sono nata: questo tempo che scorre è solo l'attesa.
+          Quando arriverà a zero non finirà nulla, comincerà la festa — tutti insieme, in
+          quell'istante.
+        </p>
+      )}
+      {!compact && done && (
         <div className="countdown-finale" role="status">
           <p className="countdown-finale-title">✨ IL COUNTDOWN È TERMINATO! ✨</p>
           <p className="countdown-finale-text">
@@ -124,6 +132,18 @@ function Index() {
                 <span className="hero-invite-middle">a festeggiare i miei</span>
                 <span className="hero-invite-years">18 ANNI</span>
               </h1>
+              <div className="hero-key">
+                <p className="hero-key-when">
+                  <strong>Sabato 2 gennaio 2027</strong>
+                  <span>si parte alle 20:00 e si festeggia fino al 3 gennaio</span>
+                </p>
+                <p className="hero-key-where">
+                  <strong>EUFORIA Show Club</strong>
+                  <span>Via Degli Agrostemmi 210 · Roma</span>
+                </p>
+                <p className="hero-key-dress">Dress code · Nero totale ☺</p>
+                <Countdown compact />
+              </div>
             </div>
           </header>
 
