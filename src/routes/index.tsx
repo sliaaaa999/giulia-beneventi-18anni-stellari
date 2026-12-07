@@ -1,14 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Camera, Gamepad2, MapPin, PenLine, Sparkles } from "lucide-react";
-import { MusicControls, MUSIC_TRACKS, useMusic, type MusicCategory } from "@/components/music-provider";
+import { MusicControls } from "@/components/music-provider";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
 import { CosmicEffects } from "@/components/cosmic-effects";
 import { PhotoStars } from "@/components/photo-stars";
 import { TotalBlack } from "@/components/total-black";
 import { Constellations } from "@/components/constellations";
-import { EntryGate } from "@/components/entry-gate";
 import cieloStellato from "@/assets/cielo-stellato.jpg";
 
 const OFFICIAL_RSVP_URL = "https://euforiashowclub.com/giulia-benvenuti/";
@@ -73,19 +72,9 @@ function Countdown() {
 }
 
 function Index() {
-  const { enterWith } = useMusic();
-  const [entered, setEntered] = useState(false);
-
-  const enterSite = (choice: { category: MusicCategory; index: number }) => {
-    enterWith(choice);
-    setEntered(true);
-    window.scrollTo(0, 0);
-  };
-
   return (
     <>
-      <CosmicEffects className={entered ? undefined : "fx-front"} />
-      {!entered && <EntryGate tracks={MUSIC_TRACKS} onEnter={enterSite} />}
+      <CosmicEffects />
       <div className="space-root">
       <div className="birth-sky" aria-hidden="true"><img src={cieloStellato} alt="" width={1392} height={752} /></div>
       <CosmicStarfield />
