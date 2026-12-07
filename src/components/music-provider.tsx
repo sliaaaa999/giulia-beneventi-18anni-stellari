@@ -14,6 +14,7 @@ export type MusicCategory = "oggi" | "vecchie";
 
 export const MUSIC_TRACKS: Record<MusicCategory, readonly string[]> = {
   oggi: [
+    "INdTLZEbMnw",
     "TCe_5FuG9sA",
     "6Qt0IM02deM",
     "ttoqi-MDuoo",
@@ -25,9 +26,9 @@ export const MUSIC_TRACKS: Record<MusicCategory, readonly string[]> = {
     "5QqS8SllR1g",
   ],
   vecchie: [
+    "gvhycbsyX8k",
     "r13F93W1w0Q",
     "ThGCZN1HPbE",
-    "gvhycbsyX8k",
     "tdh1KUasYsU",
     "dWxQr-t2DhU",
     "_XAJNSyUWkE",
@@ -171,7 +172,16 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     const initialCategory = readCategory();
     categoryRef.current = initialCategory;
     setCategory(initialCategory);
-    const start = pickTrack(initialCategory);
+    let start = 0;
+    try {
+      if (localStorage.getItem(`${MUSIC_KEY}:${initialCategory}`) !== null) {
+        start = pickTrack(initialCategory);
+      } else {
+        localStorage.setItem(`${MUSIC_KEY}:${initialCategory}`, "0");
+      }
+    } catch {
+      start = pickTrack(initialCategory);
+    }
     trackRef.current = start;
     setTrackIndex(start);
     loadYouTubeApi().then(() => {
