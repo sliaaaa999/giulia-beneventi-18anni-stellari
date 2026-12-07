@@ -369,9 +369,10 @@ function Index() {
         <header className="birthday-hero" id="top">
           <div className="hero-copy">
             <p className="hero-note">
-              Fin da piccola il mio sogno è diventare una Star: essere unica, diversa dagli altri… e questo sito è stato
-              interamente realizzato da me!! Ogni cosa che toccate potete farla interagire… tipo le stelle! E in alto
-              trovate la musica!? Vi piace?
+              Fin da piccola il mio sogno è diventare una Star: essere unica, diversa dagli altri. Questo sito l’ho
+              realizzato interamente da me, pezzo per pezzo: ogni cosa che tocchi prende vita, dalle stelle che si
+              accendono a ogni gesto alla musica che trovi in alto. Guarda, tocca, ascolta: questo universo è un po’
+              anche tuo.
             </p>
             <h1 className="hero-invite">
               <span className="hero-invite-line">Sei stato invitato</span>

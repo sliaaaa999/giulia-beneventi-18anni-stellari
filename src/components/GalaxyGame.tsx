@@ -720,8 +720,9 @@ export default function GalaxyGame() {
         <span>✦</span>
       </div>
       <p className="game-intro">
-        La galassia ha bisogno di te! Entra nella missione, raccogli le stelle e contribuisci a salvare il nostro
-        universo.
+        È il gioco della serata: scegli un nickname, guida la navicella e raccogli più stelle che puoi in{" "}
+        {settings.duration} secondi. Ogni stella vale punti, gli asteroidi te ne tolgono, e il tuo miglior punteggio
+        entra nella classifica della festa. Non si perde mai: il drink della serata è per tutti i partecipanti.
       </p>
 
       <div className={`game-shell game-${phase}`}>
@@ -739,9 +740,9 @@ export default function GalaxyGame() {
               <span className="deco-spark deco-spark-three">✦</span>
             </div>
             <div className="game-menu-copy">
-              <p className="game-badge">ARCADE · {settings.duration} SECONDI · 3 VITE</p>
-              <h3>MISSIONE: SALVA LA GALASSIA</h3>
-              <p className="game-menu-lead">Scegli il tuo nome e lascia il tuo segno nella galassia.</p>
+              <p className="game-badge">MINIGIOCO · {settings.duration} SECONDI · 3 VITE</p>
+              <h3>Scegli il tuo nome e parti</h3>
+              <p className="game-menu-lead">La navicella è pronta: raccogli più stelle che puoi e lascia il tuo segno nella galassia.</p>
 
               <label htmlFor="galaxy-nickname">Il tuo nickname</label>
               <input
@@ -844,8 +845,8 @@ export default function GalaxyGame() {
 
         {phase === "result" && (
           <div className="game-screen game-result">
-            <p className="game-badge">MISSIONE {saving ? "IN CORSO" : "COMPLETATA"}</p>
-            <h3>MISSIONE COMPLETATA!</h3>
+            <p className="game-badge">{saving ? "SALVATAGGIO IN CORSO" : "PUNTEGGIO SALVATO"}</p>
+            <h3>Missione completata</h3>
             <p className="game-result-lead">Hai contribuito a salvare la galassia!</p>
 
             <div className="result-grid">
