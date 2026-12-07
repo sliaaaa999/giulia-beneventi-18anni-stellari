@@ -191,17 +191,6 @@ function Index() {
               <h2>E tu ci sarai?</h2>
               <span>✦</span>
             </div>
-            <div className="section-jump">
-              <Link className="jump-button" to="/gioco">
-                <Gamepad2 size={15} aria-hidden="true" /> Vai al gioco
-              </Link>
-              <Link className="jump-button" to="/ricordi">
-                <PenLine size={15} aria-hidden="true" /> Pensieri e ricordi
-              </Link>
-              <Link className="jump-button" to="/foto">
-                <Camera size={15} aria-hidden="true" /> Foto della serata
-              </Link>
-            </div>
             <div className="rsvp-cta-card">
               <p className="rsvp-cta-lead">
                 La conferma della presenza si fa sulla pagina ufficiale di EUFORIA Show Club: lì
