@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowUpRight, ChevronLeft, ChevronRight, Images, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeftRight, ArrowUpRight, ChevronLeft, ChevronRight, Gamepad2, Images, PenLine, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
 import { CosmicEffects } from "@/components/cosmic-effects";
@@ -357,66 +357,58 @@ function Index() {
       <CosmicStarfield />
       <PhotoStars />
       <div ref={musicHostRef} className="music-audio" aria-hidden="true" />
-      <div className="music-dock" role="group" aria-label="Canzoni della festa">
-        <span className="music-dock-meta">
-          <span className="music-dock-label">♫ Musica</span>
-          <span className="music-now" aria-live="polite">
-            {trackTitle || `${category === "oggi" ? "Canzone di oggi" : "Canzone vecchia"} ${trackIndex + 1} di ${tracksOf(category).length}`}
-          </span>
-        </span>
-        <div className="music-player">
-          <button
-            type="button"
-            className="music-skip"
-            onClick={() => changeTrack(-1)}
-            disabled={!musicReady}
-            aria-label="Canzone precedente"
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            type="button"
-            className={`music-toggle${musicState === "muted" ? " is-muted" : ""}`}
-            onClick={toggleMusic}
-            disabled={!musicReady}
-            aria-pressed={musicState === "muted"}
-            aria-label={
-              musicState === "muted"
-                ? "Riattiva l’audio della canzone"
-                : musicState === "playing"
-                  ? "Muta la canzone"
-                  : "Ascolta la canzone"
-            }
-          >
-            {musicState === "muted" ? <VolumeX size={15} /> : <Volume2 size={15} />}
-            <span>{musicState === "muted" ? "Muto" : "Musica"}</span>
-          </button>
-          <button
-            type="button"
-            className="music-skip"
-            onClick={() => changeTrack(1)}
-            disabled={!musicReady}
-            aria-label="Canzone successiva"
-          >
-            <ChevronRight size={16} />
-          </button>
-          <button
-            type="button"
-            className="music-cat"
-            onClick={switchCategory}
-            disabled={!musicReady}
-            aria-label={`Cambia categoria: ora ${category === "oggi" ? "Canzoni di oggi" : "Canzoni vecchie"}`}
-            title="Passa da canzoni vecchie a canzoni di oggi"
-          >
-            <ArrowLeftRight size={12} />
-            <span>{category === "oggi" ? "OGGI" : "VECCHIE"}</span>
-          </button>
-        </div>
-      </div>
       <main className="invite-container">
         <nav className="invite-nav" aria-label="Navigazione invito">
           <a className="mini-brand" href="#top"><Sparkles size={17} /> 03/01/2009</a>
           <div className="nav-links">
+            <div className="music-player" role="group" aria-label="Canzoni della festa">
+              <button
+                type="button"
+                className="music-skip"
+                onClick={() => changeTrack(-1)}
+                disabled={!musicReady}
+                aria-label="Canzone precedente"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                className={`music-toggle${musicState === "muted" ? " is-muted" : ""}`}
+                onClick={toggleMusic}
+                disabled={!musicReady}
+                aria-pressed={musicState === "muted"}
+                aria-label={
+                  musicState === "muted"
+                    ? "Riattiva l’audio della canzone"
+                    : musicState === "playing"
+                      ? "Muta la canzone"
+                      : "Ascolta la canzone"
+                }
+              >
+                {musicState === "muted" ? <VolumeX size={15} /> : <Volume2 size={15} />}
+                <span>{musicState === "muted" ? "Muto" : "Musica"}</span>
+              </button>
+              <button
+                type="button"
+                className="music-skip"
+                onClick={() => changeTrack(1)}
+                disabled={!musicReady}
+                aria-label="Canzone successiva"
+              >
+                <ChevronRight size={16} />
+              </button>
+              <button
+                type="button"
+                className="music-cat"
+                onClick={switchCategory}
+                disabled={!musicReady}
+                aria-label={`Cambia categoria: ora ${category === "oggi" ? "Canzoni di oggi" : "Canzoni vecchie"}`}
+                title="Passa da canzoni vecchie a canzoni di oggi"
+              >
+                <ArrowLeftRight size={12} />
+                <span>{category === "oggi" ? "OGGI" : "VECCHIE"}</span>
+              </button>
+            </div>
             <a href="#gioco">Gioco</a>
             <a href="#costellazioni">Galassia</a>
             <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer" className="nav-cta"><span className="nav-rsvp-label">Ci sarai?</span> <ArrowUpRight size={15} /></a>
@@ -460,6 +452,10 @@ function Index() {
         <section className="rsvp-section rsvp-cta-section" id="rsvp">
           <p className="section-eyebrow">LA CONFERMA <span>✦</span> SUL SITO UFFICIALE</p>
           <div className="section-heading"><span>✦</span><h2>E tu ci sarai?</h2><span>✦</span></div>
+          <div className="section-jump">
+            <a className="jump-button" href="#gioco"><Gamepad2 size={15} aria-hidden="true" /> Vai al gioco</a>
+            <a className="jump-button" href="#pensieri"><PenLine size={15} aria-hidden="true" /> Pensieri e ricordi</a>
+          </div>
           <div className="rsvp-cta-card">
             <p className="rsvp-cta-lead">La conferma della presenza si fa sulla pagina ufficiale di EUFORIA Show Club: lì scrivi il tuo nome, dici se ci sarai e il locale organizza posti e cena.</p>
             <p className="rsvp-cta-note">Bastano trenta secondi: nella pagina del locale scegli la serata e lasci i tuoi dati.</p>
@@ -470,7 +466,7 @@ function Index() {
           </div>
         </section>
 
-        <section className="pensieri-section" aria-labelledby="pensieri-title">
+        <section className="pensieri-section" id="pensieri" aria-labelledby="pensieri-title">
           <p className="section-eyebrow">UN PENSIERO PER ME <span>✦</span></p>
           <h2 className="pensieri-title" id="pensieri-title">Hai da scrivermi qualche pensiero o ricordo?</h2>
           <div className="pensieri-card">
@@ -479,8 +475,6 @@ function Index() {
         </section>
 
         <GalaxyGame />
-
-        <Constellations />
 
         <section className="dedications-section" aria-labelledby="dedications-title">
           <p className="section-eyebrow">PAROLE DALLA GALASSIA <span>✦</span></p>
@@ -511,6 +505,8 @@ function Index() {
             </Button>
           </div>
         </section>
+
+        <Constellations />
 
         <footer><span className="footer-sparkle">✦</span><p>SEI UN PIANETA SPECIALE</p><small>03/01/2009 · 02.01.2027</small><span className="footer-signoff">con amore, dal mio universo al tuo ♡</span>
           <nav className="venue-links" aria-label="Siti del locale">

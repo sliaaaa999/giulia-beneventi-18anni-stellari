@@ -205,6 +205,9 @@ export function Constellations() {
     paint(ctx, rect.width, rect.height, stars, { time: 2000, motion: !reduced });
   }, [stars]);
 
+  // Si vedono solo le costellazioni che qualcuno ha davvero creato.
+  if (!loading && stars.length === 0) return null;
+
   return (
     <section className="constellation-section" id="costellazioni" aria-labelledby="constellation-title">
       <p className="section-eyebrow">
