@@ -111,7 +111,6 @@ function Index() {
             </a>
             <div className="nav-links">
               <MusicControls />
-              <Link to="/gioco">Gioco</Link>
               <a href="#costellazioni">Galassia</a>
               <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer" className="nav-cta">
                 <span className="nav-rsvp-label">Ci sarai?</span> <ArrowUpRight size={15} />
@@ -182,6 +181,8 @@ function Index() {
             <Countdown />
           </section>
 
+          <TotalBlack />
+
           <section className="rsvp-section rsvp-cta-section" id="rsvp">
             <p className="section-eyebrow">
               LA CONFERMA <span>✦</span> SUL SITO UFFICIALE
@@ -233,8 +234,6 @@ function Index() {
               </Link>
             </div>
           </section>
-
-          <TotalBlack />
 
           <Constellations />
 

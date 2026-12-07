@@ -318,7 +318,7 @@ body {
 }
 .birthday-hero {
   position: relative;
-  min-height: 505px;
+  min-height: 420px;
   display: grid;
   place-items: center;
   text-align: center;
@@ -619,7 +619,7 @@ body {
   color: var(--lilac);
 }
 .rsvp-section {
-  padding: 52px 0 38px;
+  padding: 28px 0 26px;
 }
 .section-jump {
   display: flex;
@@ -1123,7 +1123,7 @@ body {
     font-size: 20px;
   }
   .birthday-hero {
-    min-height: 480px;
+    min-height: 390px;
   }
   .hero-copy {
     padding: 92px 0 25px;
@@ -1200,7 +1200,7 @@ body {
 
 .galaxy-invitation {
   text-align: center;
-  padding: 30px 0 46px;
+  padding: 22px 0 30px;
 }
 .galaxy-invitation h2 {
   max-width: 860px;
@@ -1827,16 +1827,17 @@ body {
 /* --- Dress code TOTAL BLACK ---------------------------------------------- */
 
 .total-black {
-  padding: 54px 0 56px;
+  padding: 28px 0 30px;
 }
 .tb-card {
   position: relative;
   display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: 34px;
-  align-items: center;
-  margin-top: 26px;
-  padding: 36px 34px;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  justify-items: center;
+  text-align: center;
+  margin-top: 18px;
+  padding: 30px 26px;
   border: 1px solid var(--border);
   border-radius: 20px;
   background:
@@ -1929,6 +1930,9 @@ body {
   color: var(--silver);
   text-shadow: 0 2px 24px rgba(168, 85, 247, 0.45);
 }
+.tb-copy {
+  max-width: 640px;
+}
 .tb-copy p {
   margin-top: 14px;
   font-size: 16px;
@@ -1968,7 +1972,7 @@ body {
 
 .game-section {
   border-top: 1px solid var(--border);
-  padding: 54px 0 40px;
+  padding: 34px 0 28px;
 }
 .game-intro {
   max-width: 620px;
@@ -2615,7 +2619,7 @@ body {
 /* --- Costellazioni ------------------------------------------------------- */
 
 .constellation-section {
-  padding: 54px 0 34px;
+  padding: 30px 0 24px;
 }
 .galaxy-combined {
   display: grid;
