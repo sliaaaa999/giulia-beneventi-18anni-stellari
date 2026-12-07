@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeftRight, ArrowUpRight, ChevronLeft, ChevronRight, Images, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -461,12 +461,11 @@ function Index() {
           <div className="section-heading"><span>✦</span><h2>E tu ci sarai?</h2><span>✦</span></div>
           <div className="rsvp-cta-card">
             <p className="rsvp-cta-lead">La conferma della presenza si fa sulla pagina ufficiale di EUFORIA Show Club: lì scrivi il tuo nome, dici se ci sarai e il locale organizza posti e cena.</p>
-            <p className="rsvp-cta-note">Bastano trenta secondi. Se poi vuoi segnalarmi celiachia o intolleranze, o lasciarmi un pensierino, c&apos;è il modulo qui sotto.</p>
+            <p className="rsvp-cta-note">Bastano trenta secondi: nella pagina del locale scegli la serata e lasci i tuoi dati.</p>
             <Button asChild className="cosmic-button rsvp-cta-button">
               <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer">Conferma sul sito ufficiale <ArrowUpRight size={16} /></a>
             </Button>
-            <Link to="/conferma" className="rsvp-cta-alt">Intolleranze e pensierino <span aria-hidden="true">✦</span></Link>
-            <p className="rsvp-cta-privacy">La conferma è raccolta dal locale; quello che scrivi a me resta privato e non è mai visibile sul sito.</p>
+            <p className="rsvp-cta-privacy">La conferma è raccolta direttamente dal locale.</p>
           </div>
         </section>
 
@@ -477,9 +476,9 @@ function Index() {
         <section className="dedications-section" aria-labelledby="dedications-title">
           <p className="section-eyebrow">PAROLE DALLA GALASSIA <span>✦</span></p>
           <div className="section-heading"><span>✦</span><h2 id="dedications-title">Dediche per Giulia</h2><span>✦</span></div>
-          <p className="dedications-intro">I pensieri lasciati nella pagina di conferma, raccolti qui in fondo.</p>
+          <p className="dedications-intro">I pensieri che mi avete lasciato, raccolti qui in fondo.</p>
           {dediche.length === 0 ? (
-            <p className="dedications-empty">Ancora nessuna dedica: scrivine una nella pagina di conferma ✧</p>
+            <p className="dedications-empty">Ancora nessuna dedica ✧</p>
           ) : (
             <ul className="dedications-list">
               {dediche.map((item, index) => (
