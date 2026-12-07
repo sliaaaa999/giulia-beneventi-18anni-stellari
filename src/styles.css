@@ -336,7 +336,7 @@ body {
 }
 .hero-invite-line {
   font-family: var(--font-display);
-  font-size: clamp(34px, 6.4vw, 68px);
+  font-size: clamp(42px, 8.4vw, 96px);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: 0.02em;
@@ -347,7 +347,7 @@ body {
 .hero-invite-middle {
   font-family: var(--font-display);
   font-style: italic;
-  font-size: clamp(30px, 5.6vw, 60px);
+  font-size: clamp(36px, 7.2vw, 82px);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -1127,6 +1127,12 @@ body {
   }
   .hero-copy {
     padding: 92px 0 25px;
+  }
+  .hero-invite-line {
+    font-size: clamp(33px, 9.4vw, 54px);
+  }
+  .hero-invite-middle {
+    font-size: clamp(28px, 8.2vw, 47px);
   }
   .hero-invite-years {
     font-size: clamp(58px, 17vw, 92px);
