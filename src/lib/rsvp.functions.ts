@@ -27,7 +27,32 @@ export const sendRsvp = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const row = [data.nome, data.cognome, data.telefono, data.email, data.celiaco ? "SÌ" : "NO", data.intolleranze,
       data.presenza === "si" ? "CI SARÒ" : "NON CI SARÒ", data.pensierino, new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" })];
+    const normalizeName = (value: string | undefined) =>
+      (value ?? "").normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+    const normalizePhone = (value: string | undefined) => (value ?? "").replace(/\D+/g, "");
+    const alreadySaved = async (): Promise<boolean> => {
+      try {
+        const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/A2:C500`, { headers: headers() });
+        if (!res.ok) {
+          console.error(`Sheets duplicate check failed [${res.status}]: ${await res.text()}`);
+          return false;
+        }
+        const json = (await res.json()) as { values?: string[][] };
+        const name = normalizeName(data.nome);
+        const surname = normalizeName(data.cognome);
+        const phone = normalizePhone(data.telefono);
+        return (json.values ?? []).some((r) =>
+          normalizeName(r[0]) === name && normalizeName(r[1]) === surname && normalizePhone(r[2]) === phone,
+        );
+      } catch (error) {
+        console.error("Sheets duplicate check error", error);
+        return false;
+      }
+    };
     for (let attempt = 0; attempt < 3; attempt += 1) {
+      // Ricontrolla prima di ogni tentativo: se l'append precedente è andato a buon fine
+      // ma la risposta è andata persa, la riga esiste già e non va duplicata.
+      if (await alreadySaved()) return { ok: true as const };
       try {
         const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/A:I:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
           method: "POST", headers: headers(), body: JSON.stringify({ values: [row] }),
