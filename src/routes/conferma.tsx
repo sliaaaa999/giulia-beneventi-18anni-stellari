@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, BadgeCheck, Heart, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BadgeCheck, Heart, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
 import { CosmicEffects } from "@/components/cosmic-effects";
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/conferma")({
       {
         name: "description",
         content:
-          "Pagina ufficiale per confermare la presenza alla festa dei 18 anni e segnalare celiachia o intolleranze.",
+          "Segnala celiachia e intolleranze e lascia un pensierino per la festa dei 18 anni. La conferma ufficiale è sul sito di EUFORIA Show Club.",
       },
       { name: "theme-color", content: "#090910" },
     ],
@@ -71,18 +71,21 @@ function Conferma() {
         </nav>
 
         <section className="rsvp-section rsvp-standalone" aria-labelledby="conferma-title">
-          <p className="section-eyebrow">CONFERMA UFFICIALE <span>✦</span></p>
+          <p className="section-eyebrow">INTANTO, RACCONTAMI <span>✦</span></p>
           <div className="section-heading"><span>✦</span><h2 id="conferma-title">E tu ci sarai?</h2><span>✦</span></div>
           <p className="description">
-            Questa è la pagina ufficiale della conferma: qui attesti la presenza e ci dici se sei celiaco/a o hai
-            intolleranze. Sono dati che servono davvero al locale per organizzare posti e cena, quindi compila con
-            attenzione: ci vuole meno di un minuto.
+            La conferma ufficiale della presenza si fa sulla pagina di EUFORIA Show Club. Qui puoi intanto dirmi se ci
+            sarai, segnalarmi celiachia o intolleranze e lasciarmi un pensierino: mi serve per la cena e per il cuore.
           </p>
           <p className="rsvp-event-line">Sabato 2 gennaio 2027 · dalle 20:00 · EUFORIA Show Club, Roma</p>
 
+          <a className="rsvp-official-link" href="https://euforiashowclub.com/giulia-benvenuti/" target="_blank" rel="noreferrer">
+            Conferma la presenza sul sito ufficiale <ArrowUpRight size={15} />
+          </a>
+
           <div className="rsvp-serious">
             <BadgeCheck size={18} aria-hidden="true" />
-            <span>Conferma ufficiale: la tua risposta viene registrata e i dati restano privati, mai visibili sul sito.</span>
+            <span>Quello che scrivi qui viene registrato in privato: telefono, email e intolleranze non sono mai visibili sul sito.</span>
           </div>
 
           {sent ? (

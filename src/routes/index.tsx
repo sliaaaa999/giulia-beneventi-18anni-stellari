@@ -12,6 +12,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { listRsvp } from "@/lib/rsvp.functions";
 import cieloStellato from "@/assets/cielo-stellato.jpg";
 
+const OFFICIAL_RSVP_URL = "https://euforiashowclub.com/giulia-benvenuti/";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -363,7 +365,7 @@ function Index() {
             <span className="music-now" aria-live="polite">{trackTitle || `${category === "oggi" ? "Canzone di oggi" : "Canzone vecchia"} ${trackIndex + 1} di ${tracksOf(category).length}`}</span>
             <a href="#gioco">Gioco</a>
             <a href="#costellazioni">Galassia</a>
-            <Link to="/conferma" className="nav-cta"><span className="nav-rsvp-label">Ci sarai?</span> <ArrowUpRight size={15} /></Link>
+            <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer" className="nav-cta"><span className="nav-rsvp-label">Ci sarai?</span> <ArrowUpRight size={15} /></a>
           </div>
         </nav>
         <header className="birthday-hero" id="top">
@@ -408,15 +410,16 @@ function Index() {
         <TotalBlack />
 
         <section className="rsvp-section rsvp-cta-section" id="rsvp">
-          <p className="section-eyebrow">LA CONFERMA UFFICIALE <span>✦</span></p>
+          <p className="section-eyebrow">LA CONFERMA <span>✦</span> SUL SITO UFFICIALE</p>
           <div className="section-heading"><span>✦</span><h2>E tu ci sarai?</h2><span>✦</span></div>
           <div className="rsvp-cta-card">
-            <p className="rsvp-cta-lead">Cliccando entri nella pagina di conferma: lì scrivi il tuo nome, attesti la presenza e ci dici se sei celiaco/a o hai intolleranze.</p>
-            <p className="rsvp-cta-note">È una cosa seria: la tua risposta serve davvero al locale per organizzare posti e cena. Bastano trenta secondi.</p>
+            <p className="rsvp-cta-lead">La conferma della presenza si fa sulla pagina ufficiale di EUFORIA Show Club: lì scrivi il tuo nome, dici se ci sarai e il locale organizza posti e cena.</p>
+            <p className="rsvp-cta-note">Bastano trenta secondi. Se poi vuoi segnalarmi celiachia o intolleranze, o lasciarmi un pensierino, c&apos;è il modulo qui sotto.</p>
             <Button asChild className="cosmic-button rsvp-cta-button">
-              <Link to="/conferma">Conferma la presenza <ArrowUpRight size={16} /></Link>
+              <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer">Conferma sul sito ufficiale <ArrowUpRight size={16} /></a>
             </Button>
-            <p className="rsvp-cta-privacy">I dati restano privati: telefono, email e intolleranze non sono mai visibili sul sito.</p>
+            <Link to="/conferma" className="rsvp-cta-alt">Intolleranze e pensierino <span aria-hidden="true">✦</span></Link>
+            <p className="rsvp-cta-privacy">La conferma è raccolta dal locale; quello che scrivi a me resta privato e non è mai visibile sul sito.</p>
           </div>
         </section>
 
