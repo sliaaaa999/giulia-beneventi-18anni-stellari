@@ -172,15 +172,12 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     const initialCategory = readCategory();
     categoryRef.current = initialCategory;
     setCategory(initialCategory);
-    let start = 0;
+    // All'ingresso parte sempre il primo brano della categoria (Giulia di Gabry Ponte per "oggi").
+    const start = 0;
     try {
-      if (localStorage.getItem(`${MUSIC_KEY}:${initialCategory}`) !== null) {
-        start = pickTrack(initialCategory);
-      } else {
-        localStorage.setItem(`${MUSIC_KEY}:${initialCategory}`, "0");
-      }
+      localStorage.setItem(`${MUSIC_KEY}:${initialCategory}`, "0");
     } catch {
-      start = pickTrack(initialCategory);
+      /* storage non disponibile */
     }
     trackRef.current = start;
     setTrackIndex(start);
