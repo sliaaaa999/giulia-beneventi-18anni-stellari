@@ -84,9 +84,8 @@ function Countdown({ compact = false }: { compact?: boolean }) {
       </div>
       {!compact && (
         <p className="countdown-caption">
-          Il 3 gennaio è il giorno in cui sono nata: questo tempo che scorre è solo l'attesa.
-          Quando arriverà a zero non finirà nulla, comincerà la festa — tutti insieme, in
-          quell'istante.
+          Il 3 gennaio è il giorno in cui sono nata: questo tempo che scorre è solo l'attesa. Quando
+          arriverà a zero non finirà nulla, comincerà la festa — tutti insieme, in quell'istante.
         </p>
       )}
       {!compact && done && (
