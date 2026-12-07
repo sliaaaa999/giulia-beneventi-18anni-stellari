@@ -438,23 +438,6 @@ function Index() {
               </div>
             </div>
           </div>
-          <nav className="star-boards" aria-label="Scorciatoie della festa">
-            <Link className="star-board" to="/gioco">
-              <Gamepad2 size={20} aria-hidden="true" />
-              <span>Gioco</span>
-              <small>La sfida delle stelle</small>
-            </Link>
-            <Link className="star-board" to="/ricordi">
-              <PenLine size={20} aria-hidden="true" />
-              <span>Dediche</span>
-              <small>Pensieri e ricordi</small>
-            </Link>
-            <Link className="star-board" to="/foto">
-              <Camera size={20} aria-hidden="true" />
-              <span>Foto</span>
-              <small>Della serata, dal fotografo</small>
-            </Link>
-          </nav>
           <Countdown />
         </section>
 
@@ -475,6 +458,23 @@ function Index() {
             </Button>
             <p className="rsvp-cta-privacy">La conferma è raccolta direttamente dal locale.</p>
           </div>
+          <nav className="star-boards" aria-label="Scorciatoie della festa">
+            <Link className="star-board" to="/gioco">
+              <Gamepad2 size={20} aria-hidden="true" />
+              <span>Gioco</span>
+              <small>La sfida delle stelle</small>
+            </Link>
+            <Link className="star-board" to="/ricordi">
+              <PenLine size={20} aria-hidden="true" />
+              <span>Dediche</span>
+              <small>Pensieri e ricordi</small>
+            </Link>
+            <Link className="star-board" to="/foto">
+              <Camera size={20} aria-hidden="true" />
+              <span>Foto</span>
+              <small>Della serata, dal fotografo</small>
+            </Link>
+          </nav>
         </section>
 
         <Constellations />
