@@ -191,9 +191,13 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         width: "200",
         videoId: trackAt(initialCategory, start),
         host: "https://www.youtube-nocookie.com",
-        playerVars: { autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
         events: {
           onStateChange: (event) => {
+            if (event.data === 1) {
+              startedRef.current = true;
+              setMusicState("playing");
+            }
             if (event.data !== 0) return;
             const next = pickTrack(categoryRef.current, trackRef.current, true);
             trackRef.current = next;
@@ -206,6 +210,17 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       const player = playerRef.current;
       if (player && chosen !== trackAt(initialCategory, start)) player.loadVideoById(chosen);
       setMusicReady(true);
+      // Tentativo di avvio automatico: i browser possono bloccarlo, in quel
+      // caso resta attivo l'avvio al primo gesto dell'utente.
+      const autoPlayer = playerRef.current;
+      if (autoPlayer) {
+        try {
+          autoPlayer.unMute();
+          autoPlayer.playVideo();
+        } catch {
+          /* bloccato dal browser: avvio al primo gesto */
+        }
+      }
       if (pendingStartRef.current) {
         pendingStartRef.current = false;
         const p = playerRef.current;
