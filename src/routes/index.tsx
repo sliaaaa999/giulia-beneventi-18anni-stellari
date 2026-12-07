@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowUpRight, ChevronLeft, ChevronRight, Images, Sparkles, Star, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeftRight, ArrowUpRight, ChevronLeft, ChevronRight, Images, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
 import { CosmicEffects } from "@/components/cosmic-effects";
@@ -399,18 +399,6 @@ function Index() {
             </div>
           </div>
           <Countdown />
-        </section>
-
-        <section className="event-section" id="details">
-          <div className="dress-code">
-            <span className="dress-label">COME VESTIRSI</span>
-            <strong>TOTAL BLACK</strong>
-            <span className="dress-note">Elegante o casual, come preferisci: l'unica regola è che tutto sia nero. Il resto lo mettono le stelle ✨</span>
-            <span className="dress-label">+ un sorriso per tutta la serata ☺</span>
-            <span className="dress-star" aria-hidden="true">✦</span>
-          </div>
-          <Button asChild className="cosmic-button hero-cta dress-cta"><Link to="/conferma">Ci sarò <Star size={16} /></Link></Button>
-          <p className="quote">“Ogni pianeta ha la sua orbita,<br />e la tua rende speciale il mio universo.”</p>
         </section>
 
         <TotalBlack />
