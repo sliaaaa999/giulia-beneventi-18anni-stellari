@@ -220,7 +220,6 @@ function Index() {
               <Link className="star-board star-board--violet" to="/gioco">
                 <span className="star-board-shape">
                   <Gamepad2 size={26} aria-hidden="true" />
-                  <span className="star-board-name">Gioca</span>
                 </span>
                 <span className="star-board-info">
                   <strong>Il gioco della galassia</strong>
@@ -232,7 +231,6 @@ function Index() {
               <Link className="star-board star-board--aqua" to="/ricordi">
                 <span className="star-board-shape">
                   <PenLine size={26} aria-hidden="true" />
-                  <span className="star-board-name">Ricordi</span>
                 </span>
                 <span className="star-board-info">
                   <strong>Pensieri e ricordi</strong>
@@ -242,7 +240,6 @@ function Index() {
               <Link className="star-board star-board--gold" to="/foto">
                 <span className="star-board-shape">
                   <Camera size={26} aria-hidden="true" />
-                  <span className="star-board-name">Foto</span>
                 </span>
                 <span className="star-board-info">
                   <strong>Le foto della serata</strong>
@@ -277,7 +274,14 @@ function Index() {
                 TikTok
               </a>
             </nav>
-            <span className="creator-signature">BY IG yng_9sliax.kiy</span>
+            <a
+              className="creator-signature"
+              href="https://www.instagram.com/yng_9sliax.kiy/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              BY IG yng_9sliax.kiy
+            </a>
           </footer>
         </main>
       </div>

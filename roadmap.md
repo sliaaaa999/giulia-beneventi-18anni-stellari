@@ -17,6 +17,8 @@
 - [x] Mettere Total Black sopra «E tu ci sarai» e il testo sotto la stella centrata.
 - [x] Ridurre le distanze tra le sezioni.
 - [x] Togliere il link «Gioco» dalla barra in alto.
+- [x] Collegare la firma in fondo al profilo Instagram.
+- [x] Togliere le scritte dentro le tre stelle, lasciando solo il simbolo e le informazioni sotto.
 
 # In attesa di conferma
 
