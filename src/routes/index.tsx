@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeftRight, ArrowUpRight, ChevronLeft, ChevronRight, Gamepad2, Images, PenLine, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeftRight, ArrowUpRight, Camera, ChevronLeft, ChevronRight, Gamepad2, Images, MapPin, PenLine, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CosmicStarfield } from "@/components/cosmic-starfield";
 import { CosmicEffects } from "@/components/cosmic-effects";
@@ -15,6 +15,8 @@ import { PensieriForm } from "@/components/pensieri-form";
 import cieloStellato from "@/assets/cielo-stellato.jpg";
 
 const OFFICIAL_RSVP_URL = "https://euforiashowclub.com/giulia-benvenuti/";
+const ALBUM_URL = "https://jottacloud.com/share/b4fd2kiursd2";
+const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=EUFORIA+Show+Club+Via+degli+Agrostemmi+210+Roma";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -442,8 +444,34 @@ function Index() {
               <strong>EUFORIA Show Club</strong>
               <small>Via Degli Agrostemmi 210 · Roma (Santa Palomba)</small>
               <a className="fact-link" href="https://euforiashowclub.com/giulia-benvenuti/" target="_blank" rel="noreferrer">Pagina ufficiale della serata <ArrowUpRight size={13} /></a>
+              <div className="fact-map">
+                <iframe
+                  title="Mappa: EUFORIA Show Club, Via degli Agrostemmi 210, Roma"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=12.5755%2C41.7047%2C12.5955%2C41.7147&layer=mapnik&marker=41.7097%2C12.5855"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <a className="fact-map-link" href={MAPS_URL} target="_blank" rel="noreferrer"><MapPin size={13} /> Apri la mappa e le indicazioni</a>
+              </div>
             </div>
           </div>
+          <nav className="star-boards" aria-label="Scorciatoie della festa">
+            <a className="star-board" href="#gioco">
+              <Gamepad2 size={20} aria-hidden="true" />
+              <span>Gioco</span>
+              <small>La sfida delle stelle</small>
+            </a>
+            <a className="star-board" href="#pensieri">
+              <PenLine size={20} aria-hidden="true" />
+              <span>Dediche</span>
+              <small>Pensieri e ricordi</small>
+            </a>
+            <a className="star-board" href={ALBUM_URL} target="_blank" rel="noreferrer">
+              <Camera size={20} aria-hidden="true" />
+              <span>Foto</span>
+              <small>Della serata, dal fotografo</small>
+            </a>
+          </nav>
           <Countdown />
         </section>
 
@@ -501,7 +529,7 @@ function Index() {
             <h2 id="album-title">Album foto</h2>
             <p>Saranno qui tutte le foto che vi servono della serata.</p>
             <Button asChild className="cosmic-button album-cta">
-              <a href="https://jottacloud.com/share/b4fd2kiursd2" target="_blank" rel="noreferrer">Apri l&apos;album <ArrowUpRight size={16} /></a>
+              <a href={ALBUM_URL} target="_blank" rel="noreferrer">Apri l&apos;album <ArrowUpRight size={16} /></a>
             </Button>
           </div>
         </section>
