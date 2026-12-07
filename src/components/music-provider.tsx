@@ -364,7 +364,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       } catch {
         /* ignora */
       }
-      setMusicState("playing");
+      // Lo stato "playing" viene impostato dall'evento onStateChange (data===1),
+      // così il clic sul pulsante "Musica" non viene annullato dal listener globale.
     };
     const events: (keyof WindowEventMap)[] = ["pointerdown", "keydown", "touchstart"];
     events.forEach((eventName) =>
