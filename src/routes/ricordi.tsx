@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { PageShell } from "@/components/page-shell";
@@ -9,7 +9,10 @@ export const Route = createFileRoute("/ricordi")({
   head: () => ({
     meta: [
       { title: "Pensieri e ricordi | I miei 18 anni" },
-      { name: "description", content: "Lascia un pensiero o un ricordo per Giulia e leggi quelli degli altri invitati." },
+      {
+        name: "description",
+        content: "Lascia un pensiero o un ricordo per Giulia e leggi quelli degli altri invitati.",
+      },
       { name: "theme-color", content: "#090910" },
     ],
   }),
@@ -20,15 +23,15 @@ function RicordiPage() {
   const [dediche, setDediche] = useState<{ nome: string; pensierino: string }[]>([]);
   const list = useServerFn(listPensieri);
 
-  const load = () => {
+  const load = useCallback(() => {
     list()
       .then((result) => setDediche(result.items.filter((item) => item.pensierino.trim())))
       .catch(() => {});
-  };
+  }, [list]);
 
   useEffect(() => {
     load();
-  }, [list]);
+  }, [load]);
 
   return (
     <PageShell eyebrow="PAROLE DALLA GALASSIA" title="Pensieri e ricordi">
@@ -37,7 +40,11 @@ function RicordiPage() {
       </div>
 
       <section className="dedications-section" aria-labelledby="ricordi-title">
-        <div className="section-heading"><span>✦</span><h2 id="ricordi-title">Le dediche</h2><span>✦</span></div>
+        <div className="section-heading">
+          <span>✦</span>
+          <h2 id="ricordi-title">Le dediche</h2>
+          <span>✦</span>
+        </div>
         <p className="dedications-intro">I pensieri che mi avete lasciato, raccolti qui.</p>
         {dediche.length === 0 ? (
           <p className="dedications-empty">Ancora nessuna dedica: scrivi la prima ✧</p>

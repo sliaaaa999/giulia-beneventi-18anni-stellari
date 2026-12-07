@@ -63,10 +63,10 @@ export function EntryGate({ tracks, onEnter }: Props) {
       <div className="entry-gate-inner">
         <p className="entry-gate-eyebrow">✦ 03.01.2027 · IL MIO UNIVERSO ✦</p>
         <p className="entry-gate-text" id="entry-text">
-          Fin da piccola il mio sogno è diventare una Star: essere unica, diversa dagli altri. Questo sito l’ho
-          realizzato interamente da me, pezzo per pezzo: ogni cosa che tocchi prende vita, dalle stelle che si
-          accendono a ogni gesto alla musica che trovi in basso. Guarda, tocca, ascolta: questo universo è ora aperto a
-          te che fai un po’ parte di me!!!
+          Fin da piccola il mio sogno è diventare una Star: essere unica, diversa dagli altri.
+          Questo sito l’ho realizzato interamente da me, pezzo per pezzo: ogni cosa che tocchi
+          prende vita, dalle stelle che si accendono a ogni gesto alla musica che trovi in basso.
+          Guarda, tocca, ascolta: questo universo è ora aperto a te che fai un po’ parte di me!!!
         </p>
 
         <div className="entry-songs">
@@ -85,7 +85,11 @@ export function EntryGate({ tracks, onEnter }: Props) {
               </button>
             ))}
           </div>
-          <div className="entry-list" role="listbox" aria-label={`${LABELS[category]}: scegli il brano`}>
+          <div
+            className="entry-list"
+            role="listbox"
+            aria-label={`${LABELS[category]}: scegli il brano`}
+          >
             {list.map((id, position) => (
               <button
                 key={id}
@@ -106,7 +110,8 @@ export function EntryGate({ tracks, onEnter }: Props) {
           Entra!! <Sparkles size={18} />
         </button>
         <p className="entry-hint">
-          <Volume2 size={12} aria-hidden="true" /> Alza un po’ il volume: la musica parte appena entri.
+          <Volume2 size={12} aria-hidden="true" /> Alza un po’ il volume: la musica parte appena
+          entri.
         </p>
       </div>
     </div>

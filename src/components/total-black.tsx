@@ -4,7 +4,9 @@ export function TotalBlack() {
       <p className="section-eyebrow">
         DRESS CODE DELLA SERATA <span>✦</span> NERO ASSOLUTO
       </p>
-      <h2 className="tb-title" id="dress-title">TOTAL BLACK</h2>
+      <h2 className="tb-title" id="dress-title">
+        TOTAL BLACK
+      </h2>
       <div className="tb-card">
         <div className="tb-visual" aria-hidden="true">
           <span className="tb-orbit" />
@@ -20,15 +22,13 @@ export function TotalBlack() {
             Per la serata ho scelto un dress code TOTAL BLACK: tutti vestiti completamente di nero.
           </p>
           <p>
-            Ognuno è libero di scegliere il proprio stile, elegante oppure casual, l'importante è che l'outfit sia
-            interamente nero.
+            Ognuno è libero di scegliere il proprio stile, elegante oppure casual, l'importante è
+            che l'outfit sia interamente nero.
           </p>
+          <p>C'è però un accessorio che non può assolutamente mancare: un bel sorriso! ✨</p>
           <p>
-            C'è però un accessorio che non può assolutamente mancare: un bel sorriso! ✨
-          </p>
-          <p>
-            Porta con te la voglia di divertirti, ridere e festeggiare insieme a me, perché la cosa più bella della
-            serata sarà avervi tutti nella mia galassia. 🖤🌌
+            Porta con te la voglia di divertirti, ridere e festeggiare insieme a me, perché la cosa
+            più bella della serata sarà avervi tutti nella mia galassia. 🖤🌌
           </p>
         </div>
       </div>

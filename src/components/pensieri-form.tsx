@@ -75,7 +75,9 @@ export function PensieriForm({ onSent }: Props) {
       <Button type="submit" disabled={sending} className="cosmic-button submit-button">
         {sending ? "Invio…" : "Mandalo"} <Sparkles size={16} />
       </Button>
-      <p id="pensiero-message" role="status">{message}</p>
+      <p id="pensiero-message" role="status">
+        {message}
+      </p>
     </form>
   );
 }

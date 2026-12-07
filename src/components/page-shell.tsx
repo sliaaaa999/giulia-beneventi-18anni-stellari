@@ -16,7 +16,9 @@ type Props = {
 export function PageShell({ eyebrow, title, children }: Props) {
   return (
     <div className="space-root subpage">
-      <div className="birth-sky" aria-hidden="true"><img src={cieloStellato} alt="" width={1392} height={752} /></div>
+      <div className="birth-sky" aria-hidden="true">
+        <img src={cieloStellato} alt="" width={1392} height={752} />
+      </div>
       <CosmicStarfield />
       <CosmicEffects />
       <div className="page-topbar">

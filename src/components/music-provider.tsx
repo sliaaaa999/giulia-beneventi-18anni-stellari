@@ -1,4 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { ArrowLeftRight, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 
 export type MusicCategory = "oggi" | "vecchie";
@@ -31,7 +40,8 @@ export const MUSIC_TRACKS: Record<MusicCategory, readonly string[]> = {
 const CATEGORY_KEY = "canzone18:categoria";
 const MUSIC_KEY = "canzone18:indice";
 const tracksOf = (category: MusicCategory): readonly string[] => MUSIC_TRACKS[category];
-const trackAt = (category: MusicCategory, index: number): string => tracksOf(category)[index] ?? tracksOf(category)[0]!;
+const trackAt = (category: MusicCategory, index: number): string =>
+  tracksOf(category)[index] ?? tracksOf(category)[0]!;
 
 type YouTubePlayer = {
   playVideo: () => void;
@@ -101,7 +111,10 @@ function pickTrack(category: MusicCategory, current = -1, advance = false): numb
     }
   }
   const pool = tracks.map((_, index) => index).filter((index) => index !== last);
-  const index = advance && current >= 0 ? (current + 1) % tracks.length : (pool[Math.floor(Math.random() * pool.length)] ?? 0);
+  const index =
+    advance && current >= 0
+      ? (current + 1) % tracks.length
+      : (pool[Math.floor(Math.random() * pool.length)] ?? 0);
   try {
     localStorage.setItem(`${MUSIC_KEY}:${category}`, String(index));
   } catch {
@@ -167,8 +180,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       const mount = document.createElement("div");
       host.appendChild(mount);
       playerRef.current = new window.YT.Player(mount, {
-        height: "1",
-        width: "1",
+        height: "200",
+        width: "200",
         videoId: trackAt(initialCategory, start),
         host: "https://www.youtube-nocookie.com",
         playerVars: { autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0 },
@@ -207,7 +220,9 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true;
     const id = trackAt(category, trackIndex);
-    fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://youtu.be/${id}`)}&format=json`)
+    fetch(
+      `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://youtu.be/${id}`)}&format=json`,
+    )
       .then((response) => (response.ok ? response.json() : null))
       .then((data: { title?: string } | null) => {
         if (alive) setTrackTitle(data?.title ?? "");
@@ -272,26 +287,29 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     else player.loadVideoById(trackAt(next, index));
   }, [category, musicState]);
 
-  const enterWith = useCallback(({ category: nextCategory, index: nextIndex }: { category: MusicCategory; index: number }) => {
-    enteredRef.current = true;
-    categoryRef.current = nextCategory;
-    setCategory(nextCategory);
-    trackRef.current = nextIndex;
-    setTrackIndex(nextIndex);
-    try {
-      localStorage.setItem(CATEGORY_KEY, nextCategory);
-      localStorage.setItem(`${MUSIC_KEY}:${nextCategory}`, String(nextIndex));
-    } catch {
-      /* storage non disponibile */
-    }
-    const player = playerRef.current;
-    if (player) {
-      player.loadVideoById(trackAt(nextCategory, nextIndex));
-      player.unMute();
-      player.playVideo();
-      setMusicState("playing");
-    }
-  }, []);
+  const enterWith = useCallback(
+    ({ category: nextCategory, index: nextIndex }: { category: MusicCategory; index: number }) => {
+      enteredRef.current = true;
+      categoryRef.current = nextCategory;
+      setCategory(nextCategory);
+      trackRef.current = nextIndex;
+      setTrackIndex(nextIndex);
+      try {
+        localStorage.setItem(CATEGORY_KEY, nextCategory);
+        localStorage.setItem(`${MUSIC_KEY}:${nextCategory}`, String(nextIndex));
+      } catch {
+        /* storage non disponibile */
+      }
+      const player = playerRef.current;
+      if (player) {
+        player.loadVideoById(trackAt(nextCategory, nextIndex));
+        player.unMute();
+        player.playVideo();
+        setMusicState("playing");
+      }
+    },
+    [],
+  );
 
   // Avvia la musica al primo gesto dell'utente (clic/tocco/tasto): i browser
   // bloccano l'autoplay con audio, quindi serve un'interazione. Così le canzoni
@@ -314,15 +332,37 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       setMusicState("playing");
     };
     const events: (keyof WindowEventMap)[] = ["pointerdown", "keydown", "touchstart"];
-    events.forEach((eventName) => window.addEventListener(eventName, startOnGesture, { once: false, passive: true }));
+    events.forEach((eventName) =>
+      window.addEventListener(eventName, startOnGesture, { once: false, passive: true }),
+    );
     return () => {
       events.forEach((eventName) => window.removeEventListener(eventName, startOnGesture));
     };
   }, []);
 
   const value = useMemo<MusicContextValue>(
-    () => ({ category, trackIndex, trackTitle, musicReady, musicState, changeTrack, toggleMusic, switchCategory, enterWith }),
-    [category, trackIndex, trackTitle, musicReady, musicState, changeTrack, toggleMusic, switchCategory, enterWith],
+    () => ({
+      category,
+      trackIndex,
+      trackTitle,
+      musicReady,
+      musicState,
+      changeTrack,
+      toggleMusic,
+      switchCategory,
+      enterWith,
+    }),
+    [
+      category,
+      trackIndex,
+      trackTitle,
+      musicReady,
+      musicState,
+      changeTrack,
+      toggleMusic,
+      switchCategory,
+      enterWith,
+    ],
   );
 
   return (
@@ -341,7 +381,16 @@ export function useMusic(): MusicContextValue {
 
 /** I comandi della musica, identici in ogni pagina. */
 export function MusicControls({ showTitle = false }: { showTitle?: boolean }) {
-  const { category, trackIndex, trackTitle, musicReady, musicState, changeTrack, toggleMusic, switchCategory } = useMusic();
+  const {
+    category,
+    trackIndex,
+    trackTitle,
+    musicReady,
+    musicState,
+    changeTrack,
+    toggleMusic,
+    switchCategory,
+  } = useMusic();
   const label = `${category === "oggi" ? "Canzone di oggi" : "Canzone vecchia"} ${trackIndex + 1} di ${tracksOf(category).length}`;
 
   return (
@@ -363,7 +412,11 @@ export function MusicControls({ showTitle = false }: { showTitle?: boolean }) {
           disabled={!musicReady}
           aria-pressed={musicState === "muted"}
           aria-label={
-            musicState === "muted" ? "Riattiva l’audio della canzone" : musicState === "playing" ? "Muta la canzone" : "Ascolta la canzone"
+            musicState === "muted"
+              ? "Riattiva l’audio della canzone"
+              : musicState === "playing"
+                ? "Muta la canzone"
+                : "Ascolta la canzone"
           }
         >
           {musicState === "muted" ? <VolumeX size={15} /> : <Volume2 size={15} />}
@@ -390,7 +443,11 @@ export function MusicControls({ showTitle = false }: { showTitle?: boolean }) {
           <span>{category === "oggi" ? "OGGI" : "VECCHIE"}</span>
         </button>
       </div>
-      {showTitle && <span className="music-now" aria-live="polite">{trackTitle || label}</span>}
+      {showTitle && (
+        <span className="music-now" aria-live="polite">
+          {trackTitle || label}
+        </span>
+      )}
     </div>
   );
 }

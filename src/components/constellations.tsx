@@ -42,7 +42,14 @@ function paint(
   drawSpaceBackground(ctx, width, height, 21, Math.round(120 * Math.max(1, unit)));
 
   // Nebulosa centrale: il cuore della galassia.
-  const core = ctx.createRadialGradient(width * 0.5, height * 0.5, 0, width * 0.5, height * 0.5, width * 0.34);
+  const core = ctx.createRadialGradient(
+    width * 0.5,
+    height * 0.5,
+    0,
+    width * 0.5,
+    height * 0.5,
+    width * 0.34,
+  );
   core.addColorStop(0, "rgba(168,85,247,.22)");
   core.addColorStop(0.6, "rgba(124,58,237,.09)");
   core.addColorStop(1, "rgba(0,0,0,0)");
@@ -58,7 +65,12 @@ function paint(
       if (!to) continue;
       const distance = Math.hypot(to.x - from.x, to.y - from.y);
       if (distance > linkThreshold) continue;
-      const gradient = ctx.createLinearGradient(from.x * width, from.y * height, to.x * width, to.y * height);
+      const gradient = ctx.createLinearGradient(
+        from.x * width,
+        from.y * height,
+        to.x * width,
+        to.y * height,
+      );
       gradient.addColorStop(0, "rgba(220,196,255,.55)");
       gradient.addColorStop(0.5, "rgba(240,192,96,.34)");
       gradient.addColorStop(1, "rgba(168,85,247,.45)");
@@ -104,14 +116,26 @@ function paint(
     ctx.fillStyle = "rgba(4,3,10,.65)";
     const textWidth = ctx.measureText(star.nickname).width;
     ctx.beginPath();
-    ctx.roundRect
-      ? ctx.roundRect(x - textWidth / 2 - 5 * unit, textY - labelSize * 0.72, textWidth + 10 * unit, labelSize * 1.44, 4 * unit)
-      : ctx.rect(x - textWidth / 2 - 5 * unit, textY - labelSize * 0.72, textWidth + 10 * unit, labelSize * 1.44);
+    if (ctx.roundRect) {
+      ctx.roundRect(
+        x - textWidth / 2 - 5 * unit,
+        textY - labelSize * 0.72,
+        textWidth + 10 * unit,
+        labelSize * 1.44,
+        4 * unit,
+      );
+    } else {
+      ctx.rect(
+        x - textWidth / 2 - 5 * unit,
+        textY - labelSize * 0.72,
+        textWidth + 10 * unit,
+        labelSize * 1.44,
+      );
+    }
     ctx.fill();
     ctx.fillStyle = COSMIC.silver;
     ctx.fillText(star.nickname, x, textY);
   });
-
 }
 
 export function Constellations() {
@@ -209,7 +233,11 @@ export function Constellations() {
   if (!loading && stars.length === 0) return null;
 
   return (
-    <section className="constellation-section" id="costellazioni" aria-labelledby="constellation-title">
+    <section
+      className="constellation-section"
+      id="costellazioni"
+      aria-labelledby="constellation-title"
+    >
       <p className="section-eyebrow">
         L’ULTIMA GRANDE ESPERIENZA <span>✦</span> LA NOSTRA GALASSIA
       </p>
@@ -219,36 +247,38 @@ export function Constellations() {
         <span>✦</span>
       </div>
       <p className="constellation-subtitle">
-        Ogni persona è una stella. Ogni ricordo è una luce. Insieme formiamo una galassia che non smette mai di
-        crescere.
+        Ogni persona è una stella. Ogni ricordo è una luce. Insieme formiamo una galassia che non
+        smette mai di crescere.
       </p>
 
       <div className="galaxy-combined">
         <div className="constellation-card">
-        <canvas
-          ref={canvasRef}
-          className="constellation-canvas"
-          role="img"
-          aria-label={`Costellazione con ${stars.length} stelle e i nickname dei partecipanti`}
-        />
+          <canvas
+            ref={canvasRef}
+            className="constellation-canvas"
+            role="img"
+            aria-label={`Costellazione con ${stars.length} stelle e i nickname dei partecipanti`}
+          />
 
-        {loading ? (
-          <div className="constellation-overlay">
-            <Loader2 className="spin" size={26} />
-            <p>Sto accendendo le stelle…</p>
-          </div>
-        ) : (
-          stars.length === 0 && (
+          {loading ? (
             <div className="constellation-overlay">
-              <Sparkles size={26} />
-              <p>La galassia è ancora buia: completa una missione per accendere la prima stella.</p>
+              <Loader2 className="spin" size={26} />
+              <p>Sto accendendo le stelle…</p>
             </div>
-          )
-        )}
+          ) : (
+            stars.length === 0 && (
+              <div className="constellation-overlay">
+                <Sparkles size={26} />
+                <p>
+                  La galassia è ancora buia: completa una missione per accendere la prima stella.
+                </p>
+              </div>
+            )
+          )}
 
-        <span className="constellation-count">
-          <Star size={14} /> {stars.length} {stars.length === 1 ? "stella" : "stelle"}
-        </span>
+          <span className="constellation-count">
+            <Star size={14} /> {stars.length} {stars.length === 1 ? "stella" : "stelle"}
+          </span>
         </div>
 
         <details className="leaderboard" id="classifica">
@@ -257,7 +287,10 @@ export function Constellations() {
             <p className="leaderboard-prompt">⭐ CLICCA E SCOPRI LA CLASSIFICA DELLA GALASSIA ⭐</p>
           </summary>
           <div className="leaderboard-head">
-            <p>Classifica puramente informativa e divertente: nessun vincitore unico, ogni partecipante resta nella galassia.</p>
+            <p>
+              Classifica puramente informativa e divertente: nessun vincitore unico, ogni
+              partecipante resta nella galassia.
+            </p>
           </div>
 
           {leaderboard.length === 0 ? (
@@ -285,21 +318,21 @@ export function Constellations() {
 
           {boardLocal && (
             <p className="data-note">
-              Questa classifica è salvata su questo dispositivo. Appena Lovable Cloud applica le tabelle del gioco,
-              gli stessi dati si sincronizzano tra tutti i telefoni.
+              Questa classifica è salvata su questo dispositivo. Appena Lovable Cloud applica le
+              tabelle del gioco, gli stessi dati si sincronizzano tra tutti i telefoni.
             </p>
           )}
           <p className="lb-note">
-            I nickname presenti nella classifica sono scelti liberamente dai partecipanti. Non mi assumo alcuna
-            responsabilità per i nomi che decidono di utilizzare.
+            I nickname presenti nella classifica sono scelti liberamente dai partecipanti. Non mi
+            assumo alcuna responsabilità per i nomi che decidono di utilizzare.
           </p>
         </details>
       </div>
 
       {localOnly && (
         <p className="data-note">
-          Le stelle di questa visita sono salvate su questo dispositivo. Con Lovable Cloud collegato, ogni nuova
-          stella appare su tutti i telefoni.
+          Le stelle di questa visita sono salvate su questo dispositivo. Con Lovable Cloud
+          collegato, ogni nuova stella appare su tutti i telefoni.
         </p>
       )}
     </section>

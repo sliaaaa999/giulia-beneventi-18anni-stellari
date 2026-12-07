@@ -160,5 +160,11 @@ export function CosmicEffects({ className }: { className?: string | undefined } 
     };
   }, []);
 
-  return <canvas ref={ref} className={className ? `fx-layer ${className}` : "fx-layer"} aria-hidden="true" />;
+  return (
+    <canvas
+      ref={ref}
+      className={className ? `fx-layer ${className}` : "fx-layer"}
+      aria-hidden="true"
+    />
+  );
 }

@@ -8,7 +8,11 @@ function headers() {
   const lovable = process.env["LOVABLE_API_KEY"];
   const sheets = process.env["GOOGLE_SHEETS_API_KEY"];
   if (!lovable || !sheets) throw new Error("Collegamento a Google Fogli mancante");
-  return { Authorization: `Bearer ${lovable}`, "X-Connection-Api-Key": sheets, "Content-Type": "application/json" };
+  return {
+    Authorization: `Bearer ${lovable}`,
+    "X-Connection-Api-Key": sheets,
+    "Content-Type": "application/json",
+  };
 }
 
 /** Crea la scheda se non esiste ancora (l'errore "già esistente" è innocuo). */
@@ -61,7 +65,14 @@ export const logGameToSheet = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data }) =>
-    appendRow("Gioco", ["PARTITA", data.nickname, data.score, data.stars, `${data.duration}s`, now()]),
+    appendRow("Gioco", [
+      "PARTITA",
+      data.nickname,
+      data.score,
+      data.stars,
+      `${data.duration}s`,
+      now(),
+    ]),
   );
 
 /** Ogni stella aggiunta alla galassia finisce nella scheda Stelle del foglio. */

@@ -10,7 +10,11 @@ function headers() {
   const lovable = process.env["LOVABLE_API_KEY"];
   const sheets = process.env["GOOGLE_SHEETS_API_KEY"];
   if (!lovable || !sheets) throw new Error("Collegamento a Google Fogli mancante");
-  return { Authorization: `Bearer ${lovable}`, "X-Connection-Api-Key": sheets, "Content-Type": "application/json" };
+  return {
+    Authorization: `Bearer ${lovable}`,
+    "X-Connection-Api-Key": sheets,
+    "Content-Type": "application/json",
+  };
 }
 
 let tabReady = false;
@@ -38,7 +42,11 @@ export const sendPensiero = createServerFn({ method: "POST" })
   .inputValidator((input) => pensieroSchema.parse(input))
   .handler(async ({ data }) => {
     await ensureTab();
-    const row = [data.nome, data.pensierino, new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" })];
+    const row = [
+      data.nome,
+      data.pensierino,
+      new Date().toLocaleString("it-IT", { timeZone: "Europe/Rome" }),
+    ];
     const range = encodeURIComponent(`${TAB}!A:C`);
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
@@ -47,7 +55,9 @@ export const sendPensiero = createServerFn({ method: "POST" })
           { method: "POST", headers: headers(), body: JSON.stringify({ values: [row] }) },
         );
         if (res.ok) return { ok: true as const };
-        console.error(`Sheets append ${TAB} failed [${res.status}] tentativo ${attempt + 1}: ${await res.text()}`);
+        console.error(
+          `Sheets append ${TAB} failed [${res.status}] tentativo ${attempt + 1}: ${await res.text()}`,
+        );
       } catch (error) {
         console.error(`Sheets append ${TAB} error tentativo ${attempt + 1}`, error);
       }
@@ -60,7 +70,9 @@ export const sendPensiero = createServerFn({ method: "POST" })
 export const listPensieri = createServerFn({ method: "GET" }).handler(async () => {
   const read = async (encodedRange: string): Promise<string[][]> => {
     try {
-      const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/${encodedRange}`, { headers: headers() });
+      const res = await fetch(`${GATEWAY_URL}/spreadsheets/${SHEET_ID}/values/${encodedRange}`, {
+        headers: headers(),
+      });
       if (!res.ok) return [];
       const json = (await res.json()) as { values?: string[][] };
       return json.values ?? [];
@@ -76,8 +88,12 @@ export const listPensieri = createServerFn({ method: "GET" }).handler(async () =
   ]);
 
   const items = [
-    ...pensieri.filter((r) => r[1]?.trim()).map((r) => ({ nome: r[0] ?? "", pensierino: r[1] ?? "" })),
-    ...rsvp.filter((r) => r[0] && r[7]?.trim()).map((r) => ({ nome: r[0] ?? "", pensierino: r[7] ?? "" })),
+    ...pensieri
+      .filter((r) => r[1]?.trim())
+      .map((r) => ({ nome: r[0] ?? "", pensierino: r[1] ?? "" })),
+    ...rsvp
+      .filter((r) => r[0] && r[7]?.trim())
+      .map((r) => ({ nome: r[0] ?? "", pensierino: r[7] ?? "" })),
   ];
   return { items };
 });

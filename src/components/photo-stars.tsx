@@ -1,13 +1,19 @@
 import { useEffect, useRef } from "react";
 
 /** Tutti i ritratti in `src/assets`: le nuove foto vengono incluse da sole. */
-const modules = import.meta.glob<string>("@/assets/ritratto-*.jpg", { eager: true, query: "?url", import: "default" });
-const photos = [...new Set(
-  Object.keys(modules)
-    .sort()
-    .map((key) => modules[key])
-    .filter(Boolean),
-)];
+const modules = import.meta.glob<string>("@/assets/ritratto-*.jpg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const photos = [
+  ...new Set(
+    Object.keys(modules)
+      .sort()
+      .map((key) => modules[key])
+      .filter(Boolean),
+  ),
+];
 
 type Orbit = {
   /** Centro dell'orbita in percentuale rispetto al viewport. */
@@ -124,7 +130,11 @@ export function PhotoStars() {
           <div
             className="photo-cell"
             key={src}
-            style={{ left: `${orbit.x}%`, top: `${orbit.y}%`, zIndex: 10 + Math.round(orbit.depth * 10) }}
+            style={{
+              left: `${orbit.x}%`,
+              top: `${orbit.y}%`,
+              zIndex: 10 + Math.round(orbit.depth * 10),
+            }}
           >
             <div
               ref={(element) => {
@@ -134,7 +144,15 @@ export function PhotoStars() {
             >
               <span className="photo-halo" />
               <span className="photo-star-frame" />
-              <img className="photo-portrait" src={src} alt="" loading="lazy" decoding="async" width={640} height={640} />
+              <img
+                className="photo-portrait"
+                src={src}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width={640}
+                height={640}
+              />
             </div>
           </div>
         );

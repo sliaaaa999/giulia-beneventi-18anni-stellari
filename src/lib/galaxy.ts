@@ -95,7 +95,12 @@ type LocalState = {
 };
 
 function blank(): LocalState {
-  return { players: [], games: [], stars: [], settings: { duration: DEFAULT_DURATION, effects: "full" } };
+  return {
+    players: [],
+    games: [],
+    stars: [],
+    settings: { duration: DEFAULT_DURATION, effects: "full" },
+  };
 }
 
 function readLocal(): LocalState {
@@ -129,7 +134,8 @@ function writeLocal(state: LocalState) {
 }
 
 function uid(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")
+    return crypto.randomUUID();
   return `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
@@ -160,7 +166,9 @@ let cloudBroken = false;
 function isSchemaError(error: { code?: string; message?: string }): boolean {
   const code = error.code ?? "";
   if (["PGRST205", "PGRST202", "42P01", "42883", "PGRST204"].includes(code)) return true;
-  return /could not find|does not exist|schema cache|function .* not found/i.test(error.message ?? "");
+  return /could not find|does not exist|schema cache|function .* not found/i.test(
+    error.message ?? "",
+  );
 }
 
 type CloudResponse<T> = { data: T | null; error: { code?: string; message?: string } | null };
@@ -370,7 +378,14 @@ export async function submitGame(input: SubmitInput): Promise<SubmitResult> {
 function localSubmit(clean: string, input: SubmitInput): SubmitResult {
   const problem = nicknameError(clean);
   if (problem) {
-    return { ok: false, error: "nickname_non_valido", bestScore: 0, missions: 0, newRecord: false, source: "local" };
+    return {
+      ok: false,
+      error: "nickname_non_valido",
+      bestScore: 0,
+      missions: 0,
+      newRecord: false,
+      source: "local",
+    };
   }
   const state = readLocal();
   const stars = Math.max(0, Math.round(input.stars));
@@ -378,7 +393,14 @@ function localSubmit(clean: string, input: SubmitInput): SubmitResult {
   const duration = clamp(input.duration, 10, 180);
   const maxStars = Math.ceil(duration / 0.3) + 6;
   if (stars > maxStars || score > stars * 25) {
-    return { ok: false, error: "punteggio_non_valido", bestScore: 0, missions: 0, newRecord: false, source: "local" };
+    return {
+      ok: false,
+      error: "punteggio_non_valido",
+      bestScore: 0,
+      missions: 0,
+      newRecord: false,
+      source: "local",
+    };
   }
   if (state.games.some((g) => g.client_token === input.token)) {
     const player = findPlayer(state, clean);
@@ -399,7 +421,14 @@ function localSubmit(clean: string, input: SubmitInput): SubmitResult {
       .filter((g) => g.player_id === player?.id)
       .reduce<string>((acc, g) => (g.created_at > acc ? g.created_at : acc), "");
     if (last && Date.now() - new Date(last).getTime() < 2000) {
-      return { ok: false, error: "troppo_veloce", bestScore: player.best_score, missions: player.missions_completed, newRecord: false, source: "local" };
+      return {
+        ok: false,
+        error: "troppo_veloce",
+        bestScore: player.best_score,
+        missions: player.missions_completed,
+        newRecord: false,
+        source: "local",
+      };
     }
   }
   if (!player) {
@@ -431,11 +460,23 @@ function localSubmit(clean: string, input: SubmitInput): SubmitResult {
   player.last_played_at = now;
 
   if (!state.stars.some((s) => s.player_id === player?.id)) {
-    state.stars.push({ id: uid(), player_id: player.id, nickname: player.nickname, created_at: now });
+    state.stars.push({
+      id: uid(),
+      player_id: player.id,
+      nickname: player.nickname,
+      created_at: now,
+    });
   }
 
   writeLocal(state);
-  return { ok: true, error: null, bestScore: player.best_score, missions: player.missions_completed, newRecord, source: "local" };
+  return {
+    ok: true,
+    error: null,
+    bestScore: player.best_score,
+    missions: player.missions_completed,
+    newRecord,
+    source: "local",
+  };
 }
 
 export async function addStar(nickname: string): Promise<{ ok: boolean; source: DataSource }> {
@@ -449,11 +490,24 @@ export async function addStar(nickname: string): Promise<{ ok: boolean; source: 
   let player = findPlayer(state, clean);
   const now = new Date().toISOString();
   if (!player) {
-    player = { id: uid(), nickname: clean, best_score: 0, missions_completed: 0, created_at: now, updated_at: now, last_played_at: null };
+    player = {
+      id: uid(),
+      nickname: clean,
+      best_score: 0,
+      missions_completed: 0,
+      created_at: now,
+      updated_at: now,
+      last_played_at: null,
+    };
     state.players.push(player);
   }
   if (!state.stars.some((s) => s.player_id === player?.id)) {
-    state.stars.push({ id: uid(), player_id: player.id, nickname: player.nickname, created_at: now });
+    state.stars.push({
+      id: uid(),
+      player_id: player.id,
+      nickname: player.nickname,
+      created_at: now,
+    });
     writeLocal(state);
   }
   return { ok: true, source: "local" };

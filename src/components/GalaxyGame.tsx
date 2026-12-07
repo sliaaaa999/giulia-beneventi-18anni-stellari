@@ -1,5 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ChevronsUp, Gauge, Heart, Play, RotateCcw, Sparkles, Star, Trophy } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronsUp,
+  Gauge,
+  Heart,
+  Play,
+  RotateCcw,
+  Sparkles,
+  Star,
+  Trophy,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DEFAULT_DURATION,
@@ -51,7 +62,8 @@ type Input = { left: boolean; right: boolean; accel: boolean; brake: boolean };
 const EMPTY_INPUT: Input = { left: false, right: false, accel: false, brake: false };
 
 function newToken(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")
+    return crypto.randomUUID();
   return `${Date.now().toString(16)}-${Math.random().toString(16).slice(2, 10)}`;
 }
 
@@ -65,7 +77,10 @@ export default function GalaxyGame() {
   const [nickname, setNickname] = useState("");
   const [check, setCheck] = useState<NicknameCheck | null>(null);
   const [checking, setChecking] = useState(false);
-  const [settings, setSettings] = useState<GameSettings>({ duration: DEFAULT_DURATION, effects: "full" });
+  const [settings, setSettings] = useState<GameSettings>({
+    duration: DEFAULT_DURATION,
+    effects: "full",
+  });
   const [score, setScore] = useState(0);
   const [collected, setCollected] = useState(0);
   const [lives, setLives] = useState(3);
@@ -104,7 +119,14 @@ export default function GalaxyGame() {
     }
     const problem = nicknameError(clean);
     if (problem) {
-      setCheck({ valid: false, available: false, nickname: clean, bestScore: 0, message: problem, source });
+      setCheck({
+        valid: false,
+        available: false,
+        nickname: clean,
+        bestScore: 0,
+        message: problem,
+        source,
+      });
       setChecking(false);
       return;
     }
@@ -122,7 +144,7 @@ export default function GalaxyGame() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [nickname]);
+  }, [nickname, source]);
 
   /* ------------------------------------------------------------- avvio ----- */
 
@@ -515,7 +537,13 @@ export default function GalaxyGame() {
             const gain = item.kind === "superstar" ? 25 : 10;
             currentScore += gain;
             currentStars += 1;
-            burst(ix, iy, item.kind === "superstar" ? COSMIC.gold : COSMIC.yellow, item.kind === "superstar" ? 30 : 18, 1);
+            burst(
+              ix,
+              iy,
+              item.kind === "superstar" ? COSMIC.gold : COSMIC.yellow,
+              item.kind === "superstar" ? 30 : 18,
+              1,
+            );
             burst(ix, iy, COSMIC.lilac, 8, 0.7);
             label(ix, iy, `+${gain}`, item.kind === "superstar" ? COSMIC.gold : COSMIC.silver);
           }
@@ -607,7 +635,8 @@ export default function GalaxyGame() {
 
     const handleDown = (event: KeyboardEvent) => {
       const key = event.key;
-      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(key)) event.preventDefault();
+      if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(key))
+        event.preventDefault();
       if (key === "ArrowLeft" || key === "a" || key === "A") keys.left = true;
       if (key === "ArrowRight" || key === "d" || key === "D") keys.right = true;
       if (key === "ArrowUp" || key === "w" || key === "W") keys.accel = true;
@@ -655,7 +684,14 @@ export default function GalaxyGame() {
         setSaving(false);
         if (value.source === "local") setSource("local");
         window.dispatchEvent(new CustomEvent("galassia:cambiata"));
-        logGameSheet({ data: { nickname: normalizeNickname(nickname), score, stars: collected, duration: settings.duration } }).catch(() => {});
+        logGameSheet({
+          data: {
+            nickname: normalizeNickname(nickname),
+            score,
+            stars: collected,
+            duration: settings.duration,
+          },
+        }).catch(() => {});
       })
       .catch(() => {
         if (!alive) return;
@@ -664,7 +700,7 @@ export default function GalaxyGame() {
     return () => {
       alive = false;
     };
-  }, [phase, nickname, score, collected, settings.duration]);
+  }, [phase, nickname, score, collected, settings.duration, logGameSheet]);
 
   /* ------------------------------------------------------------- azioni ----- */
 
@@ -681,7 +717,9 @@ export default function GalaxyGame() {
     if (added.source === "local") setSource("local");
     logStarSheet({ data: { nickname: clean } }).catch(() => {});
     window.dispatchEvent(new CustomEvent("galassia:cambiata"));
-    document.getElementById("costellazioni")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document
+      .getElementById("costellazioni")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const scrollToLeaderboard = () => {
@@ -720,9 +758,10 @@ export default function GalaxyGame() {
         <span>✦</span>
       </div>
       <p className="game-intro">
-        È il gioco della serata: scegli un nickname, guida la navicella e raccogli più stelle che puoi in{" "}
-        {settings.duration} secondi. Ogni stella vale punti, gli asteroidi te ne tolgono, e il tuo miglior punteggio
-        entra nella classifica della festa. Non si perde mai: il drink della serata è per tutti i partecipanti.
+        È il gioco della serata: scegli un nickname, guida la navicella e raccogli più stelle che
+        puoi in {settings.duration} secondi. Ogni stella vale punti, gli asteroidi te ne tolgono, e
+        il tuo miglior punteggio entra nella classifica della festa. Non si perde mai: il drink
+        della serata è per tutti i partecipanti.
       </p>
 
       <div className={`game-shell game-${phase}`}>
@@ -742,7 +781,10 @@ export default function GalaxyGame() {
             <div className="game-menu-copy">
               <p className="game-badge">MINIGIOCO · {settings.duration} SECONDI · 3 VITE</p>
               <h3>Scegli il tuo nome e parti</h3>
-              <p className="game-menu-lead">La navicella è pronta: raccogli più stelle che puoi e lascia il tuo segno nella galassia.</p>
+              <p className="game-menu-lead">
+                La navicella è pronta: raccogli più stelle che puoi e lascia il tuo segno nella
+                galassia.
+              </p>
 
               <label htmlFor="galaxy-nickname">Il tuo nickname</label>
               <input
@@ -767,7 +809,8 @@ export default function GalaxyGame() {
               >
                 {checking
                   ? "Verifico il nickname…"
-                  : (activeCheck?.message ?? "Da 2 a 24 caratteri: lettere, numeri, spazi, . _ - '")}
+                  : (activeCheck?.message ??
+                    "Da 2 a 24 caratteri: lettere, numeri, spazi, . _ - '")}
               </p>
               {message && <p className="game-error">{message}</p>}
 
@@ -839,7 +882,10 @@ export default function GalaxyGame() {
                 DESTRA <ArrowRight size={22} />
               </button>
             </div>
-            <p className="game-hint">Computer: ← → per muoverti, ↑ accelera, ↓ rallenta. Smartphone: tieni premuti i pulsanti.</p>
+            <p className="game-hint">
+              Computer: ← → per muoverti, ↑ accelera, ↓ rallenta. Smartphone: tieni premuti i
+              pulsanti.
+            </p>
           </div>
         )}
 
@@ -868,7 +914,9 @@ export default function GalaxyGame() {
               </div>
             </div>
 
-            {result?.newRecord && <p className="result-record">✦ Nuovo record personale: {result.bestScore} ✦</p>}
+            {result?.newRecord && (
+              <p className="result-record">✦ Nuovo record personale: {result.bestScore} ✦</p>
+            )}
             {result && !result.ok && (
               <p className="game-error">
                 {result.source === "local"
@@ -880,7 +928,9 @@ export default function GalaxyGame() {
             <p className="winner-banner">
               QUI NON ESISTONO PERDENTI. OGNI STELLA È IMPORTANTE. OGNI PERSONA È UN VINCITORE.
             </p>
-            <p className="game-prize">Il drink della serata è per tutti i partecipanti: non dipende dal punteggio.</p>
+            <p className="game-prize">
+              Il drink della serata è per tutti i partecipanti: non dipende dal punteggio.
+            </p>
 
             <div className="result-actions">
               <Button onClick={startGame} className="cosmic-button">
@@ -889,14 +939,18 @@ export default function GalaxyGame() {
               <Button onClick={scrollToLeaderboard} variant="outline" className="game-ghost">
                 VEDI LA CLASSIFICA <Trophy size={16} />
               </Button>
-              <Button onClick={addMyStar} variant="outline" className="game-ghost" disabled={starAdded}>
+              <Button
+                onClick={addMyStar}
+                variant="outline"
+                className="game-ghost"
+                disabled={starAdded}
+              >
                 {starAdded ? "STELLA AGGIUNTA ✦" : "AGGIUNGI LA MIA STELLA"} <Sparkles size={16} />
               </Button>
             </div>
           </div>
         )}
       </div>
-
     </section>
   );
 }
