@@ -139,7 +139,7 @@ function Index() {
                 Questo sito l’ho realizzato interamente da me, pezzo dopo pezzo, mettendo un po’ di
                 me in ogni dettaglio. Ogni cosa che tocchi prende vita: dalle stelle che si
                 accendono a ogni tuo gesto, alle fotografie che fluttuano nell’universo, fino alla
-                musica che troverai in fondo alla pagina.
+                musica che troverai in alto alla pagina.
               </p>
               <p>
                 Guarda, tocca, ascolta e lasciati trasportare: questo piccolo universo racconta un
