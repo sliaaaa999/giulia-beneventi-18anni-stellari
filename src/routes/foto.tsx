@@ -8,7 +8,7 @@ const ALBUM_URL = "https://jottacloud.com/share/b4fd2kiursd2";
 export const Route = createFileRoute("/foto")({
   head: () => ({
     meta: [
-      { title: "Le foto della serata | I miei 18 anni" },
+      { title: "Le foto della serata | Lost in Giulia's galaxy" },
       {
         name: "description",
         content: "Le foto della serata raccolte dal fotografo: apri l'album e scarica le tue.",

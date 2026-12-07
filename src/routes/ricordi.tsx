@@ -8,7 +8,7 @@ import { listPensieri } from "@/lib/pensieri.functions";
 export const Route = createFileRoute("/ricordi")({
   head: () => ({
     meta: [
-      { title: "Pensieri e ricordi | I miei 18 anni" },
+      { title: "Pensieri e ricordi | Lost in Giulia's galaxy" },
       {
         name: "description",
         content: "Lascia un pensiero o un ricordo per Giulia e leggi quelli degli altri invitati.",

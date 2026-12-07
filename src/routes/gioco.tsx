@@ -5,7 +5,7 @@ import { PageShell } from "@/components/page-shell";
 export const Route = createFileRoute("/gioco")({
   head: () => ({
     meta: [
-      { title: "Il gioco delle stelle | I miei 18 anni" },
+      { title: "Il gioco delle stelle | Lost in Giulia's galaxy" },
       {
         name: "description",
         content:

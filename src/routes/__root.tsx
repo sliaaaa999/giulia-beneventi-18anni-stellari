@@ -83,10 +83,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "I miei 18 anni | La mia galassia" },
+      { title: "Lost in Giulia's galaxy | I miei 18 anni" },
       {
         name: "description",
-        content: "Un viaggio tra pianeti e stelle per i miei 18 anni. 2 gennaio 2027.",
+        content:
+          "Lost in Giulia's galaxy: invito per i 18 anni di Giulia, 2 gennaio 2027. Un viaggio tra pianeti e stelle.",
+      },
+      {
+        name: "keywords",
+        content: "Lost in Giulia's galaxy, Giulia, 18 anni, invito, galassia, festa",
       },
       { name: "theme-color", content: "#090910" },
       { property: "og:type", content: "website" },
