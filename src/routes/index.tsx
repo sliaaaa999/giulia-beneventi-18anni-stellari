@@ -10,7 +10,8 @@ import { Constellations } from "@/components/constellations";
 import GalaxyGame from "@/components/GalaxyGame";
 import { EntryGate } from "@/components/entry-gate";
 import { useServerFn } from "@tanstack/react-start";
-import { listRsvp } from "@/lib/rsvp.functions";
+import { listPensieri } from "@/lib/pensieri.functions";
+import { PensieriForm } from "@/components/pensieri-form";
 import cieloStellato from "@/assets/cielo-stellato.jpg";
 
 const OFFICIAL_RSVP_URL = "https://euforiashowclub.com/giulia-benvenuti/";
@@ -191,7 +192,7 @@ function readCategory(): MusicCategory {
 
 function Index() {
   const [dediche, setDediche] = useState<{ nome: string; pensierino: string }[]>([]);
-  const list = useServerFn(listRsvp);
+  const list = useServerFn(listPensieri);
 
   const loadDediche = () => {
     list()
@@ -466,6 +467,14 @@ function Index() {
               <a href={OFFICIAL_RSVP_URL} target="_blank" rel="noreferrer">Conferma sul sito ufficiale <ArrowUpRight size={16} /></a>
             </Button>
             <p className="rsvp-cta-privacy">La conferma è raccolta direttamente dal locale.</p>
+          </div>
+        </section>
+
+        <section className="pensieri-section" aria-labelledby="pensieri-title">
+          <p className="section-eyebrow">UN PENSIERO PER ME <span>✦</span></p>
+          <h2 className="pensieri-title" id="pensieri-title">Hai da scrivermi qualche pensiero o ricordo?</h2>
+          <div className="pensieri-card">
+            <PensieriForm onSent={loadDediche} />
           </div>
         </section>
 
