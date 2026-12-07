@@ -14,7 +14,7 @@ export type MusicCategory = "oggi" | "vecchie";
 
 export const MUSIC_TRACKS: Record<MusicCategory, readonly string[]> = {
   oggi: [
-    "INdTLZEbMnw",
+    "gUDT17J--5A",
     "TCe_5FuG9sA",
     "6Qt0IM02deM",
     "ttoqi-MDuoo",
