@@ -144,6 +144,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
   const playerRef = useRef<YouTubePlayer | null>(null);
   const trackRef = useRef(0);
   const enteredRef = useRef(false);
+  const startedRef = useRef(false);
+  const pendingStartRef = useRef(false);
   const categoryRef = useRef<MusicCategory>("oggi");
   const [musicReady, setMusicReady] = useState(false);
   const [musicState, setMusicState] = useState<MusicState>("idle");
@@ -184,6 +186,16 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       const player = playerRef.current;
       if (player && chosen !== trackAt(initialCategory, start)) player.loadVideoById(chosen);
       setMusicReady(true);
+      if (pendingStartRef.current) {
+        pendingStartRef.current = false;
+        const p = playerRef.current;
+        if (p) {
+          startedRef.current = true;
+          p.unMute();
+          p.playVideo();
+          setMusicState("playing");
+        }
+      }
     });
     return () => {
       alive = false;
@@ -212,11 +224,13 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     const player = playerRef.current;
     if (!player) return;
     if (musicState === "muted") {
+      startedRef.current = true;
       player.unMute();
       setMusicState("playing");
       return;
     }
     if (musicState === "idle") {
+      startedRef.current = true;
       player.unMute();
       player.playVideo();
       setMusicState("playing");
@@ -277,6 +291,33 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       player.playVideo();
       setMusicState("playing");
     }
+  }, []);
+
+  // Avvia la musica al primo gesto dell'utente (clic/tocco/tasto): i browser
+  // bloccano l'autoplay con audio, quindi serve un'interazione. Così le canzoni
+  // si sentono senza che il visitatore debba cercare il pulsante "Musica".
+  useEffect(() => {
+    const startOnGesture = () => {
+      if (startedRef.current) return;
+      const player = playerRef.current;
+      if (!player) {
+        pendingStartRef.current = true;
+        return;
+      }
+      startedRef.current = true;
+      try {
+        player.unMute();
+        player.playVideo();
+      } catch {
+        /* ignora */
+      }
+      setMusicState("playing");
+    };
+    const events: (keyof WindowEventMap)[] = ["pointerdown", "keydown", "touchstart"];
+    events.forEach((eventName) => window.addEventListener(eventName, startOnGesture, { once: false, passive: true }));
+    return () => {
+      events.forEach((eventName) => window.removeEventListener(eventName, startOnGesture));
+    };
   }, []);
 
   const value = useMemo<MusicContextValue>(
