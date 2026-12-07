@@ -104,6 +104,18 @@ function Index() {
           </div>
         </header>
 
+        <section className="bio-section" aria-labelledby="bio-title">
+          <div className="my-galaxy-bio" aria-labelledby="bio-title">
+            <h2 id="bio-title" className="bio-title">La mia galassia</h2>
+            <p>Fin da piccola, il mio sogno è sempre stato quello di diventare una <strong>Star</strong>: essere unica, distinguermi dagli altri e lasciare qualcosa di speciale in chi mi circonda.</p>
+            <p>Questo sito l’ho realizzato interamente da me, pezzo dopo pezzo, mettendo un po’ di me in ogni dettaglio. Ogni cosa che tocchi prende vita: dalle stelle che si accendono a ogni tuo gesto, alle fotografie che fluttuano nell’universo, fino alla musica che troverai in fondo alla pagina.</p>
+            <p>Tra miliardi di stelle, galassie e pianeti, ho scelto anche te per far parte del mio universo. Perché ogni persona speciale è un pianeta unico e tu sei uno di quelli che rendono la mia galassia ancora più bella.</p>
+            <p>Guarda, tocca, ascolta e lasciati trasportare: questo piccolo universo racconta un po’ di me, dei miei sogni e delle persone che porto nel cuore. E adesso è aperto anche a te, perché <strong>in questa galassia fai parte della mia storia.</strong></p>
+            <p>Preparati a partire per un viaggio tra le stelle: il mio diciottesimo compleanno sta per trasformarsi in un’avventura indimenticabile e non sarebbe lo stesso senza di te!</p>
+            <p className="my-galaxy-signoff"><em>Benvenuto nella mia galassia. 🌙💫</em></p>
+          </div>
+        </section>
+
         <section className="galaxy-invitation" aria-labelledby="galaxy-title">
           <p className="section-eyebrow" id="galaxy-title">IL MIO UNIVERSO <span>✦</span> ANCHE TU NE FAI PARTE</p>
           <div className="invitation-facts">
@@ -130,8 +142,6 @@ function Index() {
           <Countdown />
         </section>
 
-        <TotalBlack />
-
         <section className="rsvp-section rsvp-cta-section" id="rsvp">
           <p className="section-eyebrow">LA CONFERMA <span>✦</span> SUL SITO UFFICIALE</p>
           <div className="section-heading"><span>✦</span><h2>E tu ci sarai?</h2><span>✦</span></div>
@@ -148,21 +158,30 @@ function Index() {
             </Button>
             <p className="rsvp-cta-privacy">La conferma è raccolta direttamente dal locale.</p>
           </div>
-          <section className="my-galaxy" aria-labelledby="my-galaxy-play">
-            <Link className="my-galaxy-star" to="/gioco" aria-label="Gioca">
-              <Gamepad2 size={30} aria-hidden="true" />
-            </Link>
-            <p className="my-galaxy-play" id="my-galaxy-play">Gioca</p>
-            <div className="my-galaxy-bio">
-              <p>Fin da piccola, il mio sogno è sempre stato quello di diventare una <strong>Star</strong>: essere unica, distinguermi dagli altri e lasciare qualcosa di speciale in chi mi circonda.</p>
-              <p>Questo sito l’ho realizzato interamente da me, pezzo dopo pezzo, mettendo un po’ di me in ogni dettaglio. Ogni cosa che tocchi prende vita: dalle stelle che si accendono a ogni tuo gesto, alle fotografie che fluttuano nell’universo, fino alla musica che troverai in fondo alla pagina.</p>
-              <p>Tra miliardi di stelle, galassie e pianeti, ho scelto anche te per far parte del mio universo. Perché ogni persona speciale è un pianeta unico e tu sei uno di quelli che rendono la mia galassia ancora più bella.</p>
-              <p>Guarda, tocca, ascolta e lasciati trasportare: questo piccolo universo racconta un po’ di me, dei miei sogni e delle persone che porto nel cuore. E adesso è aperto anche a te, perché <strong>in questa galassia fai parte della mia storia.</strong></p>
-              <p>Preparati a partire per un viaggio tra le stelle: il mio diciottesimo compleanno sta per trasformarsi in un’avventura indimenticabile e non sarebbe lo stesso senza di te!</p>
-              <p className="my-galaxy-signoff"><em>Benvenuto nella mia galassia. 🌙💫</em></p>
-            </div>
-          </section>
         </section>
+
+        <section className="star-boards-section" aria-labelledby="star-boards-title">
+          <div className="section-heading"><span>✦</span><h2 id="star-boards-title">La mia galassia</h2><span>✦</span></div>
+          <div className="star-boards">
+            <Link className="star-board" to="/gioco">
+              <Gamepad2 size={24} aria-hidden="true" />
+              <span>Gioca</span>
+              <small>Completa la missione e accendi la tua stella</small>
+            </Link>
+            <Link className="star-board" to="/ricordi">
+              <PenLine size={24} aria-hidden="true" />
+              <span>Pensieri e ricordi</span>
+              <small>Lascia un pensiero nella galassia</small>
+            </Link>
+            <Link className="star-board" to="/foto">
+              <Camera size={24} aria-hidden="true" />
+              <span>Foto della serata</span>
+              <small>L'album della festa</small>
+            </Link>
+          </div>
+        </section>
+
+        <TotalBlack />
 
         <Constellations />
 
@@ -173,7 +192,7 @@ function Index() {
             <a href="https://www.facebook.com/EUFORIAShowClub" target="_blank" rel="noreferrer">Facebook</a>
             <a href="https://www.tiktok.com/@euforiashowclub" target="_blank" rel="noreferrer">TikTok</a>
           </nav>
-          <span className="creator-signature">BY Yng_9sliax.kiy</span>
+          <span className="creator-signature">BY IG yng_9sliax.kiy</span>
         </footer>
       </main>
       </div>

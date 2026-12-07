@@ -251,9 +251,12 @@ export function Constellations() {
         </span>
         </div>
 
-        <div className="leaderboard" id="classifica">
-          <div className="leaderboard-head">
+        <details className="leaderboard" id="classifica">
+          <summary className="leaderboard-summary">
             <h3>CLASSIFICA DELLA GALASSIA</h3>
+            <p className="leaderboard-prompt">⭐ CLICCA E SCOPRI LA CLASSIFICA DELLA GALASSIA ⭐</p>
+          </summary>
+          <div className="leaderboard-head">
             <p>Classifica puramente informativa e divertente: nessun vincitore unico, ogni partecipante resta nella galassia.</p>
           </div>
 
@@ -286,7 +289,11 @@ export function Constellations() {
               gli stessi dati si sincronizzano tra tutti i telefoni.
             </p>
           )}
-        </div>
+          <p className="lb-note">
+            I nickname presenti nella classifica sono scelti liberamente dai partecipanti. Non mi assumo alcuna
+            responsabilità per i nomi che decidono di utilizzare.
+          </p>
+        </details>
       </div>
 
       {localOnly && (
