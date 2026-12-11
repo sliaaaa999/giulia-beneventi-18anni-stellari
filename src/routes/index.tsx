@@ -14,14 +14,14 @@ const OFFICIAL_RSVP_URL = "https://euforiashowclub.com/giulia-benvenuti/";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Lost in Giulia's galaxy | I miei 18 anni" },
+      { title: "sliabtwgame" },
       {
         name: "description",
         content:
           "Lost in Giulia's galaxy: sei un pianeta speciale della mia galassia. Festeggiamo i miei 18 anni dal 2 al 3 gennaio 2027.",
       },
       { name: "theme-color", content: "#090910" },
-      { property: "og:title", content: "I miei 18 anni" },
+      { property: "og:title", content: "sliabtwgame" },
       { property: "og:description", content: "Un viaggio nella mia galassia · 2 gennaio 2027" },
       { property: "og:url", content: "/" },
       { property: "og:type", content: "website" },
